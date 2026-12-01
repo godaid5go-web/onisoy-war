@@ -1848,7 +1848,7 @@ table.rank tr.me td{color:var(--gold)}
     });
   }
 
-  // 音ファイルの名前一覧（assets/se/◯◯.mp3, assets/bgm/◯◯.mp3 に置くだけで鳴る）
+  // 音ファイルの名前一覧（assets/se/◯◯.mp3, assets/bgm/◯◯.mp3 に置くだけで鳴る。.m4a でもOK）
   NV.SOUND_LIST = {
     se: [
       ['tap', 'ボタンをおした'], ['deny', '出せない・足りない'], ['summon', 'キャラを出した'], ['start', 'バトル開始'],
@@ -1880,12 +1880,14 @@ table.rank tr.me td{color:var(--gold)}
     async findSounds() {
       M.se = M.se || {}; M.bgm = M.bgm || {};
       const jobs = [];
-      for (const [k] of NV.SOUND_LIST.se) if (!M.se[k]) jobs.push(probe('assets/se/' + k + '.mp3').then(ok => { if (ok) M.se[k] = 'assets/se/' + k + '.mp3'; }));
+      // mp3 か m4a（iPhone の「Apple MPEG-4 オーディオ」）を さがす
+      const probeAny = base => probe(base + '.mp3').then(ok => ok ? base + '.mp3' : probe(base + '.m4a').then(ok2 => ok2 ? base + '.m4a' : null));
+      for (const [k] of NV.SOUND_LIST.se) if (!M.se[k]) jobs.push(probeAny('assets/se/' + k).then(src => { if (src) M.se[k] = src; }));
       for (const [k] of NV.SOUND_LIST.bgm) {
         const v = M.bgm[k];
         if (v && (!Array.isArray(v) || v.length)) continue;
-        const names = [k, k + '2', k + '3', k + '4'].map(n => 'assets/bgm/' + n + '.mp3');
-        jobs.push(Promise.all(names.map(src => probe(src).then(ok => ok ? src : null))).then(list => {
+        const names = [k, k + '2', k + '3', k + '4'].map(n => 'assets/bgm/' + n);
+        jobs.push(Promise.all(names.map(probeAny)).then(list => {
           list = list.filter(Boolean);
           if (list.length) M.bgm[k] = list;
         }));
@@ -4092,7 +4094,7 @@ table.rank tr.me td{color:var(--gold)}
     if (document.fullscreenEnabled) btns.push(['ぜんがめん', () => { const p = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); if (p && p.catch) p.catch(() => {}); closeOverlay(); }]);
     btns.push(['とじる', closeOverlay]);
     const list = el('div', 'note');
-    list.append('おとの ファイル：assets/se/なまえ.mp3 と assets/bgm/なまえ.mp3 に おくと なります。');
+    list.append('おとの ファイル：assets/se/なまえ.mp3 と assets/bgm/なまえ.mp3 に おくと なります（.m4a でも OK）。');
     const tb = el('table', 'rank');
     for (const [k, d] of NV.SOUND_LIST.se) { const tr = el('tr'); tr.append(el('td', 'nm', 'se/' + k + '.mp3'), el('td', 'nm', d)); tb.appendChild(tr); }
     for (const [k, d] of NV.SOUND_LIST.bgm) { const tr = el('tr'); tr.append(el('td', 'nm', 'bgm/' + k + '.mp3'), el('td', 'nm', d)); tb.appendChild(tr); }

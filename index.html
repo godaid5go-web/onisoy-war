@@ -616,7 +616,7 @@ table.rank tr.me td{color:var(--gold)}
       desc: '3枚羽の虹色の鳥。遠くの敵へ「きらめくはね」3かいヒット。近すぎる敵には当たらない。' },
     { id: 'bakapan', name: 'バカパン', frame: 'スタミナ', arch: 'ramp', ai: 'bomb',
       hp: 9000, atk: 1200, rate: 7, pre: 1.5, range: 2700, area: true, speed: 0, kb: 0,
-      cost: 3000, cd: 60, bounty: 1000, tags: ['big'],
+      cost: 3300, cd: 60, bounty: 1000, tags: ['big'],
       abilities: [{ type: 'baseSnipe', guard: 350, area: true }, { type: 'immune', list: ['slow', 'stop', 'weaken', 'knock'] }],
       look: { shape: 'monkey', color: '#503000', color2: '#000000', hi: '#ac7c00', angry: true, size: 2.8 },
       desc: '巨大で どうもうな チンパンジー。動かずに 相手の本拠地へ 大岩を なげる（7秒に1回・1200ダメージ）。岩は かならず 本拠地に 当たり、本拠地の まわりに いる 敵も 全員 まきこむ。出せれば ほぼ 勝ち。ただし 3000大豆は ちょっきんばこで さいふを 広げないと とどかない。' },
@@ -657,6 +657,12 @@ table.rank tr.me td{color:var(--gold)}
       abilities: [{ type: 'healAura', radius: 280, amt: 70, every: 5, max: 3 }],
       look: { shape: 'bean', color: '#d9ead3', color2: '#93c47d', prop: 'cross', size: 1 },
       desc: '十字架をかかげて、5秒ごとに まわりの味方を 3体まで 体力70回復（へっている 味方から じゅんに）。何体も かさねると、2体目からは 効果が 半分ずつ へる。' },
+    { id: 'tsurekaeru', name: 'つれかえる', frame: 'ディフェンス', arch: 'ctrl', ai: 'rescue',
+      hp: 320, atk: 0, rate: 1, pre: 0.2, range: 60, area: false, speed: 150,
+      cost: 200, cd: 14,
+      abilities: [{ type: 'rescue', radius: 240, below: 0.7, stop: 240, carrySpd: 0.85 }],
+      look: { shape: 'frog', color: '#58d854', color2: '#00a800', eye: '#fcfcfc', size: 1 },
+      desc: 'かるくて 足の はやい カエル。前線で、近くに いる 味方の うち いちばん 体力の へった キャラ（体力7割いか）を かついで 城まで つれかえる。城に つくと その キャラは 全回復して、2ひきで また 前線へ。はこばれている 味方は ねらわれないが、カエルが たおれると その場に おちる。こうげきは しない。' },
     { id: 'gshark', name: '強盗のシャーク', frame: 'ディフェンス', arch: 'ctrl', ai: 'control',
       hp: 420, atk: 55, rate: 2.0, pre: 0.3, range: 160, area: false, speed: 60,
       cost: 320, cd: 9, tags: ['shark'],
@@ -727,7 +733,7 @@ table.rank tr.me td{color:var(--gold)}
       cost: 300, cd: 30, tags: ['broco'],
       abilities: [{ type: 'roman', radius: 240, drain: 0.06, floor: 0.15, castle: 0.01, need: 1500, dmgRate: 0.6, range: 900, stop: 420 }],
       look: { shape: 'broco', color: '#58d854', color2: '#00a800', prop: 'cannonL', size: 1 },
-      desc: 'ロマン枠。大砲を かついだ ブロコリー。前線の手前で とまり、まわりの味方と 自分の城の 体力を すって（15%より へらさない）ためる。1500 たまったら 前方に だいず砲（ためた量の6割の ダメージ）。砲撃の きょりは 射程と いっしょに のびる（ぼうえんきょうとで 3倍）。' },
+      desc: 'ロマン枠。大砲を かついだ ブロコリー。前線の手前で とまり、まわりの味方と 自分の城の 体力を すって（15%より へらさない）ためる。1500 たまったら 前方に だいず砲（ためた量の6割の ダメージ）。砲撃の きょりは 射程と いっしょに のびる（ぼうえんきょうと 1体で 2倍）。' },
     { id: 'toomegane', name: 'ぼうえんきょうと', frame: 'コンボ', arch: 'combo', ai: 'support',
       hp: 100, atk: 0, rate: 1, pre: 0.2, range: 260, area: false, speed: 100,
       cost: 140, cd: 20,
@@ -832,7 +838,7 @@ table.rank tr.me td{color:var(--gold)}
       abilities: [{ type: 'strong', tag: 'wall', mult: 3 }, { type: 'immune', list: ['slow', 'stop', 'weaken', 'knock'] }],
       look: { shape: 'suika', color: '#00a800', color2: '#005800', size: 2.6 },
       desc: 'ブビウマーが かくせいした すがた。スイカ頭の ムキムキの化け物。近くの敵に 激重の一撃。かべキャラには3倍ダメージ。鈍足・停止・弱体・ふっとばしが効かない。' },
-    { id: 'kaichou', name: '壊したい会長', frame: 'ディフェンス', arch: 'ctrl', ai: 'dps',
+    { id: 'kaichou', name: '朝のシャークを壊したい団体の会長', frame: 'ディフェンス', arch: 'ctrl', ai: 'dps',
       hp: 1500, atk: 200, rate: 1.8, pre: 0.35, range: 170, area: false, speed: 50, kb: 3,
       cost: 1600, cd: 35, bounty: 400,
       abilities: [{ type: 'costDown', by: 'disrupt', per: 5, min: 450 }, { type: 'breakAura', radius: 350, mult: 1.6 }],
@@ -1067,6 +1073,7 @@ table.rank tr.me td{color:var(--gold)}
         case 'healAura': out.push('回復'); break;
         case 'hitIncome': out.push('こうげきで 大豆'); break;
         case 'ultFill': out.push('ひっさつ まんたん'); break;
+        case 'rescue': out.push('つれかえって 全回復'); break;
         case 'income': out.push('大豆+' + a.perSec + '/秒'); break;
         case 'discount': out.push('コスト減'); break;
         case 'cdBoost': out.push('再生産UP'); break;
@@ -1143,6 +1150,7 @@ table.rank tr.me td{color:var(--gold)}
       case 'income': return `場にいる間 大豆+${a.perSec}/秒`;
       case 'hitIncome': return `場に いる間、味方の こうげきが 当たるたびに 大豆+${a.amt}（はんい攻撃でも 1回ぶん）`;
       case 'ultFill': return '出た しゅんかん、城の ひっさつ技が すぐ 使えるように なる';
+      case 'rescue': return `近くで いちばん 体力の へった 味方（${Math.round(a.below * 100)}%いか）を 城まで はこんで 全回復`;
       case 'discount': return `場にいる間 召喚コスト-${pct(a.pct)}`;
       case 'cdBoost': return `場にいる間 再生産${pct(a.pct)}速く`;
       case 'bountyUp': return `場にいる間 撃破大豆×${a.mult}`;
@@ -1267,7 +1275,7 @@ table.rank tr.me td{color:var(--gold)}
   const C = NV.CONFIG;
   const DT = 1 / C.TPS;
   // モノマネで うつせない とくちょう
-  const NO_COPY = ['limit', 'swarm', 'copy', 'carry', 'portal', 'assassin', 'roman', 'evolve', 'costDown', 'investUp', 'resetRight', 'intimidate', 'ultFill', 'hitIncome', 'magmaWipe'];
+  const NO_COPY = ['limit', 'swarm', 'copy', 'carry', 'rescue', 'portal', 'assassin', 'roman', 'evolve', 'costDown', 'investUp', 'resetRight', 'intimidate', 'ultFill', 'hitIncome', 'magmaWipe'];
   const copyable = def => (def._base ? def._base : def).abilities.filter(a => !NO_COPY.includes(a.type));
   // とくちょうを 足した キャラデータ（ユニットごとの コピー）
   function withAbilities(def, abs, area) {
@@ -1698,6 +1706,9 @@ table.rank tr.me td{color:var(--gold)}
     // コンボ系キャラの とくしゅな うごき（ふつうの こうげき・いどうの かわりに 動いたら true）
     comboAct(u) {
       const def = u.def, d = this.dir(u.side), enemy = 1 - u.side;
+      // つれかえる：前線で いちばん 体力の へった 味方を かついで 城へ。ついたら 全回復
+      const rs = NV.ab(def, 'rescue');
+      if (rs) { this.rescueAct(u, rs, d); return true; }
       // アホラジ：しばらくすると 近くの味方を つれて とびあがり、相手の前線の 奥に 着地
       const ca = NV.ab(def, 'carry');
       if (ca && !u.carried && u.age >= ca.after) {
@@ -1804,6 +1815,51 @@ table.rank tr.me td{color:var(--gold)}
         return true;
       }
       return false;
+    }
+
+    rescueAct(u, rs, d) {
+      const base = C.BASE_X[u.side];
+      u.st = 'walk';
+      if (u.hold != null) {
+        const v = this.units.find(w => w.id === u.hold);
+        if (!v || v.st === 'die' || !v.air || v.air.by !== u.id) { u.hold = null; u.back = false; return; }
+        // 城へ もどる
+        u.back = true;
+        u.x -= d * u.def.speed * this.spdMult(u) * rs.carrySpd * DT;
+        if ((u.x - base) * d <= 30) {
+          u.x = base + d * 30;
+          const before = v.hp;
+          v.hp = v.maxHp; v.healFx = 1.2;
+          v.air = null; v.x = u.x + d * 12; v.st = 'walk'; v.atkT = -1;
+          const got = Math.round(v.hp - before);
+          this.sides[u.side].stats.healed += got;
+          this.event({ k: 'rescue', side: u.side, x: v.x, amt: got });
+          u.hold = null; u.back = false; u.rsWait = 0.8;
+        } else v.x = u.x;
+        return;
+      }
+      u.back = false;
+      if (u.rsWait > 0) { u.rsWait -= DT; return; }
+      // いちばん 体力の へった 味方を さがす
+      let best = null, br = rs.below;
+      for (const v of this.units) {
+        if (v === u || v.side !== u.side || v.st === 'die' || v.st === 'kb' || v.air || v.def.speed <= 0 || Math.abs(v.x - u.x) > rs.radius) continue;
+        if (NV.ab(v.def, 'rescue') || NV.ab(v.def, 'commute') || NV.ab(v.def, 'portal') || NV.ab(v.def, 'carry') || v.planted) continue;
+        const r = v.hp / v.maxHp;
+        if (r <= br) { br = r; best = v; }
+      }
+      if (best) {
+        u.hold = best.id;
+        best.air = { by: u.id }; best.atkT = -1; best.st = 'walk';
+        this.event({ k: 'grab', side: u.side, x: u.x });
+        return;
+      }
+      // 前線（いちばん 前の 味方）の すこし うしろまで すすむ。敵の 近くには 出ない
+      let front = 150;
+      for (const v of this.units) if (v.side === u.side && v !== u && v.st !== 'die' && !v.air && !NV.ab(v.def, 'rescue')) front = Math.max(front, (v.x - base) * d - 50);
+      if (this.nearest(u) <= rs.stop || (u.x - base) * d >= front) { u.st = 'idle'; return; }
+      u.x += d * u.def.speed * this.spdMult(u) * DT;
+      u.x = clamp(u.x, C.BASE_X[1], C.BASE_X[0]);
     }
 
     // 射程（とおめがねで のびる）
@@ -1978,6 +2034,14 @@ table.rank tr.me td{color:var(--gold)}
         return;
       }
       // アホラジに つれられて 空を とんでいる
+      if (u.air && u.air.by != null) {
+        // つれかえるに はこばれている（カエルが いなくなったら その場に おちる）
+        const c = this.units.find(w => w.id === u.air.by);
+        u.st = 'walk'; u.atkT = -1;
+        if (!c || c.st === 'die' || c.hold !== u.id) { u.air = null; this.event({ k: 'land', side: u.side, x: u.x }); }
+        else u.x = c.x;
+        return;
+      }
       if (u.air) {
         const d = this.dir(u.side);
         u.st = 'walk'; u.atkT = -1;
@@ -2751,6 +2815,13 @@ table.rank tr.me td{color:var(--gold)}
           case 'rush': sc = 1.3 + (danger ? 0.3 : 0); break;
           case 'swarm': sc = b.time() < 70 ? 1.9 : 1.2; break;
           case 'support': sc = mine >= 3 && supports < 2 ? 1.8 : 0.2; break;
+          // つれかえる：体力の へった 味方（それなりに 高い キャラ）が いて、カエルが まだ 少ない 時
+          case 'rescue': {
+            let hurt = 0;
+            for (const v of b.units) if (v.side === side && v.st !== 'die' && !v.air && v.def.speed > 0 && v.def.cost >= 200 && v.hp < v.maxHp * 0.6) hurt++;
+            sc = hurt && (myCount[def.id] || 0) < Math.min(2, hurt) ? 1.6 + hurt * 0.3 : 0.1;
+            break;
+          }
           case 'warcry': sc = mine >= 6 ? 2.2 : 0.3; break;
           case 'siege': sc = 1.5 + (enemyCount < 4 ? 0.5 : 0); break;
           case 'econ': {
@@ -3965,6 +4036,31 @@ table.rank tr.me td{color:var(--gold)}
       }
       return { g, hand: [6, 14], head: [16, 0], back: [36, 18] };
     },
+    frog(f) {
+      // つれかえる：ぴょんぴょん はねる カエル（左むき）。せなかに 背負いひも
+      const g = new Grid(24, 22);
+      const hop = f === 'w1' ? -3 : 0;          // はねている
+      const y = 2 + hop + 3;
+      // うしろあし（はねる時は のびる）
+      if (hop) { g.line(16, y + 11, 21, y + 15, '1'); g.line(21, y + 15, 23, y + 15, '1'); }
+      else { g.ell(17, y + 12, 4.5, 3, '1', false); g.rect(13, y + 14, 8, 1, '1'); }
+      // からだ
+      g.ell(11, y + 9, 8.5, 5.8, '1', false);
+      // まえあし
+      g.line(6, y + 12, 5, y + 15 - (hop ? 1 : 0), '1'); g.line(9, y + 13, 9, y + 15 - (hop ? 1 : 0), '1');
+      // 目（あたまの 上に とびだす）
+      g.ell(6, y + 2, 3, 3, '1', false); g.ell(12, y + 2, 3, 3, '1', false);
+      g.outline();
+      // おなか・目・口・ほっぺ・ひも
+      g.ell(9, y + 12, 5, 2, '3', false);
+      g.ell(6, y + 2, 1.8, 1.8, 'e', false); g.ell(12, y + 2, 1.8, 1.8, 'e', false);
+      g.set(5, y + 2, 'k'); g.set(11, y + 2, 'k');
+      g.line(3, y + 8, 9, y + 9, 'k');
+      g.set(4, y + 10, 'p');
+      for (const [sx, sy] of [[14, y + 6], [17, y + 8], [15, y + 10]]) g.set(sx, sy, '2');
+      g.line(11, y + 5, 17, y + 13, 't'); g.line(12, y + 5, 18, y + 13, 't');
+      return { g, hand: [5, y + 13], head: [9, y - 2], back: [17, y + 6] };
+    },
     rat(f) {
       // ネズてん：エプロンすがたの ネズミの 店長（ネコカフェ）。コーヒーを もっている
       const g = new Grid(22, 30);
@@ -4587,6 +4683,16 @@ table.rank tr.me td{color:var(--gold)}
           S.play('summon', 0.8);
         } else if (k === 'land') {
           this.dust(x, side);
+        } else if (k === 'grab') {
+          // つれかえる：かつぐ
+          this.popText(x, 34, 'よいしょ！', '#58d854');
+          this.puff(x, F.w, 6, 10);
+          S.play('tap', 0.6);
+        } else if (k === 'rescue') {
+          // つれかえる：城で 全回復
+          this.popText(x, 34, '全回復！' + (amt ? ' +' + amt : ''), '#58d854');
+          this.fx.push({ k: 'ring', x, t: 0, life: 0.8, col: '#58d854' });
+          S.play('farm', 0.5);
         } else if (k === 'kujiki') {
           this.popText(x, 36, 'グキッ！', '#f87858');
           S.play('kb', 0.8);
@@ -6478,16 +6584,42 @@ table.rank tr.me td{color:var(--gold)}
   }
 
   function disconnected(msg) {
-    if (app.screen === 'result') { leaveOnline(); return; }
+    if (app.screen === 'result') { leaveOnline(); updateRematch(); return; }
     const B = app.B;
     if (B) B.dead = true;
     leaveOnline();
     overlay('つうしん', [msg], [['メニューへ', () => { closeOverlay(); show('title'); }]]);
   }
 
+  // もういちど：ふたりとも「もういちど」を おしたら へんせい画面へ（デッキは そのまま。かえても いい）
+  function updateRematch() {
+    if (app.screen !== 'result') return;
+    const btn = $('r-again'), note = $('r-again-note');
+    if (!btn || !note) return;
+    const net = app.net, th = net && net.theirs;
+    if (!net) {
+      btn.disabled = true; btn.textContent = 'もういちど できない';
+      note.textContent = 'あいてが いなくなった';
+      return;
+    }
+    const theyWant = !!th && th.again === app.lastBid;
+    const go = app.again && (theyWant || (app.mode === 'guest' && th && th.ph === 'party'));
+    if (go) {
+      S.play('farm');
+      app.B = null;
+      if (app.mode === 'host') { net.setMine({ ph: 'party', res: null }); openParty('host'); }
+      else openParty('guest');
+      return;
+    }
+    btn.disabled = app.again;
+    btn.textContent = app.again ? 'まっています…' : 'もういちど';
+    note.textContent = theyWant ? 'あいては さいせんきぼうだ！' : app.again ? 'あいても「もういちど」を おすと へんせい画面へ' : '同じ あいてと もういちど たたかえる（デッキは かえても いい）';
+  }
+
   // ホスト側：相手（ゲスト）の状態
   function onHostTheirs(th) {
     if (th.role !== 'g') return;
+    if (app.screen === 'result') { updateRematch(); return; }
     if (app.screen === 'online') { S.play('farm'); app.net.setMine({ ph: 'party' }); openParty('host'); return; }
     if (app.screen === 'party') { renderPartyInfo(); tryStartHost(); return; }
     if (app.screen === 'battle' && app.B && th.in && th.in.b === app.B.bid) {
@@ -6510,6 +6642,7 @@ table.rank tr.me td{color:var(--gold)}
   function onGuestTheirs(th) {
     if (th.role !== 'h') return;
     clearTimeout(app.joinTimer);
+    if (app.screen === 'result') { updateRematch(); return; }
     if (app.screen === 'online' && (th.ph === 'party' || th.ph === 'wait')) { S.play('farm'); openParty('guest'); return; }
     if (app.screen === 'party') {
       renderPartyInfo();
@@ -6564,8 +6697,9 @@ table.rank tr.me td{color:var(--gold)}
     buildHud(B);
     R.reset(B.me);
     sizeCanvases();
-    if (o.mode === 'host') app.net.setMine({ ph: 'battle', bid: B.bid, ready: false, sn: fitSn(B.battle.snapshot(1)), res: null, known: null, decks: null });
-    if (o.mode === 'guest') app.net.setMine({ ready: false, in: { b: B.bid, l: [] }, known: null, decks: null });
+    app.again = false;
+    if (o.mode === 'host') app.net.setMine({ ph: 'battle', bid: B.bid, ready: false, sn: fitSn(B.battle.snapshot(1)), res: null, known: null, decks: null, again: null });
+    if (o.mode === 'guest') app.net.setMine({ ready: false, in: { b: B.bid, l: [] }, known: null, decks: null, again: null });
     $('lb-me').textContent = B.names[0] + 'の しろ';
     $('lb-en').textContent = B.names[1] + 'の しろ';
     closeInfo();
@@ -6863,7 +6997,7 @@ table.rank tr.me td{color:var(--gold)}
     if (dt.evo >= 0) L.push(['かくせい ゲージ', dt.evo + '%', true]);
     if (dt.vuln) L.push(['朝礼で 停止中', `受ける ダメージ ×${dt.vuln}`, false]);
     if (dt.aslow) L.push(['足が おそい', `ファファファファッ君の そば（速さ ${Math.round(dt.aslow * 100)}%）`, false]);
-    if (dt.brk) L.push(['こわす', `妨害中の 敵に ×${dt.brk}（壊したい会長の そば）`, true]);
+    if (dt.brk) L.push(['こわす', `妨害中の 敵に ×${dt.brk}（会長の そば）`, true]);
     const src = dt.inf >= 0 && NV.UNITS[dt.inf] ? `（${NV.UNITS[dt.inf].name}から）` : '';
     for (const a of dt.xab) L.push(['うつされた' + src, NV.abilityText(a), true]);
     if (dt.xarea) L.push(['うつされた' + src, 'はんい攻撃', true]);
@@ -6970,8 +7104,9 @@ table.rank tr.me td{color:var(--gold)}
     if (win) R.flash = 0.8;
     setTimeout(() => {
       $('banner').classList.remove('on');
+      // オンラインは つながった まま（同じ あいてと もういちど たたかえる）
+      if (B.mode !== 'cpu') { app.lastBid = B.bid; app.again = false; }
       showResult(over, me);
-      if (B.mode !== 'cpu') setTimeout(leaveOnline, 1500);
     }, 2200);
   }
 
@@ -7017,6 +7152,24 @@ table.rank tr.me td{color:var(--gold)}
       if (win && cc.idx === NV.COUNTRIES.length - 1 && app.B && app.B.campFirst) {
         setTimeout(() => overlay('ぜんこく せいは！', ['A国から Z国まで ぜんぶ せいはした。', 'ちずからは いつでも すきな 国と また たたかえる。'], [['とじる', closeOverlay]]), 600);
       }
+    } else if (app.B && app.B.mode !== 'cpu') {
+      // オンライン：同じ あいてと もういちど／メニューへ
+      const row = el('div', 'row'); row.style.marginTop = '.3em';
+      const again = el('button', 'btn win go', 'もういちど');
+      again.style.whiteSpace = 'nowrap';
+      again.id = 'r-again';
+      again.onclick = () => {
+        if (!app.net || app.again) return;
+        S.play('tap'); app.again = true;
+        app.net.setMine({ again: app.lastBid });
+        updateRematch();
+      };
+      const back = el('button', 'btn', 'メニューへ');
+      back.onclick = () => { S.play('tap'); app.B = null; leaveOnline(); show('title'); };
+      row.append(again, back);
+      head.appendChild(row);
+      head.appendChild(el('div', 'note', '')).id = 'r-again-note';
+      updateRematch();
     } else {
       const btn = el('button', 'btn win go', 'リトライ（メニューへ）');
       btn.style.marginTop = '.3em';

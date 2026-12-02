@@ -364,7 +364,7 @@ table.rank tr.me td{color:var(--gold)}
       <div class="hpbox win"><span id="lb-me">じぶんの しろ</span><div class="hpbar"><i id="hp-me"></i></div></div>
       <div class="money win" id="b-money"><canvas class="px" id="bean-ic" width="7" height="6"></canvas><b id="m-now">0</b><span class="cap" id="m-cap">/600</span></div>
     </div>
-    <div class="tip" id="b-tip">ドラッグで ステージを うごかす・キャラを タップで くわしく・なにもない所を タップで ぜんせんへ</div>
+    <div class="tip" id="b-tip">ドラッグで ステージを うごかす・2本指で ぎゅっと 拡大縮小・キャラを タップで くわしく・なにもない所を タップで ぜんせんへ</div>
     <div class="hud-bot" id="hud-bot">
       <button class="btn win farm" id="b-farm"><span id="f-name">とうし</span><b id="f-lv">Lv1</b><span class="fc" id="f-cost">150</span></button>
       <div id="b-slots" style="display:contents"></div>
@@ -576,7 +576,7 @@ table.rank tr.me td{color:var(--gold)}
       cost: 320, cd: 15,
       abilities: [{ type: 'bountyUp', mult: 2 }],
       look: { shape: 'bean', color: '#ffe599', color2: '#bf9000', prop: 'crown', size: 1.05 },
-      desc: '場にいる間、敵を倒して得る大豆が2倍（重ねがけOK：2体で4倍）。' },
+      desc: '場にいる間、敵を倒して得る大豆が2倍（重ねがけOK：2体で3倍、3体で4倍）。' },
     { id: 'shacho', name: 'シャチョー', frame: 'スタミナ', arch: 'ramp', ai: 'econ',
       hp: 350, atk: 0, rate: 1, pre: 0.2, range: 0, area: false, speed: 110,
       cost: 300, cd: 15,
@@ -852,6 +852,17 @@ table.rank tr.me td{color:var(--gold)}
   NV.DEATH_ULT = { light: 0.01, mid: 0.025, heavy: 0.05, super: 0.12 };
   NV.costTier = cost => (NV.COST_TABS.find(t => t.min != null && cost >= t.min && cost <= t.max) || { k: 'light' }).k;
 
+  // バフの かさなりかた（ポケモンの ランク補正ふう）
+  // 同じ ステータスの アップは、かけざんでは なく「もとの 値への たしざん」で かさなる。
+  //   ×2 の バフなら 1つめ ×2 → 2つめ ×3 → 3つめ ×4 …（1回あたりの のびは +100% → +50% → +33% と へっていく）
+  //   さいだいは もとの 4倍（ポケモンの +6段階 と おなじ）
+  // へる ほう（体力上限ダウン・とうし半額・ねびき）は 2/(2+n) と おなじ 形で、かさねても 0 には ならない。
+  NV.BUFF_MAX = 4;
+  NV.buffMul = bonus => Math.max(0, Math.min(NV.BUFF_MAX, 1 + bonus));       // bonus = Σ(倍率−1)
+  NV.buffPts = mult => mult - 1;
+  NV.downMul = pts => 1 / (1 + Math.max(0, pts));                           // pts = Σ(1/倍率 − 1)
+  NV.downPts = mult => 1 / Math.max(0.05, mult) - 1;
+
   // おすすめ編成（CPUもこれを使う）
   NV.PRESETS = [
     { id: 'bal', castle: 'futsuu', arch: 'neutral', name: 'きほんの5体', units: ['daizuhei', 'kabemame', 'onooni', 'noppo', 'yuniyuni'],
@@ -1103,9 +1114,9 @@ table.rank tr.me td{color:var(--gold)}
       case 'carry': return `${a.after}秒後、近くの味方を つれて 相手の前線の 奥へ とぶ（着地で たおれる）`;
       case 'portal': return `前線で ワープゲートになる（${a.life}秒で きえる）。まわり${a.clear}に 敵が いる間は 味方は つかえない。敵も つかえる`;
       case 'roman': return `まわりの味方と 城の体力を すって ${a.need}ためると だいず砲（きょりは 射程しだい）`;
-      case 'rangeAura': return `まわりの味方の 射程${a.mult}倍（重ねがけOK）。自分の 城が はんいに 入っていれば、ひっさつ技の 射程・はんいも ${a.mult}倍`;
-      case 'hasteAura': return `まわり${a.radius}の味方の 足の速さ${a.spd}倍${a.atk ? '・攻撃+' + Math.round(a.atk * 100) + '%' : ''}・体力上限${Math.round(a.hp * 100)}%（重ねがけOK）`;
-      case 'rateAura': return `まわりの味方の 攻撃が ${a.mult}倍の はやさ（重ねがけOK）。自分の 城が はんいに 入っていれば、ひっさつ技の たまる はやさも ${a.mult}倍`;
+      case 'rangeAura': return `まわりの味方の 射程${a.mult}倍（重ねがけOK・たしざんで のびる）。自分の 城が はんいに 入っていれば、ひっさつ技の 射程・はんいも ${a.mult}倍`;
+      case 'hasteAura': return `まわり${a.radius}の味方の 足の速さ${a.spd}倍${a.atk ? '・攻撃+' + Math.round(a.atk * 100) + '%' : ''}・体力上限${Math.round(a.hp * 100)}%（重ねがけOK・たしざんで のびる）`;
+      case 'rateAura': return `まわりの味方の 攻撃が ${a.mult}倍の はやさ（重ねがけOK・たしざんで のびる）。自分の 城が はんいに 入っていれば、ひっさつ技の たまる はやさも ${a.mult}倍`;
       case 'assassin': return 'えらんだ相手（敵でも味方でも）を ねらいうち（前に だれが いても 必ず 当たる）';
       case 'polymorph': return `うった敵を ${Math.round(a.chance * 100)}%で カリフラーに かえる`;
       case 'costDown':
@@ -1114,7 +1125,7 @@ table.rank tr.me td{color:var(--gold)}
         if (a.by === 'foes') return `場に 相手の キャラが 1体 いるごとに ${a.per} 安くなる（さいてい ${a.min}）`;
         return a.by === 'tag' ? `場に 味方の ${NV.tagName(a.tag)}が 1体 いるごとに ${a.per} 安くなる（さいてい ${a.min}）`
           : `${a.by === 'deaths' ? '味方が たおれる' : '味方が 妨害（鈍足・停止・弱体・ふっとばし）を 当てる'}たびに ${a.per} 安くなる（${a.min ? 'さいてい ' + a.min : 'タダまで さがる'}。出すと 0に もどる）`;
-      case 'tagDiscount': return `場に いる間、味方の ${NV.tagName(a.tag)}の 召喚コスト -${pct(a.pct)}（重ねがけOK・さいだい75%）`;
+      case 'tagDiscount': return `場に いる間、味方の ${NV.tagName(a.tag)}の 召喚コスト -${pct(a.pct)}（重ねがけOK・かさねるほど のびは へる）`;
       case 'intimidate': return `出た しゅんかん、場の 相手 全員の 攻撃力を ${a.dur}秒間 ${pct(a.mult)}に（いかく）`;
       case 'resetRight': return '出た しゅんかん、へんせいで 右どなりの キャラの 再生産が すぐ 終わる';
       case 'investUp': return '出た しゅんかん、とうしが タダで 1Lv 上がる';
@@ -1122,8 +1133,8 @@ table.rank tr.me td{color:var(--gold)}
       case 'breakAura': return `場に いる間、まわり${a.radius}の 味方が 妨害中の 敵に ${a.mult}倍ダメージ`;
       case 'magmaWipe': return `出た しゅんかん、体力${a.hp}いかの キャラを 敵も 味方も ぜんぶ たおす（いま 体力が へっている キャラも）`;
       case 'evolve': return `こうげきを ${a.hits}回 当てるか ${a.kills}体 たおすと、全回復して ${(NV.UNIT_INDEX[a.into] || {}).name || a.into}に かくせい`;
-      case 'ultDouble': return '場にいる間、ひっさつ技の 数字（待ち時間 いがい）が 2倍（重ねがけOK）';
-      case 'cheapInvest': return '場にいる間、とうしが 半額（重ねがけOK）';
+      case 'ultDouble': return '場にいる間、ひっさつ技の 数字（待ち時間 いがい）が 2倍（重ねがけOK：2体で3倍、3体で4倍）';
+      case 'cheapInvest': return '場にいる間、とうしが 半額（重ねがけOK：2体で1/3）';
       case 'ultCharge': return `こうげきで ${a.hit}秒・ダメージで ${a.hurt}秒 ひっさつ技が たまる`;
       case 'copy': return `近くの味方の とくちょうを はこび、1秒ごとに ${Math.round((a.chance || 1) * 100)}%で まわりへ うつす`;
       case 'aura': return `周囲${a.radius}の味方 攻撃+${pct(a.atk)}${a.spd ? '・速さ+' + pct(a.spd) : ''}。自分の 城が はんいに 入っていれば、ひっさつ技の 威力も +${pct(a.atk)}`;
@@ -1342,10 +1353,11 @@ table.rank tr.me td{color:var(--gold)}
     farmCost(side) {
       const s = this.sides[side];
       if (s.farm >= C.FARM.length - 1) return 0;
-      return Math.max(1, Math.round(C.FARM[s.farm].up * Math.pow(0.5, this.countAb(side, 'cheapInvest'))));
+      // とうし半額：かさねると 1/2 → 1/3 → 1/4（ランク補正ふう）
+      return Math.max(1, Math.round(C.FARM[s.farm].up * NV.downMul(this.countAb(side, 'cheapInvest'))));
     }
-    // ひっさつ技の 数字の 倍率（ひっさつ厨 1体ごとに 2倍）
-    ultMul(side) { return Math.pow(2, this.countAb(side, 'ultDouble')); }
+    // ひっさつ技の 数字の 倍率（ひっさつ厨 1体で 2倍、2体で 3倍、3体で 4倍 …さいだい 4倍）
+    ultMul(side) { return NV.buffMul(this.countAb(side, 'ultDouble')); }
     // 値段が かわる キャラ（場の なかまの数・たおれた味方・妨害の数で 安くなる）
     costCount(side, a) {
       if (a.by === 'tag') { let n = 0; for (const u of this.units) if (u.side === side && u.st !== 'die' && u.def.tags.includes(a.tag)) n++; return n; }
@@ -1452,7 +1464,7 @@ table.rank tr.me td{color:var(--gold)}
           s.rendaAcc = 0;
         }
         for (let i = 0; i < 5; i++) {
-          if (s.cds[i] > 0) s.cds[i] = Math.max(0, s.cds[i] - DT * (1 + s.mods.cdBoost + s.fm.cd) * (s.fx.saleT > 0 ? s.fx.saleCd : 1));
+          if (s.cds[i] > 0) s.cds[i] = Math.max(0, s.cds[i] - DT * NV.buffMul(s.mods.cdBoost + s.fm.cd) * (s.fx.saleT > 0 ? s.fx.saleCd : 1));
           if (s.autoCd[i] > 0) s.autoCd[i] -= DT;
         }
       }
@@ -1653,11 +1665,13 @@ table.rank tr.me td{color:var(--gold)}
       const sd = this.sides[u.side];
       let atkBuff = u.auraAtk + u.packAtk + sd.fm.atk + sd.handi.atk + (sd.fx.atkT > 0 ? sd.fx.atk : 0);
       for (const b of u.buffs) atkBuff += b.atk || 0;
-      let spdBuff = u.auraSpd + u.packSpd + sd.fm.spd;
+      let spdBuff = u.auraSpd + u.packSpd + sd.fm.spd + (u.hasteB || 0);
       for (const b of u.buffs) spdBuff += b.spd || 0;
+      const top = v => 1 + v >= NV.BUFF_MAX - 1e-6;   // さいだい（4倍）に たっしている
       return {
         id, hp: Math.round(u.hp), max: Math.round(u.maxHp), cap: r2(u.hpCap),
-        atk: r2(atkBuff), spd: r2(spdBuff), spdX: r2(u.spdX), rng: r2(u.rngMul), rate: r2(u.rateMul), grow: r2(u.grow),
+        atk: r2(NV.buffMul(atkBuff) - 1), spd: r2(NV.buffMul(spdBuff) - 1), rng: r2(u.rngMul), rate: r2(u.rateMul), grow: r2(u.grow),
+        top: { atk: top(atkBuff), spd: top(spdBuff), rng: top(u.rngB || 0), rate: top(u.rateB || 0) },
         slow: r2(Math.max(0, u.slowT)), stop: r2(Math.max(0, u.stopT)), weak: r2(Math.max(0, u.weakT)), weakM: r2(u.weakM),
         enemySlow: sd.fx.spdDownT > 0 ? r2(sd.fx.spdDown) : 0,
         xab: u.def.abilities.filter(a => !base.abilities.some(b => b.type === a.type)),
@@ -1801,22 +1815,29 @@ table.rank tr.me td{color:var(--gold)}
         const fm = s.castle.farm, lv = NV.farmScale(s.farm); // Lvが 上がるほど のびが 大きくなる
         s.fm = { cd: (fm.cd || 0) * lv, spd: (fm.spd || 0) * lv, atk: (fm.atk || 0) * lv, def: (fm.def || 0) * lv, bounty: (fm.bounty || 0) * lv };
         // ひっさつ技にも のる 強化（城の 近くの 火力アップ・射程アップ・攻撃速度アップ と 城の 軍備など）
-        s.um = { atk: 1 + s.fm.atk + s.handi.atk + (s.fx.atkT > 0 ? s.fx.atk : 0), rng: 1, rate: 1 };
+        // （ランク補正ふう：同じ ステータスの アップは たしざんで かさなる。あとで NV.buffMul で 倍率に する）
+        s.umB = { atk: s.fm.atk + s.handi.atk + (s.fx.atkT > 0 ? s.fx.atk : 0), rng: 0, rate: 0 };
         // 前線（いちばん前のキャラ）までの距離
         let front = 0;
         for (const u of this.units) if (u.side === s.side && u.st !== 'die') front = Math.max(front, (u.x - C.BASE_X[s.side]) * this.dir(s.side));
         s.front = front;
       }
-      for (const u of this.units) { u.auraAtk = 0; u.auraSpd = 0; u.packAtk = 0; u.packSpd = 0; u.rngMul = 1; u.rateMul = this.sides[u.side].fx.rateT > 0 ? this.sides[u.side].fx.rate : 1; u.hpCap = 1; u.spdX = 1; u.auraSlowM = 1; u.breakM = 1; }
+      for (const u of this.units) {
+        const fx = this.sides[u.side].fx;
+        u.auraAtk = 0; u.auraSpd = 0; u.packAtk = 0; u.packSpd = 0; u.auraSlowM = 1; u.breakM = 1;
+        // 射程・攻撃の はやさ・足の はやさ・体力上限の かさなり（たしざんで ためて、さいごに 倍率へ）
+        u.rngB = 0; u.rateB = fx.rateT > 0 ? NV.buffPts(fx.rate) : 0; u.hasteB = 0; u.capP = 0;
+      }
       for (const u of this.units) {
         if (u.st === 'die') continue;
-        const m = this.sides[u.side].mods, um = this.sides[u.side].um;
+        const m = this.sides[u.side].mods;
         for (const a of u.def.abilities) {
           // ひっさつ技への のりは、その キャラの はんいに 自分の 城が 入っている時だけ
           if ((a.type === 'aura' || a.type === 'rangeAura' || a.type === 'rateAura') && Math.abs(u.x - C.BASE_X[u.side]) <= a.radius) {
-            if (a.type === 'aura') um.atk += a.atk || 0;
-            else if (a.type === 'rangeAura') um.rng *= a.mult;
-            else um.rate *= a.mult;
+            const ub = this.sides[u.side].umB;
+            if (a.type === 'aura') ub.atk += a.atk || 0;
+            else if (a.type === 'rangeAura') ub.rng += NV.buffPts(a.mult);
+            else ub.rate += NV.buffPts(a.mult);
           }
           switch (a.type) {
             case 'income': m.inc += a.perSec; break;
@@ -1824,9 +1845,9 @@ table.rank tr.me td{color:var(--gold)}
             // 同じキャラの効果も 重ねがけ OK
             case 'discount': m.discount = Math.min(0.9, m.discount + a.pct); break;
             case 'cdBoost': m.cdBoost += a.pct; break;
-            case 'bountyUp': m.bounty *= a.mult; break;
-            // ほんだせいらい：味方の ラジが 安くなる（重ねがけOK・さいだい75%）
-            case 'tagDiscount': m.tagDisc[a.tag] = Math.min(0.75, (m.tagDisc[a.tag] || 0) + a.pct); break;
+            case 'bountyUp': m.bounty += NV.buffPts(a.mult); break;   // 2体で 3倍、3体で 4倍
+            // ほんだせいらい：味方の ラジが 安くなる（かさねると ねびきの のびは へっていく。さいごに わりあいへ）
+            case 'tagDiscount': m.tagDisc[a.tag] = (m.tagDisc[a.tag] || 0) + NV.downPts(1 - a.pct); break;
             // ファファファファッ君：まわりの 敵の 足を おそくする
             case 'slowAura':
               for (const v of this.units) {
@@ -1844,9 +1865,9 @@ table.rank tr.me td{color:var(--gold)}
             case 'rangeAura': case 'hasteAura': case 'rateAura':
               for (const v of this.units) {
                 if (v === u || v.side !== u.side || v.st === 'die' || Math.abs(v.x - u.x) > a.radius) continue;
-                if (a.type === 'rangeAura') v.rngMul *= a.mult;
-                else if (a.type === 'rateAura') v.rateMul *= a.mult;
-                else { v.spdX *= a.spd; v.hpCap *= a.hp; v.auraAtk += a.atk || 0; }
+                if (a.type === 'rangeAura') v.rngB += NV.buffPts(a.mult);
+                else if (a.type === 'rateAura') v.rateB += NV.buffPts(a.mult);
+                else { v.hasteB += NV.buffPts(a.spd); v.capP += NV.downPts(a.hp); v.auraAtk += a.atk || 0; }
               }
               break;
             case 'guardMoney': {
@@ -1888,19 +1909,32 @@ table.rank tr.me td{color:var(--gold)}
           }
         }
       }
+      // ためた ぶんを 倍率に（さいだい 4倍）
+      for (const u of this.units) {
+        u.rngMul = NV.buffMul(u.rngB); u.rateMul = NV.buffMul(u.rateB);
+        u.hpCap = NV.downMul(u.capP); u.spdX = NV.buffMul(u.hasteB);
+      }
+      for (const s of this.sides) {
+        s.um = { atk: NV.buffMul(s.umB.atk), rng: NV.buffMul(s.umB.rng), rate: NV.buffMul(s.umB.rate) };
+        for (const t in s.mods.tagDisc) s.mods.tagDisc[t] = 1 - NV.downMul(s.mods.tagDisc[t]);
+      }
     }
 
     atkMult(u) {
       const sd = this.sides[u.side];
-      let m = 1 + u.auraAtk + u.packAtk + sd.fm.atk + sd.handi.atk + (sd.fx.atkT > 0 ? sd.fx.atk : 0);
-      for (const b of u.buffs) m += b.atk || 0;
+      // 攻撃アップは ぜんぶ たしざんで かさなる（さいだい 4倍）
+      let b = u.auraAtk + u.packAtk + sd.fm.atk + sd.handi.atk + (sd.fx.atkT > 0 ? sd.fx.atk : 0);
+      for (const f of u.buffs) b += f.atk || 0;
+      let m = NV.buffMul(b);
       if (u.weakT > 0) m *= u.weakM;
       return m * u.grow;
     }
     spdMult(u) {
       const sd = this.sides[u.side];
-      let m = (1 + u.auraSpd + u.packSpd + sd.fm.spd) * (u.spdX || 1);
-      for (const b of u.buffs) m += b.spd || 0;
+      // 足の はやさアップも たしざんで かさなる（いちばんやりの 2倍も 「+100%」として 足す。さいだい 4倍）
+      let b = u.auraSpd + u.packSpd + sd.fm.spd + (u.hasteB || 0);
+      for (const f of u.buffs) b += f.spd || 0;
+      let m = NV.buffMul(b);
       m *= Math.min(u.slowT > 0 ? u.slowM : 1, u.auraSlowM || 1);
       if (sd.fx.spdDownT > 0) m *= 1 - sd.fx.spdDown;
       return m;
@@ -2337,7 +2371,7 @@ table.rank tr.me td{color:var(--gold)}
       }
       if (!e.noBounty) {
         // よびだされた キャラは 撃破大豆 1/4
-        const amt = Math.round(e.def.bounty * (ks.mods.bounty + ks.fm.bounty) * (e.summoned ? 0.25 : 1));
+        const amt = Math.round(e.def.bounty * NV.buffMul(ks.mods.bounty - 1 + ks.fm.bounty) * (e.summoned ? 0.25 : 1));
         const before = ks.money;
         ks.money = Math.min(this.cap(killer), ks.money + amt);
         ks.stats.bounty += Math.max(0, ks.money - before);
@@ -2467,7 +2501,7 @@ table.rank tr.me td{color:var(--gold)}
           this.sides[enemy].fx.lockT = Math.max(this.sides[enemy].fx.lockT, u.lock || 0);
           break;
       }
-      this.event({ k: 'ult', side, x: C.BASE_X[side], n: s.castle.idx + (mul > 1 ? 100 * Math.log2(mul) : 0) });
+      this.event({ k: 'ult', side, x: C.BASE_X[side], n: s.castle.idx + 100 * Math.round(mul - 1) });
       return true;
     }
 
@@ -4370,6 +4404,7 @@ table.rank tr.me td{color:var(--gold)}
       this.shakeT = 0; this.shakeA = 0; this.leader = 0; this.leadAt = -99; this.smokeAcc = [0, 0];
       this.t = 0; this.flash = 0;
       this.followFront = true;
+      this.zoom = 1;          // 2本指で ぎゅっと した 拡大率（1＝ふつう）
       this.onGold = null;
       this.moneyPos = null;
     }
@@ -4382,10 +4417,14 @@ table.rank tr.me td{color:var(--gold)}
     }
 
     resize(w, h, top, bottom) {
-      this.W = w; this.H = h;
+      this.W = w; this.H = h; this.lastSz = [w, h, top, bottom];
       const dpr = Math.min(3, G.devicePixelRatio || 1);
-      const k = clamp(Math.round(Math.min(h / 170, w / 330)), 1, 8);
-      this.k = k;
+      const k0 = clamp(Math.round(Math.min(h / 170, w / 330)), 1, 8);
+      // 拡大率：画面の ドットが にじまないよう、実際の 画素 1つぶん きざみに そろえる
+      const lim = this.zoomLimits(w, k0, dpr);
+      const kd = clamp(Math.round(k0 * this.zoom * dpr), lim[0], lim[1]);
+      const k = kd / dpr;
+      this.k0 = k0; this.k = k;
       this.Wv = Math.ceil(w / k); this.Hv = Math.ceil(h / k);
       this.buf.width = this.Wv; this.buf.height = this.Hv;
       this.cv.width = Math.round(w * dpr); this.cv.height = Math.round(h * dpr);
@@ -4396,6 +4435,30 @@ table.rank tr.me td{color:var(--gold)}
       this.clampCam();
     }
 
+    // 拡大率の はんい（画素 単位）：ちいさく するのは ステージ ぜんぶが 見えるまで、大きく するのは ふつうの 1.6倍まで
+    zoomLimits(w, k0, dpr) {
+      const L = C.FIELD * PX + 12;
+      const lo = Math.max(1, Math.min(Math.round(k0 * dpr), Math.floor(w * dpr / L)));
+      const hi = Math.max(lo, Math.round(k0 * 1.6 * dpr));
+      return [lo, hi];
+    }
+    // ax（画面の 横いち）の 下に ある 場所が うごかないように 拡大率を かえる
+    setZoom(z, ax) {
+      if (!this.lastSz) return false;
+      const [w, h, top, bottom] = this.lastSz, dpr = Math.min(3, G.devicePixelRatio || 1), k0 = this.k0 || 2;
+      const lim = this.zoomLimits(w, k0, dpr);
+      z = clamp(z, lim[0] / (k0 * dpr), lim[1] / (k0 * dpr));
+      const kdOld = Math.round(this.k * dpr);
+      this.zoom = z;
+      const kdNew = clamp(Math.round(k0 * z * dpr), lim[0], lim[1]);
+      if (kdNew === kdOld) return false;
+      if (ax == null) ax = w / 2;
+      const wv = this.cam - this.Wv / 2 + ax / this.k;
+      this.resize(w, h, top, bottom);
+      this.cam = wv - ax / this.k + this.Wv / 2;
+      this.followFront = false; this.clampCam();
+      return true;
+    }
     vx(x) { return (this.me === 0 ? x : C.FIELD - x) * PX; }
     sxv(v) { return Math.round(v - this.cam + this.Wv / 2); }
     clampCam() {
@@ -4406,7 +4469,8 @@ table.rank tr.me td{color:var(--gold)}
     panBy(dxCss) { this.cam -= dxCss / this.k; this.followFront = false; this.clampCam(); }
     centerOnFrac(f) { this.cam = f * C.FIELD * PX; this.followFront = false; this.clampCam(); }
     minimapRect() {
-      const w = Math.round(Math.min(170, this.Wv * 0.42));
+      // 拡大縮小しても 画面の上での 横はばは かわらない ように
+      const w = Math.round(Math.min(170 * (this.k0 || this.k), this.W * 0.42) / this.k);
       const x = Math.round((this.Wv - w) / 2), y = this.topV + 2;
       return { x: x * this.k, y: y * this.k, w: w * this.k, h: 7 * this.k, vx: x, vy: y, vw: w };
     }
@@ -4582,7 +4646,7 @@ table.rank tr.me td{color:var(--gold)}
             const extraTxt = { decree: mine2 ? 'あいては 外出禁止！' : '外出禁止…', freeze: '止まっている 敵は ダメージ2倍！', heal: mine2 ? 'しばらく ダメージ半分' : 'あいては しばらく ダメージ半分', overtime: mine2 ? '攻撃が 速くなった！' : 'あいての 攻撃が 速くなった', sale: mine2 ? '半額＆再生産 はやい！' : 'あいては 大安売り中' }[cs.ult.type];
             if (extraTxt) setTimeout(() => this.popText(x, 50, extraTxt, mine2 ? '#b8f818' : '#f83800', false, true), 900);
           }
-          const mul = Math.pow(2, Math.floor(amt / 100));
+          const mul = 1 + Math.floor(amt / 100);
           const u = cs.ult, mineSide = side === me;
           const um = (this.ultM && this.ultM[side]) || { atk: 1, rng: 1 };
           const fmt = v => Math.round(v * 100) / 100;
@@ -5634,6 +5698,8 @@ table.rank tr.me td{color:var(--gold)}
       '城の 体力が 35%を きると「ピンチ」：ひっさつ技が すぐ 使えるように なり、そのあとも 1.5倍の はやさで たまる。大逆転を ねらおう！',
       'デッキは キャラ5たい ＋ 城ひとつ。城で「ひっさつ技」（たまったら 右はしの ボタンで いつでも はつどう）と「とうしさき」が かわる。',
       '味方が たおれると、重さに おうじて ひっさつゲージが すこし たまる（かるい 1%・ふつう 2.5%・おもい 5%・ちょうおもい 12%）。おされている ほうが 逆転しやすい。',
+      'たたかいの 画面は 2本指で ぎゅっと ひろげる・ちぢめると 拡大縮小できる（パソコンは ホイール）。',
+      'バフは 重ねがけ できるが、同じ ステータスの アップは たしざんで かさなる（射程2倍を 2つで 3倍、3つで 4倍）。かさねるほど 1回あたりの のびは へり、さいだいは もとの 4倍。',
       '「ぜんこくせいは」：A国から Z国まで じゅんばんに せめていく。国ごとに デッキが きまっていて、あとの国ほど 強い。あいての デッキを 見てから へんせい しよう。',
     ], [['とじる', closeOverlay]], OUT);
   }
@@ -6464,6 +6530,7 @@ table.rank tr.me td{color:var(--gold)}
 
   // ------------------------------------------------------------ バトル
   const R = new NV.Renderer($('cv'));
+  R.zoom = +store.get('zoom', 1) || 1;
   R.onGold = () => { const m = $('b-money'); m.classList.remove('flash'); void m.offsetWidth; m.classList.add('flash'); };
 
   function startCpuBattle() {
@@ -6779,12 +6846,12 @@ table.rank tr.me td{color:var(--gold)}
     const pct = v => (v > 0 ? '+' : '') + Math.round(v * 100) + '%';
     const sec = v => Math.ceil(v) + '秒';
     L.push(['体力', `${dt.hp} / ${Math.round(dt.max * dt.cap)}` + (dt.cap < 0.999 ? `（上限 ${Math.round(dt.cap * 100)}%）` : ''), dt.cap < 0.999 ? false : null]);
-    if (Math.abs(dt.atk) >= 0.01) L.push(['攻撃力', pct(dt.atk), dt.atk > 0]);
+    const tp = k => (dt.top && dt.top[k] ? '（さいだい）' : '');
+    if (Math.abs(dt.atk) >= 0.01) L.push(['攻撃力', pct(dt.atk) + tp('atk'), dt.atk > 0]);
     if (dt.grow > 1.001) L.push(['成長', '攻撃 ×' + dt.grow, true]);
-    if (Math.abs(dt.spd) >= 0.01) L.push(['速さ', pct(dt.spd), dt.spd > 0]);
-    if (dt.spdX !== 1) L.push(['速さ', '×' + dt.spdX, dt.spdX > 1]);
-    if (dt.rng !== 1) L.push(['射程', '×' + dt.rng, true]);
-    if (dt.rate !== 1) L.push(['攻撃の はやさ', '×' + dt.rate, true]);
+    if (Math.abs(dt.spd) >= 0.01) L.push(['速さ', pct(dt.spd) + tp('spd'), dt.spd > 0]);
+    if (dt.rng !== 1) L.push(['射程', '×' + dt.rng + tp('rng'), true]);
+    if (dt.rate !== 1) L.push(['攻撃の はやさ', '×' + dt.rate + tp('rate'), true]);
     if (dt.slow > 0) L.push(['鈍足', sec(dt.slow), false]);
     if (dt.stop > 0) L.push(['停止', sec(dt.stop), false]);
     if (dt.weak > 0) L.push(['弱体', `攻撃 ${Math.round(dt.weakM * 100)}%・${sec(dt.weak)}`, false]);
@@ -7003,19 +7070,43 @@ table.rank tr.me td{color:var(--gold)}
     }
   }
 
-  // ------------------------------------------------------------ ステージのドラッグ
+  // ------------------------------------------------------------ ステージのドラッグ・2本指で 拡大縮小
   const cv = $('cv');
-  let drag = null;
+  let drag = null, pinch = null;
+  const pts = new Map();   // さわっている 指
+  const pinchInfo = () => {
+    const [a, b] = [...pts.values()];
+    return { d: Math.max(20, Math.hypot(a.x - b.x, a.y - b.y)), mx: (a.x + b.x) / 2 };
+  };
+  const zoomTo = (z, ax) => {
+    if (R.setZoom(z, ax)) { sizeCanvases(); store.set('zoom', Math.round(R.zoom * 100) / 100); }
+  };
   cv.addEventListener('pointerdown', e => {
     S.unlock();
     const p = toLocal(e);
+    pts.set(e.pointerId, p);
+    try { cv.setPointerCapture(e.pointerId); } catch (er) { /* なし */ }
+    if (pts.size === 2) {
+      // 2本め の 指：ドラッグを やめて 拡大縮小へ（タップ あつかい しない）
+      const pi = pinchInfo();
+      pinch = { d0: pi.d, z0: R.zoom, mx: pi.mx };
+      drag = null;
+      return;
+    }
+    if (pts.size > 2) return;
     const mm = R.minimapRect();
     const onMap = p.x >= mm.x - 10 && p.x <= mm.x + mm.w + 10 && p.y >= mm.y - 10 && p.y <= mm.y + mm.h + 14;
     drag = { x: p.x, y: p.y, sx: p.x, moved: 0, map: onMap, t: performance.now() };
     if (onMap) R.centerOnFrac((p.x - mm.x) / mm.w);
-    try { cv.setPointerCapture(e.pointerId); } catch (er) { /* なし */ }
   });
   cv.addEventListener('pointermove', e => {
+    if (pts.has(e.pointerId)) pts.set(e.pointerId, toLocal(e));
+    if (pinch && pts.size >= 2) {
+      const pi = pinchInfo();
+      R.panBy(pi.mx - pinch.mx); pinch.mx = pi.mx;   // 2本指の まま よこに うごかすと スクロール
+      zoomTo(pinch.z0 * pi.d / pinch.d0, pi.mx);
+      return;
+    }
     if (!drag) return;
     const p = toLocal(e);
     if (drag.map) { const mm = R.minimapRect(); R.centerOnFrac((p.x - mm.x) / mm.w); return; }
@@ -7024,17 +7115,35 @@ table.rank tr.me td{color:var(--gold)}
     drag.x = p.x;
     if (drag.moved > 6) R.panBy(dx);
   });
-  const endDrag = () => {
+  const endDrag = e => {
+    pts.delete(e.pointerId);
+    if (pinch) {
+      // 拡大縮小の あとは のこった 指で そのまま ドラッグ（タップには しない）
+      if (pts.size < 2) {
+        pinch = null;
+        const rest = [...pts.values()][0];
+        drag = rest ? { x: rest.x, y: rest.y, sx: rest.x, moved: 99, map: false, t: 0 } : null;
+      }
+      return;
+    }
     if (drag && !drag.map && drag.moved < 8 && performance.now() - drag.t < 450) {
       const B = app.B;
       const id = B && B.cur ? R.pick(drag.sx, drag.y, B.cur) : null;
       if (id != null) { S.play('tap', 0.5); openInfo(id); }
       else { R.followFront = true; closeInfo(); }
     }
-    drag = null;
+    if (!pts.size) drag = null;
   };
   cv.addEventListener('pointerup', endDrag);
-  cv.addEventListener('pointercancel', () => { drag = null; });
+  cv.addEventListener('pointercancel', e => { pts.delete(e.pointerId); if (pts.size < 2) pinch = null; if (!pts.size) drag = null; });
+  // パソコンでは ホイールで 拡大縮小
+  cv.addEventListener('wheel', e => {
+    e.preventDefault();
+    const p = toLocal(e);
+    zoomTo(R.zoom * (e.deltaY < 0 ? 1.12 : 1 / 1.12), p.x);
+  }, { passive: false });
+  // iPhone の Safari が ページごと 拡大しないように
+  document.addEventListener('gesturestart', e => e.preventDefault());
   root.addEventListener('contextmenu', e => e.preventDefault());
   root.addEventListener('pointerdown', () => S.unlock(), { capture: true });
 

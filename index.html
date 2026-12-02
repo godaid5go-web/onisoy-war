@@ -115,6 +115,13 @@ button:focus-visible{outline:3px dashed var(--gold);outline-offset:2px}
 .detail .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.1em .8em;margin:.4em 0;font-size:.9em}
 .detail .stats div{display:flex;justify-content:space-between;gap:.3em;border-bottom:1px dotted rgba(255,255,255,.25)}
 .detail .stats span:last-child{color:var(--gold)}
+.detail{position:relative}
+.detail .dtoggle{float:right;margin:0 0 .3em .4em;min-height:30px;font-size:.78em;padding:.15em .6em}
+.detail .dtoggle.sel{background:linear-gradient(#f8b800,#ac7c00);color:#000}
+.set-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35em;margin:.2em 0 .5em}
+.set-grid .btn{min-height:42px;font-size:.92em;white-space:normal;line-height:1.2}
+.set-grid .btn.sel{background:linear-gradient(#f8b800,#ac7c00);color:#000}
+#ov-box .sub{margin:.5em 0 .25em;font-size:.82em;color:#a4e4fc;border-top:1px dotted rgba(255,255,255,.35);padding-top:.35em}
 .detail ul{margin:.2em 0;padding-left:1.1em}
 .detail li{margin:.1em 0}
 .right{display:flex;flex-direction:column;gap:.45em;min-height:0}
@@ -122,6 +129,10 @@ button:focus-visible{outline:3px dashed var(--gold);outline-offset:2px}
 .filters .btn{flex:1;min-height:40px;font-size:.85em;padding:.15em .3em;flex-direction:column;gap:0;line-height:1.1}
 .filters .btn small{font-size:.72em;opacity:.8}
 .filters .btn.sel{background:linear-gradient(#f8b800,#ac7c00);color:#000}
+.filters .btn.tab-castle{flex:1;border-color:#f8b800}
+.filters .btn.tab-castle small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:7em}
+.gocs{display:inline-flex;align-items:center;gap:.25em;margin-left:.7em;font-size:.62em;padding:.1em .45em;border:.1em solid currentColor;border-radius:.3em;vertical-align:middle}
+.gocs canvas{width:1.6em;height:1.6em}
 .grid{flex:1;min-height:0;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(10.2em,1fr));gap:.35em;align-content:start;padding:.1em;touch-action:pan-y}
 .card{position:relative;display:block;padding:.25em .35em .25em .6em;text-align:left;box-shadow:0 0 0 .14em #000,inset 0 0 0 .12em #000,inset .45em 0 0 0 var(--ac)}
 .card:active{filter:brightness(1.4)}
@@ -233,6 +244,22 @@ table.rank tr.me td{color:var(--gold)}
 .ult.deny{animation:sh .25s steps(3)}
 .hud-bot .lock{position:absolute;left:9%;right:9%;top:0;bottom:max(.35em,env(safe-area-inset-bottom));display:none;align-items:center;justify-content:center;z-index:5;background:repeating-linear-gradient(-45deg,rgba(168,16,0,.82) 0 .6em,rgba(0,0,0,.82) .6em 1.2em);border:.15em solid #fcfcfc;border-radius:.3em;color:#fcfcfc;font-size:1.05em;text-shadow:1px 1px 0 #000;pointer-events:none}
 .hud-bot .lock.on{display:flex}
+.hpbox .elv{position:absolute;right:.3em;bottom:-1.25em;font-size:.62em;padding:0 .35em;background:rgba(0,0,0,.7);color:#fce0a8;border-radius:.2em;white-space:nowrap;pointer-events:none}
+.hpbox .elv.up{animation:elvup .9s steps(2) 3;color:#000;background:#fce0a8}
+@keyframes elvup{50%{background:#f8b800;color:#000}}
+.hpbox{position:relative}
+.hud-bot .wish{position:absolute;left:50%;bottom:calc(100% + .4em);transform:translateX(-50%);display:none;flex-direction:column;gap:.3em;z-index:8;padding:.5em;background:rgba(0,24,0,.92);border:.15em solid #b8f818;border-radius:.35em;min-width:18em;box-shadow:0 0 0 .15em #000}
+.hud-bot .wish.on{display:flex}
+.hud-bot .wish .wt{color:#b8f818;text-align:center;font-size:1em;text-shadow:1px 1px 0 #000}
+.hud-bot .wish .wb{display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:.35em .6em;border-color:#b8f818}
+.hud-bot .wish .wb b{font-size:1.1em;color:#fcfcfc}
+.hud-bot .wish .wb small{font-size:.7em;color:#fce0a8;line-height:1.3}
+.hud-bot .wish .wx{font-size:.8em;padding:.2em}
+.uslot.wishgo{border-color:#b8f818;animation:wgo .45s steps(2) infinite}
+@keyframes wgo{50%{box-shadow:0 0 0 .25em #b8f818,0 0 1em .4em rgba(184,248,24,.8)}}
+.uslot .cnt.orb{color:#fca044}
+.uslot .cnt.orb.ok{color:#000;background:#fca044}
+.money.over #m-now{color:#fcfc00;text-shadow:0 0 .3em #f8b800,1px 1px 0 #000}
 .pinch{position:absolute;inset:0;pointer-events:none;display:none;z-index:4;box-shadow:inset 0 0 3em 1.2em rgba(248,56,0,.55);animation:pp .7s ease-in-out infinite alternate}
 .pinch.on{display:block}
 @keyframes pp{from{opacity:.45}to{opacity:1}}
@@ -356,7 +383,7 @@ table.rank tr.me td{color:var(--gold)}
     <canvas id="cv"></canvas>
     <div class="hud-top" id="hud-top">
       <button class="btn win pause" id="b-pause" aria-label="ポーズ">II</button>
-      <div class="hpbox win en"><span id="lb-en">あいての しろ</span><div class="hpbar"><i id="hp-en"></i></div></div>
+      <div class="hpbox win en"><span id="lb-en">あいての しろ</span><div class="hpbar"><i id="hp-en"></i></div><span class="elv" id="lv-en">Lv1</span></div>
       <div class="timer win" id="b-time">5:00</div>
       <button class="btn win hbtn" id="b-names">なまえ</button>
       <button class="btn win hbtn" id="b-zukan">ずかん</button>
@@ -369,6 +396,7 @@ table.rank tr.me td{color:var(--gold)}
       <button class="btn win farm" id="b-farm"><span id="f-name">とうし</span><b id="f-lv">Lv1</b><span class="fc" id="f-cost">150</span></button>
       <div id="b-slots" style="display:contents"></div>
       <div class="lock" id="b-lock"></div>
+      <div class="wish" id="b-wish"></div>
       <button class="btn win ult" id="b-ult" aria-label="ひっさつ技"><span id="u-name">ひっさつ</span><span class="us" id="u-st">0%</span><div class="uc" id="u-fill"></div></button>
     </div>
     <div class="pinch" id="b-pinch"></div>
@@ -663,6 +691,24 @@ table.rank tr.me td{color:var(--gold)}
       abilities: [{ type: 'rescue', radius: 240, below: 0.7, stop: 240, carrySpd: 0.85 }],
       look: { shape: 'frog', color: '#58d854', color2: '#00a800', eye: '#fcfcfc', size: 1 },
       desc: 'かるくて 足の はやい カエル。前線で、近くに いる 味方の うち いちばん 体力の へった キャラ（体力7割いか）を かついで 城まで つれかえる。城に つくと その キャラは 全回復して、2ひきで また 前線へ。はこばれている 味方は ねらわれないが、カエルが たおれると その場に おちる。こうげきは しない。' },
+    { id: 'napakabu', name: 'ナパかぶ', frame: 'スタミナ', arch: 'ramp', ai: 'gamble', tags: ['saru'],
+      hp: 360, atk: 0, rate: 1, pre: 0.2, range: 60, area: false, speed: 140,
+      cost: 320, cd: 40,
+      abilities: [{ type: 'gamble', time: 4, stop: 300, up: 0.2, down: 0.2 }],
+      look: { shape: 'turnip', color: '#fcfcfc', color2: '#58d854', skin: '#f8b8a8', size: 1 },
+      desc: 'サルの なかまの 白い カブ。足が はやい。前線の うしろまで 行くと、こうげきの かわりに 大豆で ひと勝負して かえっていく。ぼうとう：大豆が 1〜3倍（上限を こえても いい）。ぼうらく：大豆が 0。たまに だいぼうとう（3倍＋味方ぜんいん 大強化）や だいぼうらく（0＋味方ぜんいん 大弱体）。とうしLvが 高いほど、ナパかぶが 強化されているほど（体力が へっていると 下がる）、いい 結果が 出やすい。勝負の とちゅうで たおされると なにも おきない。ダイズウイルスで うつされた キャラは、たたかいながら 1回だけ 勝負する（かえらない）。大豆は 上限の 3倍まで。' },
+    { id: 'inu', name: 'いぬ', frame: 'コンボ', arch: 'combo', ai: 'orb',
+      hp: 100, atk: 0, rate: 1, pre: 0.2, range: 60, area: false, speed: 0,
+      cost: 80, cd: 6,
+      abilities: [{ type: 'orb', need: 7, land: 1.1 }],
+      look: { shape: 'serpent', color: '#58d854', color2: '#00a800', size: 1 },
+      desc: 'なまえに はんして みどりの 龍。出すと すぐに オレンジの 玉に なって、戦場の どこかに とんでいく。味方が ふれると 玉を ゲット（玉は きえる）。敵が ふれると 玉を もっていかれる。その敵を たおすと 半分の かくりつで その場に おちる（のこりは くだける）。7こ あつめると 空が くらくなり、おくに いぬが あらわれる。そのあと もう1回 いぬを 出すと、3つの ねがいから 1つを えらんで かなえてくれる（てきを ふきとばせ／しろを こわせ／なかまを むてきに）。' },
+    { id: 'isha', name: 'いしゃ', frame: 'バランス', arch: 'neutral', ai: 'cure',
+      hp: 700, atk: 70, rate: 1.6, pre: 0.35, range: 160, area: false, speed: 70,
+      cost: 380, cd: 45,
+      abilities: [{ type: 'cure', dur: 15 }],
+      look: { shape: 'human', color: '#f0d0b0', color2: '#fcfcfc', color3: '#f8b800', hair: 'spiky', coat: true, eye: '#0078f8', size: 1 },
+      desc: 'ネズミてんちょうの 耳かじって 聴力 うしなわせた ネコに みみ かじられた ネズミてんちょうの 耳を 手術した 医者。出た しゅんかん、味方 ぜんいんの デバフと 状態異常（鈍足・停止・弱体・朝礼の 停止・カリフラー化）を なおし、ダイズウイルスで うつされた とくちょうも 消す。そのあと 15秒間、味方は デバフ・状態異常・ふっとばし・ウイルスに かからない。' },
     { id: 'gshark', name: '強盗のシャーク', frame: 'ディフェンス', arch: 'ctrl', ai: 'control',
       hp: 420, atk: 55, rate: 2.0, pre: 0.3, range: 160, area: false, speed: 60,
       cost: 320, cd: 9, tags: ['shark'],
@@ -813,12 +859,12 @@ table.rank tr.me td{color:var(--gold)}
       abilities: [{ type: 'hitIncome', amt: 2 }, { type: 'limit', n: 2 }],
       look: { shape: 'cabinet', color: '#a81000', color2: '#503000', size: 1.3 },
       desc: 'ゲームの きょうたいを のせた 山車。中量の 後衛。場に いる間、味方の こうげきが 当たるたびに 大豆+2（はんい攻撃でも 1回ぶん）。こうげきの 回数が 多い 小型を ならべるほど かせげる（場に 2台まで）。' },
-    { id: 'magma', name: '巨大マグマ龍', frame: 'ディフェンス', arch: 'ctrl', ai: 'magma',
-      hp: 2500, atk: 150, rate: 2.5, pre: 0.6, range: 220, area: true, speed: 40, kb: 2,
-      cost: 2400, cd: 60, bounty: 500, tags: ['big'],
-      abilities: [{ type: 'costDown', by: 'foes', per: 120, min: 500 }, { type: 'magmaWipe', hp: 300 }],
+    { id: 'magma', name: '巨大溶岩龍', frame: 'ディフェンス', arch: 'ctrl', ai: 'magma',
+      hp: 1400, atk: 100, rate: 2.5, pre: 0.6, range: 220, area: true, speed: 40, kb: 2,
+      cost: 1800, cd: 60, bounty: 400, tags: ['big'],
+      abilities: [{ type: 'costDown', by: 'all', per: 70, min: 400 }, { type: 'magmaWipe', hp: 300 }],
       look: { shape: 'dragon', color: '#d82800', color2: '#881400', size: 2.8 },
-      desc: '赤い 巨大な 龍。出た しゅんかん、マグマの ブレスで 体力300いかの キャラを 敵も 味方も ぜんぶ たおす。場に 相手の キャラが 1体 いるごとに 120 安くなる（さいてい 500）。見た目は 超大型だが、本体は そこまで 強くない。' },
+      desc: '赤い 巨大な 龍。出た しゅんかん、溶岩の ブレスで 体力300いかの キャラを 敵も 味方も ぜんぶ たおす。場に キャラが 1体 いるごとに（敵も 味方も）70 安くなる（さいてい 400）。場が こみあうほど 中型の 値段で 出せる。見た目は 超大型だが、本体は 弱い。' },
     // ---- コンボの フィニッシャー（場に いる間 ずっと 効く「常在効果」もち） ----
     { id: 'fafa', name: 'ファファファファッ君', frame: 'コンボ', arch: 'combo', ai: 'bomb',
       hp: 2700, atk: 170, rate: 2.6, pre: 0.6, range: 220, area: true, speed: 50, kb: 2,
@@ -854,6 +900,93 @@ table.rank tr.me td{color:var(--gold)}
     { k: 'heavy', label: 'おもい', sub: '400〜999', min: 400, max: 999 },
     { k: 'super', label: 'ちょうおもい', sub: '1000〜', min: 1000, max: 1e9 },
   ];
+
+  // へんせい画面の かんたん説明（こまかい 数字や しくみは「くわしく」で）
+  const BRIEF = {
+    daizuhei: 'いちばん 基本の まめ兵。安くて すぐ 出せる。',
+    kabemame: 'とにかく かたい 壁。うしろの 味方を まもる。',
+    onooni: 'おのを ふり回す 小鬼。攻撃が 速い。',
+    noppo: '足が とても 長い まめ。うしろから まとめて たたく。',
+    yuniyuni: 'ものすごい 速さで かける ユニコーン。前線に 一番乗り。',
+    sankyoudai: '3びき 同時に 出てくる 小さな だいず。数の 暴力。',
+    ouendan: 'サングラスで 旗を ふって おうえん。まわりの 味方が 強くなる。',
+    ouenoni: '出た しゅんかん 大だいこで おうえん！ 味方 ぜんいんが しばらく 強くなる。',
+    onisoisama: '敵を すりぬけて 城へ 一直線。城に 大ダメージ。ちなみに 偽物。',
+    goutou: '黒い キャップと サングラスの ジン。敵を たおすと 大豆を ぬすむ。',
+    interimegane: 'コテコテの メガネの 小ザル。いるだけで 味方の 再生産が 速くなる。',
+    broccoli: 'なかまの ブロコリーが 多いほど 強くなる。',
+    brocking: '攻撃は しない。ときどき ブロコリーを よびだす 王さま。',
+    broblo: '当たった 敵を かならず のけぞらせる。',
+    kanezuru: '五円玉を くわえた 鶴。城の前で 大豆を かせぐ。',
+    chokkinbako: 'カニみたいな ちょきんばこ。出すと さいふが 大きくなる。本体は よわい。',
+    kinnodaizu: 'いる 間、敵を たおして もらえる 大豆が ふえる。',
+    shacho: '前線と 城を いったりきたりして 大豆を はこぶ。攻撃は しない。',
+    kanisoi: 'だいず×カニの モンスター。分厚い 体で 前線を ささえる。ちょっきん！',
+    awanizaru: '山のように 大きな サル。妨害が 効かない。',
+    jiiya: 'クソデカ自転車に 乗った じいや。前線を つきぬけて 城を たたく。',
+    seirai: 'アオラジの コスプレを した じじい。ラジが そろうと 安くなり、ラジも 安くする。',
+    rainbowraji: '3枚羽の 虹色の 鳥。遠くの 敵に「きらめくはね」。',
+    bakapan: '巨大で どうもうな チンパンジー。大岩で 城を こわす。出せれば ほぼ 勝ち。',
+    ishigaki: '石垣のように かたい 超壁。とにかく 時間を かせぐ。',
+    sakuranbima: 'サクランボの 形の キノコ。当たった 敵の 足を おそくする。',
+    aoraji: '3枚羽の 青い 鳥。「ホフホフ」の 風で 敵を ふっとばす。',
+    kooorioni: '遠くから 氷の つぶて。敵を 止める。',
+    maa: '当たった 敵の 攻撃力を 下げる。',
+    iyashi: '十字架を かかげて、まわりの 味方を 回復する。',
+    tsurekaeru: 'かるくて 足の はやい カエル。弱った 味方を 城まで つれかえって 全回復させる。',
+    napakabu: 'サルの なかまの 白い カブ。大豆で ひと勝負！ ぼうとうか、ぼうらくか…。',
+    inu: 'なまえに はんして みどりの 龍。玉に なって 戦場へ。7こ あつめると ねがいを かなえる。',
+    isha: 'ネズミてんちょうの 耳かじって 聴力 うしなわせた ネコに みみ かじられた ネズミてんちょうの 耳を 手術した 医者。',
+    gshark: '青い 肌に 紺の モヒカン。敵を たおすと 相手の 大豆を もやす。',
+    fshark: 'モヒカンの 大男。強力な 炎の 範囲攻撃。シャークが いるほど 安い。',
+    shark: '大型キャラに 3倍ダメージ。',
+    fukuramufukurou: '敵に 近づくと ぷくーっと ふくらんで 大爆発。',
+    dancerraji: '足の 長い おどる ラジ。1回だけ たえて、たおすほど 強くなる。',
+    tshark: '自分の 城が たたかれると、ときどき タダで 出てくる。',
+    kinkoban: 'かたい 金庫の 盾。前線に いる間、大豆を ぬすまれない。',
+    ahoraji: 'アホそうな ラジ。味方を つれて 前線を とびこえる。着地で 足を くじいて たおれる。',
+    monomane: '近くの 味方の とくちょうを コピーして まわりに うつす ウイルス。',
+    warpmame: '前線で ワープの ゲートに なる。でも 敵も つかえる。',
+    romanhou: 'ロマン枠。味方の 体力を すって だいず砲を うつ ブロコリー。',
+    toomegane: 'まわりの 味方の 射程を のばす。',
+    sekkachi: 'やりを もった 大豆。とても 速い。まわりの 味方も 速くするが、すこし もろくなる。',
+    metronome: 'メトロノームを もった ノーム。まわりの 味方の 攻撃が 速くなる。',
+    ansatsu: '玄人向け。真っ黒な シャーク。タップした 相手を（味方でも！）遠くから ねらいうち。',
+    hissatsu: 'ヒーローの かっこうを した ネズミ。ひっさつ技を 2倍に する。ゲージを つかうほど 安い。',
+    buta: 'スーツを 着た 二足歩行の ぶた。出ると とうしが タダで 1Lv 上がる。',
+    wanisoi: 'ワニ。戦うほど ひっさつ技が たまる。',
+    teitoku: '白い ブロコリーの 提督。銃で うった 敵を たまに カリフラーに してしまう。',
+    kshark: 'キバを むきだしに した シャーク。出た しゅんかん「いかく」で 相手 全員の 攻撃ダウン。',
+    bucho: '出た しゅんかん、右どなりの キャラが すぐ 出せる。',
+    nezuten: 'ネコカフェを けいえい している ネズミの 店長。出ると ひっさつ技が まんたんに。',
+    rendashi: 'ゲームの きょうたいを のせた 山車。味方の こうげきが 当たるたびに 大豆。',
+    magma: '赤い 巨大な 龍。出ると 弱い キャラを 敵も 味方も ぜんぶ やく。こんでいるほど 安い。',
+    fafa: '見た目は 超大型だが 強さは ひかえめ。味方が たおれるほど 安くなる。まわりの 敵の 足を おそくする。',
+    bubiuma: 'ブドウ頭の 速攻キャラ。ゲージが たまると スイカマーに かくせい！',
+    suikama: 'ブビウマーが かくせいした すがた。スイカ頭の ムキムキの 化け物。',
+    kaichou: '妨害するほど 安くなる。妨害中の 敵に 大ダメージ。',
+  };
+  for (const u of NV.UNITS) u.brief = BRIEF[u.id] || u.sum || '';
+
+  // 攻撃が 当たった時の 見た目と 音（キャラごと。なければ とくちょうから きめる）
+  const HIT_STYLE = {
+    fshark: 'fire', magma: 'fire', gshark: 'fire', kooorioni: 'ice', sakuranbima: 'goo', maa: 'goo',
+    shark: 'slash', kshark: 'slash', onooni: 'slash', kanisoi: 'slash', ansatsu: 'shot', teitoku: 'shot',
+    interimegane: 'shot', rendashi: 'zap', kaichou: 'zap', rainbowraji: 'magic', yuniyuni: 'magic', dancerraji: 'magic',
+    aoraji: 'wind', awanizaru: 'heavy', suikama: 'heavy', fafa: 'heavy', jiiya: 'heavy', onisoisama: 'heavy', bubiuma: 'goo',
+    noppo: 'heavy', isha: 'shot', broblo: 'wind',
+  };
+  NV.hitStyle = def => {
+    if (HIT_STYLE[def.id]) return HIT_STYLE[def.id];
+    const ab = t => def.abilities.some(a => a.type === t);
+    if (ab('burn')) return 'fire';
+    if (ab('stop')) return 'ice';
+    if (ab('slow') || ab('weaken')) return 'goo';
+    if (ab('knock')) return 'wind';
+    if (def.tags.includes('big') || def.atk >= 300) return 'heavy';
+    if (def.range >= 280 && !def.area) return 'shot';
+    return 'punch';
+  };
 
   // 味方が たおれた時に たまる ひっさつゲージ（重さ＝コストの タブ ごと。ゲージ まんたんに たいする 割合）
   NV.DEATH_ULT = { light: 0.01, mid: 0.025, heavy: 0.05, super: 0.12 };
@@ -917,49 +1050,49 @@ table.rank tr.me td{color:var(--gold)}
   //   farm.inc … はたけの伸びの倍率（1 がふつう。どの城でも とうしで大豆は ちゃんと増える）
   //   farm.atk/cd/spd/def/bounty … とうしLvごとの ボーナス
   NV.CASTLES = [
-    { id: 'futsuu', name: '普通の城', arch: 'neutral', color: '#a81000',
+    { id: 'futsuu', style: 'castle', name: '普通の城', arch: 'neutral', color: '#a81000',
       ult: { type: 'cannon', name: 'だいず砲', charge: 50, dmg: 250, range: 1200,
              desc: '城から 大砲をうって、近くの敵に250ダメージ＋ふっとばす（大型は ふっとばない）。射程を うんと のばすと 相手の城にも とどく。' },
       farm: { name: null, inc: 1.3, desc: 'はたけ だけに とうしする。そのぶん 大豆の伸びが 大きい（×1.3）。' } },
-    { id: 'broco', name: 'ブロコリー城', arch: 'beat', color: '#00a800',
+    { id: 'broco', style: 'tree', name: 'ブロコリー城', arch: 'beat', color: '#00a800',
       ult: { type: 'rally', name: 'ブロコリー大行進', charge: 55, atk: 0.3, spd: 0.5, dur: 8, unit: 'broccoli', n: 10,
              desc: '味方全員 攻撃+30%・速さ+50%（8秒）。さらにブロコリーが10体出てくる。' },
       farm: { name: 'ブロコリー工場', what: '再生産', inc: 1, cd: 0.08, desc: '工場Lvごとに 再生産が8%速くなる。' } },
-    { id: 'moni', name: 'モニ社オフィス', arch: 'beat', color: '#7c7c7c',
+    { id: 'moni', style: 'building', name: 'モニ社オフィス', arch: 'beat', color: '#7c7c7c',
       ult: { type: 'overtime', name: 'ざんぎょう命令', charge: 50, dur: 10, inc: 0.5, rate: 1.6,
              desc: '全キャラの再生産が すぐ終わる。10秒間 味方 全員の 攻撃が 1.6倍速・大豆のたまる速さ+50%。' },
       farm: { name: '通勤路', what: '足の速さ', inc: 1, spd: 0.05, desc: '通勤路Lvごとに 味方の足の速さ+5%。' } },
-    { id: 'hmarket', name: 'H国市場', arch: 'beat', color: '#e45c10',
+    { id: 'hmarket', style: 'building', name: 'H国市場', arch: 'beat', color: '#e45c10',
       ult: { type: 'sale', name: '大売り出し', charge: 50, dur: 12, pct: 0.5, cdx: 2.5,
              desc: '12秒間 召喚コストが半額。その間 再生産も 2.5倍速。' },
       farm: { name: '商売', what: '撃破大豆', inc: 1, bounty: 0.1, desc: '商売Lvごとに 敵を倒して もらえる大豆+10%。' } },
-    { id: 'shachoch', name: 'シャチョーチャンネル', arch: 'ramp', color: '#6844fc',
+    { id: 'shachoch', style: 'tower', name: 'シャチョーチャンネル', arch: 'ramp', color: '#6844fc',
       ult: { type: 'superchat', name: 'スパチャの嵐', charge: 70, pct: 0.4, inv: 1, n: 12, dmg: 50, radius: 80,
              desc: 'すぐに 大豆が さいふ上限の40% ふえて、とうしLv+1。さらに 投げ銭12こが 敵に ふりそそぐ（1こ50ダメージ・はんい）。' },
       farm: { name: '収益化', what: '大豆', inc: 1.3, desc: '収益化で はたけの 大豆の伸びが 1.3倍。' } },
-    { id: 'pforest', name: 'P国原生林', arch: 'ramp', color: '#005800',
+    { id: 'pforest', style: 'tree', name: 'P国原生林', arch: 'ramp', color: '#005800',
       ult: { type: 'heal', name: '森のめぐみ', charge: 70, pct: 1, base: 1200, guard: 0.5, dur: 8,
              desc: '味方全員の体力を 全回復し、城を1200回復。8秒間 味方が 受ける ダメージ半分。' },
       farm: { name: '森の力', what: '攻撃力', inc: 1, atk: 0.04, desc: '森の力Lvごとに 味方の攻撃力+4%。' } },
-    { id: 'rajipark', name: 'ラジふれあいパーク', arch: 'ramp', color: '#f878f8',
+    { id: 'rajipark', style: 'tower', name: 'ラジふれあいパーク', arch: 'ramp', color: '#f878f8',
       ult: { type: 'flock', name: 'ラジの大群', charge: 65, dmg: 250, slow: 3,
              desc: '敵全員に250ダメージ＋3秒間 鈍足。' },
       farm: { name: '入園料', what: '大豆・再生産', inc: 1.15, cd: 0.03, desc: '入園料で 大豆の伸び1.15倍、Lvごとに 再生産+3%。' } },
-    { id: 'awani', name: 'アワニ湾', arch: 'ctrl', color: '#0058f8',
+    { id: 'awani', style: 'castle', name: 'アワニ湾', arch: 'ctrl', color: '#0058f8',
       ult: { type: 'wave', name: '大津波', charge: 55, dmg: 150,
              desc: '敵全員を ふっとばして150ダメージ（大型は ふっとばない）。' },
       farm: { name: '防波堤', what: '守り', inc: 1, def: 0.035, desc: '防波堤Lvごとに 味方が受けるダメージ-4%。' } },
-    { id: 'asashark', name: '朝のシャーク本社', arch: 'ctrl', color: '#0000bc',
+    { id: 'asashark', style: 'building', name: '朝のシャーク本社', arch: 'ctrl', color: '#0000bc',
       ult: { type: 'freeze', name: '朝礼', charge: 65, dur: 5, vuln: 2,
              desc: '敵全員を5秒間 停止（大型は 半分）。止まっている 間、敵が 受ける ダメージ2倍。' },
       farm: { name: '軍備', what: '攻撃力', inc: 1, atk: 0.04, desc: '軍備Lvごとに 味方の攻撃力+4%。' } },
-    { id: 'shisou', name: 'おにそ思想塔', arch: 'ctrl', color: '#d800cc',
+    { id: 'shisou', style: 'tower', name: 'おにそ思想塔', arch: 'ctrl', color: '#d800cc',
       ult: { type: 'missile', name: 'おにそミサイル', charge: 60, n: 8, dmg: 160, radius: 110,
              desc: 'ミサイル8発が 敵の いる場所に ランダムに 落ちる（1発160ダメージ・はんい）。かたまっている所ほど 何発も 当たる。' },
       farm: { name: '軍備', what: '攻撃力', inc: 1, atk: 0.04, desc: '軍備Lvごとに 味方の攻撃力+4%。' } },
-    { id: 'shiran', name: 'シラン市庁舎', arch: 'neutral', color: '#9878f8',
-      ult: { type: 'decree', name: '非常事態宣言', charge: 65, dur: 10, atk: 0.4, slow: 0.4, lock: 5,
-             desc: '10秒間 味方の攻撃+40%・敵の速さ-40%。さらに 5秒間 相手は キャラを 出せない（外出禁止）。' },
+    { id: 'shiran', style: 'building', name: 'シラン市庁舎', arch: 'neutral', color: '#9878f8',
+      ult: { type: 'decree', name: '非常事態宣言', charge: 65, dur: 10, atk: 0.4, slow: 0.4, lock: 9,
+             desc: '10秒間 味方の攻撃+40%・敵の速さ-40%。さらに 9秒間 相手は キャラを 出せない（外出禁止）。' },
       farm: { name: '行政', what: '攻撃力・再生産', inc: 1, atk: 0.02, cd: 0.03, desc: '行政Lvごとに 味方の攻撃力+2%・再生産+3%。' } },
   ];
   NV.CASTLE_INDEX = {};
@@ -997,7 +1130,7 @@ table.rank tr.me td{color:var(--gold)}
     teitoku: '銃で 敵を カリフラーに かえる', karifura: 'すがたを かえられた キャラ',
     hissatsu: 'ゲージを つかって 安く出る。ひっさつ技を 2倍', buta: '出ると とうし Lv+1', wanisoi: '戦うほど ひっさつ技が たまる',
     seirai: 'ラジ3体で 安くなる。ラジを 安くする', suikama: 'ブビウマーが かくせいした すがた', fshark: 'シャークが いるほど 安く 強い 炎の大男',
-    kshark: '出ると 相手 全員の 攻撃ダウン', magma: '出ると 体力の少ない キャラを ぜんぶ やく', nezuten: '出ると ひっさつ技が まんたん', rendashi: '味方の こうげき 1回ごとに 大豆', bucho: '出ると 右どなりが すぐ 出せる', fafa: '味方が たおれるほど 安い（タダまで）',
+    kshark: '出ると 相手 全員の 攻撃ダウン', magma: 'こむほど 安い・出ると 弱い キャラを ぜんぶ やく', nezuten: '出ると ひっさつ技が まんたん', tsurekaeru: '弱った 味方を 城へ はこんで 全回復', napakabu: '大豆で ひと勝負（ぼうとう／ぼうらく）', isha: '出ると 味方の 妨害を ぜんぶ なおす', inu: '玉を 7こ あつめて ねがいを かなえる', rendashi: '味方の こうげき 1回ごとに 大豆', bucho: '出ると 右どなりが すぐ 出せる', fafa: '味方が たおれるほど 安い（タダまで）',
     bubiuma: 'ゲージが たまると スイカマーに かくせい', kaichou: '妨害するほど 安い。妨害中の敵に 大ダメージ',
   };
 
@@ -1018,9 +1151,9 @@ table.rank tr.me td{color:var(--gold)}
   const pct = v => Math.round(v * 100) + '%';
   NV.tagName = t => ({ raji: 'ラジ', shark: 'シャーク', broco: 'ブロコリー', wall: 'かべキャラ', big: '大型' })[t] || t;
   // 値段が かわる キャラ
-  NV.costDownShort = a => a.by === 'ult' ? 'ゲージで 安く' : a.by === 'foes' ? 'あいての 数で 安く' : a.need != null ? NV.tagName(a.tag) + a.need + '体で 安く' : a.by === 'tag' ? NV.tagName(a.tag) + 'で 安く' : a.by === 'deaths' ? 'たおれた数で 安く' : '妨害で 安く';
+  NV.costDownShort = a => a.by === 'ult' ? 'ゲージで 安く' : a.by === 'foes' ? 'あいての 数で 安く' : a.by === 'all' ? 'キャラの 数で 安く' : a.need != null ? NV.tagName(a.tag) + a.need + '体で 安く' : a.by === 'tag' ? NV.tagName(a.tag) + 'で 安く' : a.by === 'deaths' ? 'たおれた数で 安く' : '妨害で 安く';
   // 召喚ボタンに 出す カウントの 名前
-  NV.costDownLabel = a => a.by === 'ult' ? 'ゲージ' : a.by === 'foes' ? 'あいて' : a.by === 'tag' ? NV.tagName(a.tag) : a.by === 'deaths' ? 'たおれ' : 'ぼうがい';
+  NV.costDownLabel = a => a.by === 'ult' ? 'ゲージ' : a.by === 'foes' ? 'あいて' : a.by === 'all' ? 'キャラ' : a.by === 'tag' ? NV.tagName(a.tag) : a.by === 'deaths' ? 'たおれ' : 'ぼうがい';
   // 一覧・説明の 値段（安くなる キャラは「1500→300」）
   NV.costText = def => { const a = def.abilities.find(x => x.type === 'costDown'); return a ? def.cost + '→' + a.min : String(def.cost); };
   NV.costShort = def => def.cost + (def.abilities.some(x => x.type === 'costDown') ? '↓' : '');
@@ -1074,6 +1207,9 @@ table.rank tr.me td{color:var(--gold)}
         case 'hitIncome': out.push('こうげきで 大豆'); break;
         case 'ultFill': out.push('ひっさつ まんたん'); break;
         case 'rescue': out.push('つれかえって 全回復'); break;
+        case 'gamble': out.push('大豆で ひと勝負'); break;
+        case 'cure': out.push('妨害を なおす'); break;
+        case 'orb': out.push('玉 7こで ねがい'); break;
         case 'income': out.push('大豆+' + a.perSec + '/秒'); break;
         case 'discount': out.push('コスト減'); break;
         case 'cdBoost': out.push('再生産UP'); break;
@@ -1119,7 +1255,7 @@ table.rank tr.me td{color:var(--gold)}
       case 'multiHit': return `${a.n}かいヒット`;
       case 'ld': return a.min >= 200 ? `遠方攻撃（${a.min}〜射程）` : `近すぎる敵（${a.min}より近く）には 当たらない`;
       case 'kamikaze': return '1回攻撃すると消える（近くの味方も まきぞえ）';
-      case 'carry': return `${a.after}秒後、近くの味方を つれて 相手の前線の 奥へ とぶ（着地で たおれる）`;
+      case 'carry': return `${a.after}秒後、近くの味方を つれて 相手の前線の 奥へ とぶ（着地で たおれる。ダイズウイルスで うつされた キャラは たおれず、はこばれた 先で また とぶ）`;
       case 'portal': return `前線で ワープゲートになる（${a.life}秒で きえる）。まわり${a.clear}に 敵が いる間は 味方は つかえない。敵も つかえる`;
       case 'roman': return `まわりの味方と 城の体力を すって ${a.need}ためると だいず砲（きょりは 射程しだい）`;
       case 'rangeAura': return `まわりの味方の 射程${a.mult}倍（重ねがけOK・たしざんで のびる）。自分の 城が はんいに 入っていれば、ひっさつ技の 射程・はんいも ${a.mult}倍`;
@@ -1131,6 +1267,7 @@ table.rank tr.me td{color:var(--gold)}
         if (a.by === 'ult') return `ひっさつ技の ゲージが たまっているほど 安くなる（まんたんで ${a.min}）。出すと ゲージを ぜんぶ つかう`;
         if (a.need != null) return `場に 味方の ${NV.tagName(a.tag)}が ${a.need}体 いじょう いると ${a.min}に なる`;
         if (a.by === 'foes') return `場に 相手の キャラが 1体 いるごとに ${a.per} 安くなる（さいてい ${a.min}）`;
+        if (a.by === 'all') return `場に キャラが 1体 いるごとに（敵も 味方も）${a.per} 安くなる（さいてい ${a.min}）`;
         return a.by === 'tag' ? `場に 味方の ${NV.tagName(a.tag)}が 1体 いるごとに ${a.per} 安くなる（さいてい ${a.min}）`
           : `${a.by === 'deaths' ? '味方が たおれる' : '味方が 妨害（鈍足・停止・弱体・ふっとばし）を 当てる'}たびに ${a.per} 安くなる（${a.min ? 'さいてい ' + a.min : 'タダまで さがる'}。出すと 0に もどる）`;
       case 'tagDiscount': return `場に いる間、味方の ${NV.tagName(a.tag)}の 召喚コスト -${pct(a.pct)}（重ねがけOK・かさねるほど のびは へる）`;
@@ -1151,6 +1288,9 @@ table.rank tr.me td{color:var(--gold)}
       case 'hitIncome': return `場に いる間、味方の こうげきが 当たるたびに 大豆+${a.amt}（はんい攻撃でも 1回ぶん）`;
       case 'ultFill': return '出た しゅんかん、城の ひっさつ技が すぐ 使えるように なる';
       case 'rescue': return `近くで いちばん 体力の へった 味方（${Math.round(a.below * 100)}%いか）を 城まで はこんで 全回復`;
+      case 'cure': return `出た しゅんかん、味方 ぜんいんの デバフ・状態異常・うつされた とくちょうを なおし、${a.dur}秒間 かからなくする（ふっとばしも）`;
+      case 'gamble': return `前線の うしろで ${a.time}秒 勝負。ぼうとう（大豆 1〜3倍）か ぼうらく（大豆 0）。まれに だいぼうとう／だいぼうらく（味方ぜんいんに 大強化／大弱体）`;
+      case 'orb': return `出ると 玉に なって 戦場の どこかへ。味方が ふれると ゲット、敵が ふれると もっていかれる（たおすと 半分の かくりつで おとす）。${a.need}こで いぬが あらわれ、つぎに 出すと ねがいを 1つ かなえる`;
       case 'discount': return `場にいる間 召喚コスト-${pct(a.pct)}`;
       case 'cdBoost': return `場にいる間 再生産${pct(a.pct)}速く`;
       case 'bountyUp': return `場にいる間 撃破大豆×${a.mult}`;
@@ -1275,7 +1415,7 @@ table.rank tr.me td{color:var(--gold)}
   const C = NV.CONFIG;
   const DT = 1 / C.TPS;
   // モノマネで うつせない とくちょう
-  const NO_COPY = ['limit', 'swarm', 'copy', 'carry', 'rescue', 'portal', 'assassin', 'roman', 'evolve', 'costDown', 'investUp', 'resetRight', 'intimidate', 'ultFill', 'hitIncome', 'magmaWipe'];
+  const NO_COPY = ['limit', 'swarm', 'copy', 'rescue', 'portal', 'assassin', 'roman', 'evolve', 'costDown', 'investUp', 'resetRight', 'intimidate', 'ultFill', 'hitIncome', 'magmaWipe', 'orb', 'cure'];
   const copyable = def => (def._base ? def._base : def).abilities.filter(a => !NO_COPY.includes(a.type));
   // とくちょうを 足した キャラデータ（ユニットごとの コピー）
   function withAbilities(def, abs, area) {
@@ -1315,6 +1455,8 @@ table.rank tr.me td{color:var(--gold)}
       this.nextId = 1;
       this.events = [];
       this.pending = []; // あとで 起きる こと（ミサイルの 着弾など）
+      this.orbs = [];    // いぬの 玉
+      this.orbId = 1;
       this.evId = 1;
       this.queue = [];
       this.over = null;
@@ -1336,6 +1478,7 @@ table.rank tr.me td{color:var(--gold)}
         baseHp: C.BASE_HP,
         mods: { inc: 0, discount: 0, cdBoost: 0, bounty: 1, guard: false, tagDisc: {} },
         ctr: { deaths: 0, disrupt: 0 }, // 値段が かわる キャラ用の カウント（たおれた味方・妨害の数）
+        orbN: 0, wish: false,           // いぬ：あつめた 玉の 数・ねがいを かなえられる
         stats: newStats(),
       }));
       for (const s of this.sides) {
@@ -1350,6 +1493,8 @@ table.rank tr.me td{color:var(--gold)}
     time() { return this.tick / C.TPS; }
     timeLeft() { return Math.max(0, C.TIME_LIMIT - this.time()); }
     cap(side) { const s = this.sides[side]; return C.FARM[s.farm].cap + s.capBonus; }
+    // 大豆を ふやす（上限まで。ナパかぶで 上限を こえている 時は へらさない）
+    capAdd(side, cur, amt) { const cap = this.cap(side); return cur >= cap ? cur : Math.min(cap, cur + amt); }
     incomePerSec(side) {
       const s = this.sides[side];
       const base = C.FARM[0].inc + (C.FARM[s.farm].inc - C.FARM[0].inc) * (s.castle.farm.inc || 1);
@@ -1371,6 +1516,7 @@ table.rank tr.me td{color:var(--gold)}
     costCount(side, a) {
       if (a.by === 'tag') { let n = 0; for (const u of this.units) if (u.side === side && u.st !== 'die' && u.def.tags.includes(a.tag)) n++; return n; }
       if (a.by === 'foes') { let n = 0; for (const u of this.units) if (u.side !== side && u.st !== 'die') n++; return n; }
+      if (a.by === 'all') { let n = 0; for (const u of this.units) if (u.st !== 'die') n++; return n; }   // 敵も 味方も ぜんぶ
       if (a.by === 'ult') return Math.floor(Math.min(1, this.sides[side].ultT / this.ultCharge(side)) * 100);
       return this.sides[side].ctr[a.by] || 0;
     }
@@ -1394,7 +1540,7 @@ table.rank tr.me td{color:var(--gold)}
       const s = this.sides[u.side], g = s.mods.hitInc;
       if (!g) return;
       const before = s.money;
-      s.money = Math.min(this.cap(u.side), s.money + g);
+      s.money = this.capAdd(u.side, s.money, g);
       s.stats.income += s.money - before;
       s.stats.renda = (s.stats.renda || 0) + (s.money - before);
       s.rendaAcc = (s.rendaAcc || 0) + (s.money - before);
@@ -1415,7 +1561,14 @@ table.rank tr.me td{color:var(--gold)}
       if (!def || this.over) return false;
       if (s.cds[i] > 0) return false;
       if (s.money < this.cost(side, def)) return false;
+      if (NV.ab(def, 'orb')) return !s.wish; // いぬ：ねがいの 時は wish で
       return this.roomFor(side, def);
+    }
+    // いぬ：玉が そろって ねがいを かなえられる
+    canWish(side, i) {
+      const s = this.sides[side], def = s.party[i];
+      if (!def || this.over || !NV.ab(def, 'orb') || !s.wish || s.fx.lockT > 0) return false;
+      return s.cds[i] <= 0 && s.money >= this.cost(side, def);
     }
     roomFor(side, def) {
       const sw = NV.ab(def, 'swarm');
@@ -1466,7 +1619,7 @@ table.rank tr.me td{color:var(--gold)}
         const inc = this.incomePerSec(s.side) * DT;
         const cap = this.cap(s.side);
         const before = s.money;
-        s.money = Math.min(cap, s.money + inc);
+        if (s.money < cap) s.money = Math.min(cap, s.money + inc);
         s.stats.income += Math.max(0, s.money - before);
         if (s.rendaAcc > 0 && this.tick % C.TPS === 0) {
           this.event({ k: 'renda', side: s.side, x: s.mods.hitX != null ? s.mods.hitX : C.BASE_X[s.side], amt: Math.round(s.rendaAcc) });
@@ -1481,6 +1634,7 @@ table.rank tr.me td{color:var(--gold)}
       // ユニット
       const list = this.units.slice();
       for (const u of list) this.updateUnit(u);
+      this.updateOrbs();
       this.units = this.units.filter(u => !u.dead);
 
       this.tick++;
@@ -1496,6 +1650,7 @@ table.rank tr.me td{color:var(--gold)}
       else if (cmd.a === 'farm') this.farmUp(side);
       else if (cmd.a === 'surr') this.finish(1 - side, 'surrender');
       else if (cmd.a === 'ult') this.ult(side);
+      else if (cmd.a === 'wish') this.wish(side, cmd.i | 0, cmd.c | 0);
       else if (cmd.a === 'mark') this.sides[side].mark = cmd.id == null ? null : +cmd.id; // 暗殺のシャークが ねらう相手
       else if (cmd.a === 'look') this.sides[side].look = cmd.id == null ? null : +cmd.id; // 説明を 見ている キャラ
     }
@@ -1515,6 +1670,8 @@ table.rank tr.me td{color:var(--gold)}
       const cdn = NV.ab(def, 'costDown');
       if (cdn && cdn.by === 'ult') s.ultT = 0; // ひっさつ厨：ゲージを ぜんぶ つかう
       else if (cdn && cdn.by !== 'tag') s.ctr[cdn.by] = 0;
+      // いぬ：キャラでは なく 玉に なって とんでいく
+      if (NV.ab(def, 'orb')) { this.throwOrb(side, def); return true; }
       const fresh = this.deploy(side, def);
       // ブチョー：へんせいで 右どなりの キャラの 再生産を すぐ 終わらせる
       if (NV.ab(def, 'resetRight')) {
@@ -1551,7 +1708,7 @@ table.rank tr.me td{color:var(--gold)}
         s.capBonus += bk.cap; s.incBonus += bk.income;
         this.event({ k: 'bank', side, x: fresh[0].x, amt: bk.cap });
       }
-      // 巨大マグマ龍：体力の すくない キャラを 敵も 味方も ぜんぶ たおす
+      // 巨大溶岩龍：体力の すくない キャラを 敵も 味方も ぜんぶ たおす
       const mw = NV.ab(def, 'magmaWipe');
       if (mw) {
         let nf = 0, nm = 0;
@@ -1573,6 +1730,18 @@ table.rank tr.me td{color:var(--gold)}
         this.disrupted(side, n);
         this.event({ k: 'intim', side, x: fresh[0].x, amt: n });
       }
+      // いしゃ：味方 ぜんいんの デバフ・状態異常を なおし、しばらく かからなくする
+      const cu = NV.ab(def, 'cure');
+      if (cu) {
+        let n = 0;
+        for (const v of this.units) {
+          if (v.side !== side || v.st === 'die') continue;
+          n += this.cleanse(v);
+          v.cureT = cu.dur;
+        }
+        if (s.fx.spdDownT > 0) { s.fx.spdDownT = 0; n++; }
+        this.event({ k: 'cure', side, x: fresh[0].x, amt: n });
+      }
       // ネズてん：ひっさつ技の ゲージが まんたんに なる
       if (NV.ab(def, 'ultFill')) {
         s.ultT = s.castle.ult.charge;
@@ -1585,6 +1754,144 @@ table.rank tr.me td{color:var(--gold)}
         this.event({ k: 'invest', side, x: fresh[0].x, amt: up ? s.farm + 1 : 0 });
       }
       return fresh;
+    }
+
+    // ---------- いぬの 玉 ----------
+    throwOrb(side, def) {
+      const ob = NV.ab(def, 'orb'), d = this.dir(side);
+      const a = C.BASE_X[side] + d * 220, b = C.BASE_X[1 - side] - d * 220;
+      const to = a + (b - a) * this.rand();
+      const o = { id: this.orbId++, side, from: C.BASE_X[side], to, x: C.BASE_X[side], st: 'fly', t: 0, dur: ob.land, by: null, grace: 0 };
+      this.orbs.push(o);
+      this.event({ k: 'orbthrow', side, x: C.BASE_X[side], amt: Math.round(to) });
+    }
+    updateOrbs() {
+      if (!this.orbs.length) return;
+      const R = 16;
+      for (const o of this.orbs) {
+        if (o.st === 'fly') {
+          o.t += DT; const p = Math.min(1, o.t / o.dur);
+          o.x = o.from + (o.to - o.from) * p;
+          if (p >= 1) { o.st = 'ground'; o.x = o.to; this.event({ k: 'orbland', side: o.side, x: o.x }); }
+          continue;
+        }
+        if (o.st === 'held') {
+          const c = this.units.find(u => u.id === o.by);
+          if (!c || c.st === 'die' || c.dead) {
+            if (c) o.x = c.x;
+            // たおしても かならず おとすとは かぎらない（半分は くだける）
+            if (this.rand() < 0.5) { o.st = 'ground'; o.by = null; o.grace = 0.4; this.event({ k: 'orbdrop', side: o.side, x: o.x }); }
+            else { o.gone = true; this.event({ k: 'orbbreak', side: o.side, x: o.x }); }
+          } else o.x = c.x;
+          continue;
+        }
+        if (o.grace > 0) { o.grace -= DT; continue; }
+        // 味方が ふれたら ゲット（さきに しらべる）、敵が ふれたら もっていかれる
+        let mine = null, foe = null;
+        for (const u of this.units) {
+          if (u.st === 'die' || u.air || Math.abs(u.x - o.x) > R) continue;
+          if (u.side === o.side) { mine = u; break; }
+          if (!foe) foe = u;
+        }
+        if (mine) {
+          const s = this.sides[o.side];
+          o.gone = true;
+          if (!s.wish) {
+            s.orbN = Math.min(7, s.orbN + 1);
+            this.event({ k: 'orbget', side: o.side, x: o.x, amt: s.orbN });
+            if (s.orbN >= 7) { s.wish = true; this.event({ k: 'dragon', side: o.side, x: C.BASE_X[o.side] }); }
+          } else this.event({ k: 'orbget', side: o.side, x: o.x, amt: 7 });
+        } else if (foe) {
+          o.st = 'held'; o.by = foe.id;
+          this.event({ k: 'orbsteal', side: o.side, x: o.x });
+        }
+      }
+      this.orbs = this.orbs.filter(o => !o.gone);
+    }
+    // いぬの ねがい：0 てきを ふきとばせ／1 しろを こわせ／2 なかまを むてきに
+    wish(side, i, c) {
+      if (!this.canWish(side, i)) return false;
+      const s = this.sides[side], def = s.party[i], en = 1 - side, cost = this.cost(side, def);
+      s.money -= cost; s.cds[i] = def.cd; s.stats.spent += cost; s.stats.summons++;
+      c = clamp(c | 0, 0, 2);
+      if (c === 0) {
+        for (const e of this.units.slice()) {
+          if (e.side === side || e.st === 'die') continue;
+          this.damage(e, 3000, null, true, C.KB_DIST * 2.5);
+          s.stats.dmgUnits += 3000;
+        }
+      } else if (c === 1) {
+        const dmg = Math.round(C.BASE_HP * 0.35);
+        this.sides[en].baseHp = Math.max(0, this.sides[en].baseHp - dmg);
+        s.stats.dmgBase += dmg;
+      } else {
+        for (const u of this.units) {
+          if (u.side !== side || u.st === 'die') continue;
+          u.hp = u.maxHp; u.healFx = 1.2;
+          u.slowT = 0; u.stopT = 0; u.weakT = 0;
+          u.buffs.push({ atk: 1, spd: 0.5, t: 20 });
+        }
+        for (let k = 0; k < 5; k++) if (k !== i) s.cds[k] = 0;
+      }
+      s.orbN = 0; s.wish = false;
+      this.event({ k: 'wish', side, x: C.BASE_X[en], amt: c });
+      return true;
+    }
+    // ナパかぶ：いい 結果が 出る かくりつ（とうしLv・強化・体力で かわる）
+    gambleP(u) {
+      const s = this.sides[u.side];
+      const p = 0.4 + 0.035 * s.farm + 0.25 * (this.atkMult(u) - 1) - 0.2 * (1 - u.hp / u.maxHp);
+      return clamp(p, 0.15, 0.85);
+    }
+    // ナパかぶの 勝負の けっか（大豆は 上限の 3倍まで）
+    resolveGamble(u, gb) {
+      const s = this.sides[u.side];
+      const pg = this.gambleP(u);
+      const r1 = this.rand(), r2 = this.rand();
+      const good = r1 < pg, big = r2 < (good ? gb.up : gb.down);
+      let kind, k = 0;
+      const before = s.money;
+      if (good) {
+        k = big ? 3 : 1 + 2 * this.rand();
+        s.money = Math.min(this.cap(u.side) * 3, Math.round(s.money * k));
+        kind = big ? 3 : 2;
+        if (big) for (const v of this.units) if (v.side === u.side && v.st !== 'die') v.buffs.push({ atk: 1, spd: 0.5, t: 15 });
+      } else {
+        s.money = 0;
+        kind = big ? 0 : 1;
+        if (big) for (const v of this.units) {
+          if (v.side !== u.side || v.st === 'die') continue;
+          v.weakT = Math.max(v.weakT, 12); v.weakM = Math.min(v.weakM === 1 ? 1 : v.weakM, 0.5);
+          v.slowT = Math.max(v.slowT, 12); v.slowM = Math.min(v.slowT > 0 && v.slowM < 1 ? v.slowM : 1, 0.6);
+        }
+      }
+      s.stats.income += Math.max(0, s.money - before);
+      this.event({ k: 'gamble', side: u.side, x: u.x, amt: kind * 1000 + Math.round(k * 100) });
+      u.gbDone = true;
+    }
+    gambleAct(u, gb, d) {
+      const base = C.BASE_X[u.side], s = this.sides[u.side];
+      if (u.gbDone) {
+        // 勝負が おわったら 城へ かえって いなくなる
+        u.back = true; u.st = 'walk';
+        u.x -= d * u.def.speed * this.spdMult(u) * DT;
+        if ((u.x - base) * d <= 20) { u.dead = true; u.st = 'die'; }
+        return;
+      }
+      if (u.gbT > 0) {
+        u.st = 'idle'; u.gbT -= DT;
+        if (u.gbT > 0) return;
+        this.resolveGamble(u, gb);
+        return;
+      }
+      // 前線の うしろまで すすむ（敵が 近いか、いちばん前の 味方の すこし うしろで とまる）
+      let front = 200;
+      for (const v of this.units) if (v.side === u.side && v !== u && v.st !== 'die' && !v.air && !NV.ab(v.def._base || v.def, 'gamble')) front = Math.max(front, (v.x - base) * d - 90);
+      u.back = false;
+      if (this.nearest(u) <= gb.stop || (u.x - base) * d >= front) { u.gbT = gb.time; u.st = 'idle'; this.event({ k: 'gbstart', side: u.side, x: u.x }); return; }
+      u.st = 'walk';
+      u.x += d * u.def.speed * this.spdMult(u) * DT;
+      u.x = clamp(u.x, C.BASE_X[1], C.BASE_X[0]);
     }
 
     farmUp(side) {
@@ -1615,7 +1922,8 @@ table.rank tr.me td{color:var(--gold)}
     // カリフラー提督の 銃：てきを カリフラーに かえてしまう
     polymorph(e, intoId) {
       const nd = NV.UNIT_INDEX[intoId];
-      if (!nd || e.st === 'die' || e.def.id === intoId) return;
+      if (!nd || e.st === 'die' || e.def.id === intoId || e.cureT > 0) return;
+      if (!e.origDef) e.origDef = e.def._base || e.def;
       const ratio = e.hp / e.maxHp;
       e.def = nd; e.maxHp = nd.hp; e.hp = Math.max(1, Math.round(nd.hp * ratio));
       e.th = this.kbThresholds(nd).filter(t => t < e.hp); e.kbIdx = 0;
@@ -1689,6 +1997,8 @@ table.rank tr.me td{color:var(--gold)}
         charge: Math.round(u.charge || 0), survived: !!u.survived,
         gate: u.planted ? { left: Math.max(0, Math.ceil(NV.ab(u.def, 'portal').life - u.portalT)), ok: !!u.gateOk } : null,
         evo: NV.ab(u.def, 'evolve') ? Math.round(Math.min(1, u.evo) * 100) : -1,
+        luck: NV.ab(u.def, 'gamble') && !u.gbDone ? Math.round(this.gambleP(u) * 100) : -1,
+        behind: !!u.behind,
         vuln: u.vulnT > 0 ? r2(u.vulnM) : 0,
         aslow: u.auraSlowM < 1 ? r2(u.auraSlowM) : 0,
         brk: u.breakM > 1 ? r2(u.breakM) : 0,
@@ -1709,6 +2019,15 @@ table.rank tr.me td{color:var(--gold)}
       // つれかえる：前線で いちばん 体力の へった 味方を かついで 城へ。ついたら 全回復
       const rs = NV.ab(def, 'rescue');
       if (rs) { this.rescueAct(u, rs, d); return true; }
+      const gb = NV.ab(def, 'gamble');
+      if (gb) {
+        if (NV.ab(def._base || def, 'gamble')) { this.gambleAct(u, gb, d); return true; }
+        // ダイズウイルスで うつされた：たたかいながら 1回だけ 勝負する（かえらない）
+        if (!u.gbDone) {
+          if (!(u.gbT > 0)) { u.gbT = gb.time; this.event({ k: 'gbstart', side: u.side, x: u.x }); }
+          else { u.gbT -= DT; if (u.gbT <= 0) { u.gbT = 0; this.resolveGamble(u, gb); } }
+        }
+      }
       // アホラジ：しばらくすると 近くの味方を つれて とびあがり、相手の前線の 奥に 着地
       const ca = NV.ab(def, 'carry');
       if (ca && !u.carried && u.age >= ca.after) {
@@ -1718,9 +2037,12 @@ table.rank tr.me td{color:var(--gold)}
         for (const e of this.units) if (e.side === enemy && e.st !== 'die' && !e.air) { const r = (e.x - u.x) * d; if (r > 0 && (ef === null || r > ef)) ef = r; }
         const maxR = (C.BASE_X[enemy] - u.x) * d - 140;
         const to = Math.max(200, Math.min(ef === null ? 1100 : ef + ca.over, maxR));
-        const group = this.units.filter(v => v !== u && v.side === u.side && v.st !== 'die' && !v.air && v.def.speed > 0 && Math.abs(v.x - u.x) <= ca.radius && !NV.ab(v.def, 'carry'));
+        // もとから アホラジの キャラは はこばない。ダイズウイルスで うつされた 運び屋は はこべる（ついた先で また とぶ＝連鎖）
+        // 動かない キャラ（かねづる・ブロコリー王 など）も はこべる。ついた先で そのまま 仕事する
+        const group = this.units.filter(v => v !== u && v.side === u.side && v.st !== 'die' && !v.air && !v.behind && Math.abs(v.x - u.x) <= ca.radius && !NV.ab(v.def._base || v.def, 'carry') && !NV.ab(v.def, 'portal') && !NV.ab(v.def, 'commute'));
         group.forEach((v, k) => { v.air = { to: u.x + d * (to - 20 - (k % 4) * 22), carrier: false }; v.atkT = -1; });
-        u.air = { to: u.x + d * to, carrier: true }; u.atkT = -1;
+        // もとから アホラジの キャラだけ 着地で たおれる（うつされた 運び屋は たおれない）
+        u.air = { to: u.x + d * to, carrier: !!NV.ab(def._base || def, 'carry') }; u.atkT = -1;
         this.event({ k: 'carry', side: u.side, x: u.x, amt: group.length });
         return true;
       }
@@ -1743,7 +2065,7 @@ table.rank tr.me td{color:var(--gold)}
           u.cpT = 0;
           let n = 0;
           for (const v of this.units) {
-            if (v === u || v.side !== u.side || v.st === 'die' || v.infected === u.copyFrom || NV.ab(v.def, 'copy') || Math.abs(v.x - u.x) > cp.radius) continue;
+            if (v === u || v.side !== u.side || v.st === 'die' || v.infected === u.copyFrom || NV.ab(v.def, 'copy') || v.cureT > 0 || Math.abs(v.x - u.x) > cp.radius) continue;
             if (this.rand() >= cp.chance) continue;
             v.def = withAbilities(v.def, u.copyAbs, u.copyArea); v.infected = u.copyFrom; v.ghost = v.ghost || !!NV.ab(v.def, 'ghost'); n++;
           }
@@ -1993,10 +2315,30 @@ table.rank tr.me td{color:var(--gold)}
       for (const f of u.buffs) b += f.spd || 0;
       let m = NV.buffMul(b);
       m *= Math.min(u.slowT > 0 ? u.slowM : 1, u.auraSlowM || 1);
-      if (sd.fx.spdDownT > 0) m *= 1 - sd.fx.spdDown;
+      if (sd.fx.spdDownT > 0 && !(u.cureT > 0)) m *= 1 - sd.fx.spdDown;
       return m;
     }
-    immune(u, what) { const im = NV.ab(u.def, 'immune'); return !!(im && im.list.includes(what)); }
+    immune(u, what) {
+      // いしゃの まもり：デバフ・状態異常・ふっとばし に かからない
+      if (u.cureT > 0 && (what === 'slow' || what === 'stop' || what === 'weaken' || what === 'knock' || what === 'poly')) return true;
+      const im = NV.ab(u.def, 'immune'); return !!(im && im.list.includes(what));
+    }
+    // いしゃ：デバフと 状態異常を なおす（うつされた とくちょう・カリフラー化も もどす）
+    cleanse(v) {
+      let n = 0;
+      if (v.slowT > 0 || v.stopT > 0 || v.weakT > 0 || v.vulnT > 0 || v.auraSlowM < 1) n++;
+      v.slowT = 0; v.slowM = 1; v.stopT = 0; v.weakT = 0; v.weakM = 1; v.vulnT = 0; v.vulnM = 1; v.auraSlowM = 1;
+      if (v.origDef && v.def !== v.origDef) {
+        const od = v.origDef, ratio = v.hp / v.maxHp;
+        v.def = od; v.maxHp = od.hp; v.hp = Math.max(1, Math.round(od.hp * ratio));
+        v.th = this.kbThresholds(od).filter(t => t < v.hp); v.kbIdx = 0; v.atkT = -1;
+        v.origDef = null; n++;
+      }
+      if (v.def._base && v.infected >= 0) {
+        v.def = v.def._base; v.infected = -1; v.ghost = !!NV.ab(v.def, 'ghost'); n++;
+      }
+      return n;
+    }
 
     // e が u から見てどれだけ前にいるか。すりぬけてきた敵は後ろにいても「ふりむいて」攻撃できる
     rel(u, e, d) { const r = (e.x - u.x) * d; return e.ghost && r < 0 ? -r : r; }
@@ -2024,6 +2366,8 @@ table.rank tr.me td{color:var(--gold)}
       if (u.vulnT > 0) { u.vulnT -= DT; if (u.vulnT <= 0) u.vulnM = 1; }
       if (u.healFx > 0) u.healFx -= DT;
       if (u.kbGrace > 0) u.kbGrace -= DT;
+      // いしゃの まもり中は デバフ・状態異常が つかない
+      if (u.cureT > 0) { u.cureT -= DT; u.slowT = 0; u.stopT = 0; u.weakT = 0; u.vulnT = 0; u.vulnM = 1; u.auraSlowM = 1; }
       if (u.buffs.length) { for (const b of u.buffs) b.t -= DT; u.buffs = u.buffs.filter(b => b.t > 0); }
 
       if (u.st === 'die') {
@@ -2034,6 +2378,8 @@ table.rank tr.me td{color:var(--gold)}
         return;
       }
       // アホラジに つれられて 空を とんでいる
+      // 城の うらに いる：うごかない・こうげきしない
+      if (u.behind) { u.st = 'idle'; u.atkT = -1; return; }
       if (u.air && u.air.by != null) {
         // つれかえるに はこばれている（カエルが いなくなったら その場に おちる）
         const c = this.units.find(w => w.id === u.air.by);
@@ -2051,6 +2397,13 @@ table.rank tr.me td{color:var(--gold)}
           const carrier = u.air.carrier;
           u.air = null;
           this.event({ k: 'land', side: u.side, x: u.x });
+          // あいての 城を とびこえた：城の うらで まつ（たたかわないが、場に いる間の とくちょうは 効く）
+          const eb = C.BASE_X[1 - u.side];
+          if (!carrier && (u.x - eb) * d > 0) {
+            u.behind = true; u.carried = true;
+            u.x = clamp(eb + d * (25 + (u.id % 5) * 22), 10, C.FIELD - 10);
+            this.event({ k: 'behind', side: u.side, x: u.x });
+          }
           if (carrier) { u.noBounty = true; u.ffKill = true; this.event({ k: 'kujiki', side: u.side, x: u.x }); this.kill(u, null); }
         }
         return;
@@ -2145,7 +2498,7 @@ table.rank tr.me td{color:var(--gold)}
           if (got > 0) {
             const s = this.sides[u.side];
             const before = s.money;
-            s.money = Math.min(this.cap(u.side), s.money + got);
+            s.money = this.capAdd(u.side, s.money, got);
             s.stats.income += s.money - before;
             this.event({ k: 'commute', side: u.side, x: u.x, amt: got });
           }
@@ -2260,7 +2613,7 @@ table.rank tr.me td{color:var(--gold)}
         const amt = this.takeMoney(enemy, st.amt);
         if (amt > 0) {
           const me = this.sides[u.side];
-          me.money = Math.min(this.cap(u.side), me.money + amt);
+          me.money = this.capAdd(u.side, me.money, amt);
           me.stats.stolen += amt; vs.stats.lostToSteal += amt;
           this.event({ k: 'steal', side: u.side, x: u.x + d * 40, amt });
         } else if (vs.mods.guard) this.event({ k: 'guard', side: enemy, x: u.x + d * 40 });
@@ -2421,7 +2774,7 @@ table.rank tr.me td{color:var(--gold)}
         if (st && st.onKill) {
           const got = this.takeMoney(e.side, st.amt);
           if (got > 0) {
-            ks.money = Math.min(this.cap(killer), ks.money + got);
+            ks.money = this.capAdd(killer, ks.money, got);
             ks.stats.stolen += got; this.sides[e.side].stats.lostToSteal += got;
             this.event({ k: 'steal', side: killer, x: e.x, amt: got });
           } else if (this.sides[e.side].mods.guard) this.event({ k: 'guard', side: e.side, x: e.x });
@@ -2438,12 +2791,12 @@ table.rank tr.me td{color:var(--gold)}
         // よびだされた キャラは 撃破大豆 1/4
         const amt = Math.round(e.def.bounty * NV.buffMul(ks.mods.bounty - 1 + ks.fm.bounty) * (e.summoned ? 0.25 : 1));
         const before = ks.money;
-        ks.money = Math.min(this.cap(killer), ks.money + amt);
+        ks.money = this.capAdd(killer, ks.money, amt);
         ks.stats.bounty += Math.max(0, ks.money - before);
         this.event({ k: 'gold', side: killer, x: e.x, amt });
       }
       const rf = NV.ab(e.def, 'refund');
-      if (rf) { const os = this.sides[e.side]; os.money = Math.min(this.cap(e.side), os.money + rf.amt); }
+      if (rf) { const os = this.sides[e.side]; os.money = this.capAdd(e.side, os.money, rf.amt); }
       const ex = NV.ab(e.def, 'explode');
       if (ex) {
         this.event({ k: 'boom', side: e.side, x: e.x });
@@ -2492,7 +2845,7 @@ table.rank tr.me td{color:var(--gold)}
           // スパチャの嵐：大豆＋とうしLv＋投げ銭の雨
           const lvUp = Math.min(Math.round(u.inv || 0), C.FARM.length - 1 - s.farm);
           if (lvUp > 0) { s.farm += lvUp; s.stats.maxFarm = Math.max(s.stats.maxFarm, s.farm + 1); }
-          const add = Math.round(this.cap(side) * u.pct); s.money = Math.min(this.cap(side), s.money + add); s.stats.income += add;
+          const add = Math.round(this.cap(side) * u.pct); s.money = this.capAdd(side, s.money, add); s.stats.income += add;
           this.event({ k: 'invest', side, x: C.BASE_X[side], amt: lvUp > 0 ? s.farm + 1 : 0 });
           const n = Math.round(u.n || 0);
           for (let i = 0; i < n; i++) {
@@ -2611,6 +2964,8 @@ table.rank tr.me td{color:var(--gold)}
       if (u.infected >= 0) f |= 256;
       if (u.planted) f |= 512;
       if (u.charge > 0) f |= 1024;
+      if (u.gbT > 0) f |= 4096;          // ナパかぶ：勝負中
+      if (u.cureT > 0) f |= 8192;        // いしゃの まもり
       if (u.planted && (u.portalT > NV.ab(u.def, 'portal').life - 5 || !u.gateOk)) f |= 2048;
       return f;
     }
@@ -2633,11 +2988,14 @@ table.rank tr.me td{color:var(--gold)}
         cap: this.cap(side),
         inc: Math.round(this.incomePerSec(side) * 10) / 10,
         fl: s.farm,
+        ef: this.sides[1 - side].farm,   // あいての とうしLv
         fc: this.farmCost(side),
         cd: s.party.map((d, i) => Math.round(s.cds[i] / d.cd * 100)),
         co: s.party.map(d => this.cost(side, d)),
         cx: s.party.map(d => { const a = NV.ab(d, 'costDown'); return a ? this.costCount(side, a) : -1; }),
-        ok: s.party.map((d, i) => this.canSummon(side, i) ? 1 : 0),
+        ok: s.party.map((d, i) => this.canSummon(side, i) || this.canWish(side, i) ? 1 : 0),
+        on: this.sides.map(x => x.party.some(d => NV.ab(d, 'orb')) ? (x.wish ? 8 : x.orbN) : -1), // いぬの 玉（8＝ねがい OK）
+        ob: this.orbs.map(o => [o.id, o.side, Math.round(o.x), o.st === 'fly' ? 0 : o.st === 'ground' ? 1 : 2, o.st === 'fly' ? Math.round(Math.min(1, o.t / o.dur) * 100) : 0]),
         ul: Math.round(Math.min(1, s.ultT / s.castle.ult.charge) * 100),
         cs: [this.sides[0].castle.idx, this.sides[1].castle.idx],
         sale: s.fx.saleT > 0 ? 1 : 0,
@@ -2733,6 +3091,19 @@ table.rank tr.me td{color:var(--gold)}
       if (hs >= 0 && b.ultReady(side) && danger < 2 && b.canSummon(side, hs) && !b.countAb(side, 'ultDouble')) {
         b.command(side, { a: 'sum', i: hs }); return;
       }
+      // いぬの ねがい：城が よわっていたら しろを こわせ、敵が 多ければ ふきとばせ、味方が 多ければ むてき
+      const wi = s.party.findIndex((d, i) => b.canWish(side, i));
+      if (wi >= 0) {
+        const en = 1 - side;
+        let ehp = 0, ecount = 0;
+        for (const v of b.units) if (v.side === en && v.st !== 'die') { ehp += v.hp; ecount++; }
+        let c;
+        if (b.sides[en].baseHp <= C.BASE_HP * 0.35) c = 1;
+        else if (ehp >= 2500 || ecount >= 6 || danger >= 2) c = 0;
+        else if (mine >= 4) c = 2;
+        else c = 1;
+        b.command(side, { a: 'wish', i: wi, c }); return;
+      }
       // 城のひっさつ技
       if (b.ultReady(side)) {
         const t = s.castle.ult.type;
@@ -2761,6 +3132,17 @@ table.rank tr.me td{color:var(--gold)}
         if (this.arch === 'ramp' && danger === 0 && mine >= 1) return; // 畑のためにためる
       }
 
+      // ナパかぶ：大豆が たまっている 時に ひと勝負（切り札を ためている 時も。あたれば 上限を こえて はやく 出せる）
+      const gi = s.party.findIndex(d => NV.ab(d, 'gamble'));
+      if (gi >= 0) {
+        // 勝負中は 大豆を つかわずに 待つ（かける 大豆を へらさない）
+        const betting = b.units.some(v => v.side === side && v.st !== 'die' && NV.ab(v.def, 'gamble') && !v.gbDone);
+        if (betting && danger < 2) return;
+        if (!myCount[s.party[gi].id] && danger === 0 && s.farm >= 1 && money >= Math.max(350, cap * 0.3) && b.canSummon(side, gi)) {
+          b.command(side, { a: 'sum', i: gi }); return;
+        }
+      }
+
       // 切り札（大型）をためる
       let budget = money;
       if (this.bombIdx >= 0) {
@@ -2771,7 +3153,8 @@ table.rank tr.me td{color:var(--gold)}
         }
         if (b.canSummon(side, this.bombIdx)) { b.command(side, { a: 'sum', i: this.bombIdx }); return; }
         const cost = b.cost(side, bomb);
-        const saving = cap >= cost && s.farm + 1 >= Math.min(this.farmTarget, 6) && b.roomFor(side, bomb);
+        // 上限を こえて 大豆が ある時（ナパかぶの ぼうとう）は ためずに つかう
+        const saving = money <= cap && cap >= cost && s.farm + 1 >= Math.min(this.farmTarget, 6) && b.roomFor(side, bomb);
         if (saving) {
           // 基本はためる。城の目の前に敵がいて壁がいない時だけ安い壁を出す
           if (!(danger === 2 && walls === 0)) return;
@@ -2815,6 +3198,21 @@ table.rank tr.me td{color:var(--gold)}
           case 'rush': sc = 1.3 + (danger ? 0.3 : 0); break;
           case 'swarm': sc = b.time() < 70 ? 1.9 : 1.2; break;
           case 'support': sc = mine >= 3 && supports < 2 ? 1.8 : 0.2; break;
+          // いしゃ：妨害を うけている 味方が 多い 時（カリフラーに された・ウイルスで 変な 動きを している 味方も）
+          case 'cure': {
+            let n = 0;
+            for (const v of b.units) if (v.side === side && v.st !== 'die' && (v.slowT > 0 || v.stopT > 0 || v.weakT > 0 || v.vulnT > 0 || v.auraSlowM < 1 || v.origDef)) n++;
+            sc = n >= 3 ? 2.6 : n >= 2 ? 1.2 : 0.15;
+            break;
+          }
+          // いぬ：玉を なげる（場に 玉が たくさん ある時は ひかえる）
+          case 'orb': {
+            const onField = b.orbs.filter(o => o.side === side).length;
+            sc = s.wish ? 0 : s.orbN + onField >= 9 ? 0.05 : 0.9;
+            break;
+          }
+          // ナパかぶ：大豆が それなりに ある時に 勝負（とうしLvが 高いほど 強気）
+          case 'gamble': sc = danger < 2 && money >= cap * 0.5 && s.farm >= 1 && !myCount[def.id] ? 0.8 + s.farm * 0.15 : 0.05; break;
           // つれかえる：体力の へった 味方（それなりに 高い キャラ）が いて、カエルが まだ 少ない 時
           case 'rescue': {
             let hurt = 0;
@@ -2845,7 +3243,7 @@ table.rank tr.me td{color:var(--gold)}
           case 'invest': sc = s.farm < C.FARM.length - 1 && danger < 2 ? 2.2 : 0.05; break;
           // ネズてん：ひっさつ技が まだ 半分も たまっていない時
           case 'hissatsu': sc = 0.02; break;
-          // 巨大マグマ龍：やける 敵が 多くて、やける 味方が すくない 時
+          // 巨大溶岩龍：やける 敵が 多くて、やける 味方が すくない 時
           case 'magma': {
             const wp = NV.ab(def, 'magmaWipe').hp;
             let nf = 0, nm = 0;
@@ -2929,7 +3327,8 @@ table.rank tr.me td{color:var(--gold)}
   NV.SOUND_LIST = {
     se: [
       ['tap', 'ボタンをおした'], ['deny', '出せない・足りない'], ['summon', 'キャラを出した'], ['start', 'バトル開始'],
-      ['hit', '単体攻撃が当たった'], ['hitArea', '範囲攻撃が当たった'], ['kb', 'のけぞった'], ['death', 'たおれた'],
+      ['hit', '単体攻撃が当たった'], ['hitArea', '範囲攻撃が当たった'],
+      ['slash', '斬る（シャーク・おの など）'], ['fire', '炎の攻撃'], ['ice', '氷の攻撃'], ['shot', '銃・ビーム'], ['heavy', '大型の 重い一撃'], ['zap', '電気・こわす'], ['goo', '胞子・ねばねば'], ['wind', '風・ふっとばし'], ['magic', 'にじ・まほう'], ['kb', 'のけぞった'], ['death', 'たおれた'],
       ['coin', '大豆ゲット'], ['baseHit', '城にダメージ'], ['farm', 'とうしレベルアップ'], ['warcry', 'おうえん（全体強化）'],
       ['boom', '爆発・バカパンの岩'], ['ult', '城のひっさつ技'], ['inflate', 'ふくろうが ふくらむ'], ['bigin', '超大型 しゅつげき'], ['pinch', 'ピンチ！'], ['gyakuten', '大逆転！'], ['steal', 'ぬすむ・もやす'], ['crit', 'かいしん'], ['multi', 'Nかいヒット'],
       ['win', '勝った'], ['lose', '負けた'],
@@ -3049,6 +3448,16 @@ table.rank tr.me td{color:var(--gold)}
     deny: () => { tone('square', 220, 180, 0.09, 0.12); tone('square', 180, 150, 0.09, 0.1, 0.09); },
     summon: () => { tone('sine', 380, 920, 0.13, 0.32); tone('triangle', 760, 1200, 0.08, 0.12, 0.05); },
     hit: () => { noise(0.07, 0.5, 1800, 1.2); tone('sine', 160, 70, 0.08, 0.35); },
+    // 攻撃の しゅるいごとの 音
+    slash: () => { noise(0.09, 0.45, 5000, 2, 0, 1800); tone('triangle', 1400, 500, 0.06, 0.12); },
+    fire: () => { noise(0.28, 0.5, 700, 0.6, 0, 250); noise(0.12, 0.25, 3000, 1.5, 0.04); tone('sawtooth', 110, 70, 0.18, 0.12); },
+    ice: () => { tone('triangle', 2600, 3400, 0.05, 0.14); tone('triangle', 3300, 2200, 0.08, 0.1, 0.04); noise(0.06, 0.25, 6000, 3); },
+    shot: () => { noise(0.05, 0.6, 2500, 1, 0, 600); tone('square', 900, 200, 0.05, 0.12); },
+    heavy: () => { tone('sine', 110, 38, 0.22, 0.6); noise(0.18, 0.45, 350, 0.7, 0, 120); },
+    zap: () => { for (let i = 0; i < 3; i++) tone('square', 1800 - i * 300, 600, 0.04, 0.1, i * 0.03); noise(0.08, 0.3, 4000, 2); },
+    goo: () => { tone('sine', 300, 120, 0.12, 0.3); tone('sine', 520, 260, 0.08, 0.15, 0.05); },
+    wind: () => noise(0.22, 0.35, 900, 1.2, 0, 3500),
+    magic: () => [1320, 1760, 2093].forEach((f, i) => tone('triangle', f, f * 1.02, 0.07, 0.13, i * 0.04)),
     hitArea: () => { noise(0.16, 0.6, 900, 0.7, 0, 300); tone('sine', 120, 50, 0.14, 0.4); },
     kb: () => noise(0.18, 0.25, 600, 2, 0, 2400),
     death: () => { tone('square', 620, 140, 0.26, 0.14); noise(0.22, 0.25, 500, 0.6, 0.05, 200); },
@@ -3991,7 +4400,7 @@ table.rank tr.me td{color:var(--gold)}
       return { g, hand: [4, 27], head: [12, 0], back: [21, 20] };
     },
     dragon(f) {
-      // 巨大マグマ龍：赤い ドラゴン（左むき。口から ブレス）
+      // 巨大溶岩龍：赤い ドラゴン（左むき。口から ブレス）
       const g = new Grid(56, 44);
       const a = f === 'w0' ? 1 : f === 'w1' ? -1 : 0;
       const fire = f === 'hit', open = f === 'hit' || f === 'wind';
@@ -4030,11 +4439,66 @@ table.rank tr.me td{color:var(--gold)}
       g.set(5, 11, 'k');
       if (open) { g.rect(5, 13, 9, 2, 'k'); for (let x = 6; x < 14; x += 2) { g.set(x, 13, 'w'); g.set(x + 1, 14, 'w'); } }
       else { g.line(5, 13, 13, 13, 'k'); g.set(7, 14, 'w'); g.set(10, 14, 'w'); }
-      // マグマの ブレス
+      // 溶岩の ブレス
       if (fire) {
         g.ell(3, 14, 3, 2.2, 'O', false); g.ell(1, 14, 1.5, 1.5, 'y', false); g.set(0, 13, 'w'); g.set(4, 12, 'y');
       }
       return { g, hand: [6, 14], head: [16, 0], back: [36, 18] };
+    },
+    turnip(f) {
+      // ナパかぶ：サルの なかまの 白い カブ（左むき）。サルの 顔と しっぽ
+      const g = new Grid(24, 28);
+      const step = f === 'w1' ? 1 : 0;
+      // しっぽ（くるん）
+      g.line(17, 18, 21, 16, 'B'); g.line(21, 16, 22, 12, 'B'); g.set(21, 11, 'B'); g.set(20, 11, 'B'); g.set(20, 12, 'B');
+      // あし
+      g.rect(7 - step, 21, 2, 4, 's'); g.rect(14 + step, 21, 2, 4, 's');
+      g.rect(6 - step, 24, 3, 1, 's'); g.rect(13 + step, 24, 3, 1, 's');
+      // カブ（上が ふくらんで 下へ ほそくなる）
+      g.ell(11, 14, 7.5, 6.5, '1', false);
+      for (let y = 19; y <= 25; y++) { const w = Math.max(0, Math.round((25 - y) * 0.9)); g.rect(11 - w, y, w * 2 + 1, 1, '1'); }
+      g.set(11, 26, '1');
+      // 葉っぱ
+      g.ell(8, 5, 1.6, 3, '2', false); g.ell(11.5, 4, 1.8, 3.6, '2', false); g.ell(15, 5.5, 1.6, 3, '2', false);
+      g.rect(9, 7, 6, 2, '2');
+      // 耳（サル）
+      g.ell(3.5, 12, 1.5, 1.8, 's', false);
+      // うで
+      if (f === 'wind') { g.line(5, 15, 2, 9, 's'); g.line(17, 15, 20, 9, 's'); }
+      else if (f === 'hit') { g.line(5, 16, 0, 15, 's'); g.line(17, 16, 19, 20, 's'); }
+      else { g.line(5, 16, 3, 20 - step, 's'); g.line(17, 16, 19, 19 + step, 's'); }
+      g.outline();
+      // かげ・すじ
+      for (let y = 10; y < 21; y++) g.set(Math.min(18, 17 + ((y - 10) >> 3)) - Math.max(0, (y - 17)), y, 'g');
+      g.set(14, 22, 'g'); g.set(12, 24, 'g');
+      g.set(9, 5, 'l'); g.set(12, 3, 'l'); g.set(15, 5, 'l');
+      // サルの 顔（目の まわり＋口もと）
+      g.ell(5.5, 12, 2, 2, 's', false); g.ell(9, 12, 2, 2, 's', false); g.ell(7, 15.5, 3, 1.8, 's', false);
+      g.set(5, 12, 'k'); g.set(9, 12, 'k');
+      g.set(6, 15, 'B'); g.set(8, 15, 'B');
+      g.line(6, 17, 8, 17, 'k');
+      // 勝負中：大豆を にぎっている
+      if (f === 'wind') { g.ell(2, 8, 1.5, 1.5, 'y', false); g.set(1, 7, 'w'); }
+      if (f === 'hit') { g.ell(0, 14, 1.5, 1.5, 'y', false); }
+      return { g, hand: [3, 19], head: [11, 1], back: [17, 12] };
+    },
+    serpent(f) {
+      // いぬ（ずかん・ボタン用）：まきついた みどりの 龍
+      const g = new Grid(30, 26);
+      const pts = [];
+      for (let i = 0; i <= 26; i++) { const t = i / 26; pts.push([25 - t * 18 + Math.sin(t * 9) * 3, 22 - t * 12 + Math.cos(t * 9) * 4]); }
+      for (let i = 0; i < pts.length; i++) { const r = 2.6 - i * 0.03; g.ell(pts[i][0], pts[i][1], r, r, '1', false); }
+      // あたま
+      g.ell(6, 8, 4.5, 3.5, '1', false); g.rect(1, 8, 5, 3, '1');
+      // つの・ひげ
+      g.line(7, 4, 9, 0, 'y'); g.line(9, 5, 12, 1, 'y');
+      g.outline();
+      for (let i = 2; i < pts.length; i += 3) g.set(Math.round(pts[i][0]), Math.round(pts[i][1]) - 2, '2');
+      for (let i = 1; i < pts.length; i += 2) g.set(Math.round(pts[i][0]), Math.round(pts[i][1]) + 1, '3');
+      g.set(6, 7, 'r'); g.set(5, 7, 'k');
+      g.line(1, 11, 0, 15, 'w'); g.line(3, 11, 3, 15, 'w');
+      g.set(1, 9, 'k');
+      return { g, hand: [4, 14], head: [7, 2], back: [20, 14] };
     },
     frog(f) {
       // つれかえる：ぴょんぴょん はねる カエル（左むき）。せなかに 背負いひも
@@ -4165,6 +4629,14 @@ table.rank tr.me td{color:var(--gold)}
     g.ell(X(8) + lean, Y(7.5), 5 * k, 5.6 * k, '1', !L.noShade);
     g.ell(X(12.6) + lean, Y(8), 1.3 * k, 1.7 * k, '1', false);
     if (L.hair === 'mohawk') { g.rect(X(7) + lean, Y(0.5), Math.max(2, X(2)), Y(2.5), '4'); g.set(X(7.5) + lean, 0, '4'); }
+    if (L.hair === 'spiky') {
+      // つんつんに 逆立った かみ（うしろ むきに はねる）
+      g.ell(X(8.6) + lean, Y(3.6), 5.2 * k, 2.6 * k, '4', false);
+      for (const [x0, y0, x1, y1] of [[3, 3, 1, 0], [5, 2, 4.5, 0], [7.5, 2, 8, 0], [10, 2, 12, 0], [12, 3, 15, 1], [13, 5, 15.5, 4], [13, 7, 15, 8]]) {
+        g.line(X(x0) + lean, Y(y0), X(x1) + lean, Y(y1), '4'); g.line(X(x0) + lean + 1, Y(y0), X(x1) + lean, Y(y1) + 1, '4');
+      }
+      g.line(X(3) + lean, Y(4), X(2) + lean, Y(6), '4');
+    }
     if (L.hair === 'long') { g.ell(X(8.6) + lean, Y(3), 4.8 * k, 2 * k, '4', false); g.rect(X(10) + lean, Y(3), X(3), Y(3), '4'); }
     if (L.hair === 'curly') {
       for (let i = 0; i < 6; i++) g.ell(X(3.6 + i * 1.75) + lean, Y(2.6 + (i % 2) * 0.6), 1.35 * k, 1.35 * k, '4', false);
@@ -4192,6 +4664,14 @@ table.rank tr.me td{color:var(--gold)}
     else if (L.hair === 'long') { g.rect(X(5) + lean, my, X(3), 1, 'r'); g.set(X(4.5) + lean, my - 1, 'r'); g.set(X(8) + lean, my - 1, 'r'); }
     else g.rect(X(5) + lean, my, X(3), 1, 'k');
     if (L.freckle) for (const [fx, fy] of [[3.6, 9.4], [8.6, 9.4]]) g.set(X(fx) + lean, Y(fy), 'O');
+    if (L.hair === 'spiky') { g.set(X(5) + lean, Y(1), 'Y'); g.set(X(9) + lean, Y(1), 'Y'); g.set(X(13) + lean, Y(3), 'Y'); }
+    if (L.coat) {
+      // 白衣：えりと 聴診器
+      g.line(X(8) + lean, Y(13), X(8) + lean, Y(17), 'g');
+      g.set(X(7) + lean, Y(13), 'u'); g.set(X(9) + lean, Y(13), 'u');
+      g.line(X(6) + lean, Y(13), X(6) + lean, Y(15), 'k'); g.line(X(10) + lean, Y(13), X(10) + lean, Y(15), 'k');
+      g.set(X(7) + lean, Y(16), 'k'); g.set(X(9) + lean, Y(16), 'k'); g.set(X(8) + lean, Y(16), 'd');
+    }
     g.rect(X(5) + a, H - 1, X(3), 1, 'k'); g.rect(X(9) - a, H - 1, X(3), 1, 'k');
     return { g, hand: [X(3) + lean, Y(16)], head: [X(8) + lean, Y(1)], back: [X(12), Y(13)], eyes: eyes.map(([x, y]) => [x, y]) };
   }
@@ -4332,30 +4812,129 @@ table.rank tr.me td{color:var(--gold)}
     return s;
   };
 
+  // ------------------------------------------------------------ いぬ（空に あらわれる 大きな 龍）と 玉
+  const skyCache = new Map();
+  NV.skyDragon = function (face, phase) {
+    // face: -1＝左むき／1＝右むき。phase：からだの うねり（0〜3）
+    const key = face + '|' + phase;
+    if (skyCache.has(key)) return skyCache.get(key);
+    const W = 170, H = 72, g = new Grid(W, H);
+    const pts = [];
+    const N = 60;
+    for (let i = 0; i <= N; i++) {
+      const t = i / N;
+      pts.push([22 + t * 140, 40 + Math.sin(t * 7.5 + phase * 0.8) * 16 * (0.4 + t * 0.6) - t * 6]);
+    }
+    for (let i = N; i >= 0; i--) { const r = 8.5 - i * 0.09; g.ell(pts[i][0], pts[i][1], r, r, '1', false); }
+    // あし（つめ）
+    for (const i of [12, 30]) { const [x, y] = pts[i]; g.line(x, y + 6, x - 3, y + 13, '1'); g.line(x - 3, y + 13, x - 6, y + 13, 'y'); g.line(x - 3, y + 13, x - 3, y + 16, 'y'); }
+    // あたま
+    const [hx, hy] = pts[0];
+    g.ell(hx - 6, hy - 2, 11, 8, '1', false);
+    g.rect(hx - 24, hy - 2, 14, 8, '1');
+    g.ell(hx - 23, hy + 1, 3, 4, '1', false);
+    // つの
+    g.line(hx - 4, hy - 9, hx + 2, hy - 20, 'y'); g.line(hx + 2, hy - 20, hx + 6, hy - 22, 'y');
+    g.line(hx + 1, hy - 8, hx + 9, hy - 17, 'y'); g.line(hx + 9, hy - 17, hx + 13, hy - 17, 'y');
+    g.outline();
+    // うろこ・おなか・せびれ
+    for (let i = 2; i <= N; i += 2) { const [x, y] = pts[i]; g.set(x, y + 5, '3'); g.set(x + 1, y + 5, '3'); }
+    for (let i = 3; i <= N; i += 4) { const [x, y] = pts[i]; g.set(x, y - 8, '2'); g.set(x, y - 9, '2'); g.set(x + 1, y - 8, '2'); }
+    for (let i = 5; i <= N; i += 6) { const [x, y] = pts[i]; g.set(x, y - 2, '2'); g.set(x - 1, y - 1, '2'); }
+    // 目・はな・口・ひげ
+    g.ell(hx - 8, hy - 3, 2.2, 1.8, 'w', false); g.set(hx - 9, hy - 3, 'r'); g.set(hx - 8, hy - 3, 'r');
+    g.line(hx - 12, hy - 6, hx - 4, hy - 7, 'k');
+    g.set(hx - 23, hy - 1, 'k');
+    g.line(hx - 24, hy + 4, hx - 12, hy + 4, 'k');
+    g.line(hx - 22, hy + 1, hx - 34, hy - 6, 'w'); g.line(hx - 34, hy - 6, hx - 40, hy - 3, 'w');
+    g.line(hx - 21, hy + 3, hx - 32, hy + 10, 'w'); g.line(hx - 32, hy + 10, hx - 38, hy + 9, 'w');
+    // しっぽの さき
+    const [tx, ty] = pts[N];
+    g.ell(tx + 5, ty, 3, 4, '2', false);
+    let out = g;
+    if (face > 0) { out = new Grid(W, H); for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) out.a[y * W + (W - 1 - x)] = g.a[y * W + x]; }
+    const pal = Object.assign({}, FIXED, { 1: '#58d854', 2: '#00a800', 3: '#b8f818', 4: '#005800', t: '#fcfcfc', e: '#000000' });
+    const cv = toCanvas(out, pal);
+    skyCache.set(key, cv);
+    return cv;
+  };
+  let orbCv = null;
+  NV.orbSprite = function () {
+    if (orbCv) return orbCv;
+    const g = new Grid(9, 9);
+    g.ell(4, 4, 3.6, 3.6, 'o', false);
+    g.outline();
+    g.set(5, 5, 'O'); g.set(6, 4, 'O'); g.set(4, 6, 'O'); g.set(5, 6, 'O'); g.set(6, 5, 'O');
+    g.set(3, 2, 'w'); g.set(2, 3, 'w'); g.set(3, 3, 'Y');
+    orbCv = toCanvas(g, FIXED);
+    return orbCv;
+  };
+
   // ------------------------------------------------------------ 本拠地
   const baseCache = new Map();
-  NV.baseSprite = function (team, roof) {
-    const key = team + '|' + (roof || '');
+  // style：'castle' 城 ／ 'building' ビル ／ 'tree' 木 ／ 'tower' タワー
+  NV.baseSprite = function (team, roof, style) {
+    style = style || 'castle';
+    const key = team + '|' + (roof || '') + '|' + style;
     if (baseCache.has(key)) return baseCache.get(key);
     const g = new Grid(56, 74);
-    // 石垣
-    for (let y = 52; y < 74; y++) { const inset = Math.floor((y - 52) * -0.3 + 7); g.rect(inset, y, 56 - inset * 2, 1, 'd'); }
-    for (let y = 55; y < 74; y += 4) for (let x = (y % 8 ? 6 : 10); x < 50; x += 8) g.set(x, y, 'g');
-    // 建物
-    g.rect(12, 30, 32, 22, 'w');
-    g.rect(24, 40, 8, 12, 'B');
-    g.rect(15, 34, 4, 4, 'k'); g.rect(37, 34, 4, 4, 'k');
-    // 屋根
-    for (let i = 0; i < 9; i++) g.rect(6 + i, 30 - i, 44 - i * 2, 1, '4');
-    for (let i = 0; i < 8; i++) g.rect(15 + i, 20 - i, 26 - i * 2, 1, '4');
-    g.rect(14, 21, 28, 1, 'w');
-    g.ell(28, 16, 4, 3, 'y', false);
-    // 旗
-    g.line(28, 12, 28, 2, 'B');
-    g.rect(21, 2, 7, 5, 't');
-    g.outline();
-    // 影の線
-    g.rect(12, 51, 32, 1, 'k');
+    const stone = () => {
+      for (let y = 52; y < 74; y++) { const inset = Math.floor((y - 52) * -0.3 + 7); g.rect(inset, y, 56 - inset * 2, 1, 'd'); }
+      for (let y = 55; y < 74; y += 4) for (let x = (y % 8 ? 6 : 10); x < 50; x += 8) g.set(x, y, 'g');
+    };
+    const flag = (x, top) => { g.line(x, top + 10, x, top, 'B'); g.rect(x - 7, top, 7, 5, 't'); };
+    if (style === 'building') {
+      // ビル：まどが ならんだ 四角い 建物と 屋上の アンテナ
+      for (let y = 66; y < 74; y++) g.rect(6, y, 44, 1, 'd');
+      g.rect(10, 14, 36, 52, 'g');
+      g.rect(10, 14, 36, 3, '4');
+      for (let y = 20; y < 58; y += 7) for (let x = 13; x < 43; x += 7) { g.rect(x, y, 5, 4, 'C'); g.set(x, y, 'w'); }
+      g.rect(23, 58, 10, 8, 'k'); g.rect(24, 59, 3, 7, 'c'); g.rect(29, 59, 3, 7, 'c');
+      g.rect(10, 56, 36, 1, '4');
+      g.line(38, 14, 38, 6, 'd'); g.set(38, 5, 'r');
+      flag(18, 2);
+      g.outline();
+      g.rect(10, 65, 36, 1, 'k');
+    } else if (style === 'tree') {
+      // 木：大きな 木の みきに ドアと まど（ツリーハウス）
+      g.ell(28, 72, 26, 5, 'L', false);
+      g.rect(20, 36, 16, 34, 'b'); g.rect(17, 64, 22, 6, 'b');
+      for (let y = 40; y < 66; y += 5) g.set(22 + (y % 3), y, 'B'), g.set(32 - (y % 2), y + 2, 'B');
+      g.rect(24, 56, 8, 10, 'B'); g.ell(28, 56, 4, 2, 'B', false);
+      g.ell(28, 22, 24, 15, '4', false); g.ell(14, 30, 11, 8, '4', false); g.ell(42, 30, 11, 8, '4', false); g.ell(28, 12, 15, 9, '4', false);
+      g.rect(25, 44, 6, 5, 'y'); g.line(28, 44, 28, 48, 'B');
+      flag(29, 0);
+      g.outline();
+      for (const [x, y] of [[16, 22], [34, 14], [40, 26], [22, 32], [30, 26]]) { g.set(x, y, 'w'); g.set(x + 1, y + 1, 'L'); }
+    } else if (style === 'tower') {
+      // タワー：ほそくて 高い 塔と 展望台
+      for (let y = 64; y < 74; y++) { const inset = Math.floor((y - 64) * -0.5 + 10); g.rect(inset, y, 56 - inset * 2, 1, 'd'); }
+      for (let y = 22; y < 64; y++) { const w = Math.round(5 + (y - 22) * 0.22); g.rect(28 - w, y, w * 2, 1, 'g'); }
+      for (let y = 26; y < 64; y += 6) { const w = Math.round(5 + (y - 22) * 0.22); g.rect(28 - w, y, w * 2, 1, '4'); }
+      g.rect(14, 18, 28, 7, '4'); g.rect(16, 20, 24, 3, 'C'); for (let x = 18; x < 40; x += 4) g.set(x, 21, 'w');
+      g.rect(18, 15, 20, 3, 'w');
+      g.rect(25, 56, 6, 8, 'B');
+      g.line(28, 15, 28, 3, 'd'); g.set(28, 2, 'r');
+      flag(36, 4);
+      g.outline();
+    } else {
+      stone();
+      // 建物
+      g.rect(12, 30, 32, 22, 'w');
+      g.rect(24, 40, 8, 12, 'B');
+      g.rect(15, 34, 4, 4, 'k'); g.rect(37, 34, 4, 4, 'k');
+      // 屋根
+      for (let i = 0; i < 9; i++) g.rect(6 + i, 30 - i, 44 - i * 2, 1, '4');
+      for (let i = 0; i < 8; i++) g.rect(15 + i, 20 - i, 26 - i * 2, 1, '4');
+      g.rect(14, 21, 28, 1, 'w');
+      g.ell(28, 16, 4, 3, 'y', false);
+      // 旗
+      g.line(28, 12, 28, 2, 'B');
+      g.rect(21, 2, 7, 5, 't');
+      g.outline();
+      // 影の線
+      g.rect(12, 51, 32, 1, 'k');
+    }
     const pal = Object.assign({}, FIXED, { t: team, 4: roof ? snap(roof) : team });
     const s = { cv: toCanvas(g, pal), w: g.w, h: g.h };
     baseCache.set(key, s);
@@ -4382,7 +4961,7 @@ table.rank tr.me td{color:var(--gold)}
   // DOM 用アイコン（ドットを整数倍に拡大）
   // 城のアイコン（屋根が城の色・旗がチームの色）
   NV.castleIcon = function (cs, size = 48, teamIdx = 0) {
-    const sp = NV.baseSprite(NV.TEAM_COL[teamIdx], cs.color);
+    const sp = NV.baseSprite(NV.TEAM_COL[teamIdx], cs.color, cs.style);
     const cv = document.createElement('canvas');
     cv.className = 'px';
     cv.width = cv.height = size;
@@ -4446,16 +5025,31 @@ table.rank tr.me td{color:var(--gold)}
 
   // ---------------------------------------------------------- 背景パーツ
   let BG = null;
-  function bgParts() {
-    if (BG) return BG;
+  // 背景の しゅるい（たたかい ごとに ランダム。オンラインは 2人とも 同じ）
+  const THEMES = [
+    { id: 'kusa', sky: '#3cbcfc', low: '#a4e4fc', far: '#58d854', hill: ['#00b800', '#005800'], cloud: ['#fcfcfc', '#a4e4fc'], gnd: ['#b8f818', '#00b800', '#005800', '#ac7c00', '#503000', '#fce0a8'] },
+    { id: 'yuu', sky: '#f87858', low: '#fca044', far: '#883000', hill: ['#6c3800', '#3c1c00'], cloud: ['#fcb8a8', '#f87858'], gnd: ['#e45c10', '#a84000', '#503000', '#7c4800', '#3c2000', '#fca044'], sun: true },
+    { id: 'yoru', sky: '#000040', low: '#0000a8', far: '#002c00', hill: ['#005800', '#002800'], cloud: ['#3c3c7c', '#20205c'], gnd: ['#00a800', '#005800', '#002800', '#503000', '#2c1800', '#7c7c7c'], stars: true, moon: true },
+    { id: 'yuki', sky: '#a4c4fc', low: '#e4f0fc', far: '#fcfcfc', hill: ['#fcfcfc', '#a4c4fc'], cloud: ['#fcfcfc', '#bcbcbc'], gnd: ['#fcfcfc', '#e4f0fc', '#a4c4fc', '#7c7c7c', '#503000', '#fcfcfc'], snow: true },
+    { id: 'suna', sky: '#58b8f8', low: '#fce0a8', far: '#e4a050', hill: ['#f8b800', '#ac7c00'], cloud: ['#fcfcfc', '#fce0a8'], gnd: ['#fce0a8', '#f8d878', '#e4a050', '#e4a050', '#ac7c00', '#fcfcfc'], cactus: true },
+    { id: 'sakura', sky: '#a4e4fc', low: '#fcd8f8', far: '#58d854', hill: ['#f8b8f8', '#d878d8'], cloud: ['#fcfcfc', '#fcd8f8'], gnd: ['#b8f818', '#00b800', '#005800', '#ac7c00', '#503000', '#f8b8f8'], petals: true },
+  ];
+  NV.BG_THEMES = THEMES;
+  const BGC = {};
+  function bgParts(th) {
+    th = th || THEMES[0];
+    if (BGC[th.id]) return BGC[th.id];
     const mk = (g, pal) => { const cv = document.createElement('canvas'); cv.width = g.w; cv.height = g.h; const c = cv.getContext('2d'); for (let y = 0; y < g.h; y++) for (let x = 0; x < g.w; x++) { const v = g.get(x, y); if (v !== '.') { c.fillStyle = pal[v] || v; c.fillRect(x, y, 1, 1); } } return cv; };
     const cloud = new NV.Grid(34, 14);
     cloud.ell(9, 9, 7, 4.5, 'w', false); cloud.ell(17, 6, 8, 5.5, 'w', false); cloud.ell(25, 9, 7, 4.5, 'w', false);
     cloud.rect(4, 10, 26, 2, 'c');
     cloud.outline();
-    const hill = new NV.Grid(64, 26);
-    hill.ell(32, 26, 30, 25, 'l', false);
-    for (const [x, y] of [[24, 10], [38, 14], [30, 18], [44, 20]]) { hill.rect(x, y, 1, 3, 'L'); hill.rect(x + 3, y + 1, 1, 2, 'L'); }
+    const hill = new NV.Grid(64, 30);
+    hill.ell(32, 30, 30, 25, 'l', false);
+    if (th.cactus) {
+      // さぼてん
+      for (const [x, y] of [[22, 10], [42, 13]]) { hill.rect(x, y - 6, 2, 9, 'L'); hill.rect(x - 2, y - 3, 2, 1, 'L'); hill.rect(x - 2, y - 5, 1, 3, 'L'); hill.rect(x + 2, y - 2, 2, 1, 'L'); hill.rect(x + 3, y - 4, 1, 3, 'L'); }
+    } else for (const [x, y] of [[24, 14], [38, 18], [30, 22], [44, 24]]) { hill.rect(x, y, 1, 3, 'L'); hill.rect(x + 3, y + 1, 1, 2, 'L'); }
     hill.outline();
     const far = new NV.Grid(90, 34);
     far.ell(45, 34, 44, 30, 'G', false);
@@ -4464,12 +5058,19 @@ table.rank tr.me td{color:var(--gold)}
     ground.rect(0, 0, 16, 1, 'G'); ground.rect(0, 1, 16, 2, 'l'); ground.rect(0, 3, 16, 1, 'L');
     for (const [x, y] of [[2, 6], [9, 8], [5, 12], [13, 13], [12, 5], [1, 14]]) { ground.set(x, y, 'B'); ground.set(x + 1, y, 'B'); }
     for (const [x, y] of [[6, 6], [14, 10], [3, 10]]) ground.set(x, y, 'Y');
-    BG = { cloud: mk(cloud, F), hill: mk(hill, F), far: mk(far, { G: '#58d854' }), ground: mk(ground, F) };
+    const g = th.gnd;
+    const out = {
+      cloud: mk(cloud, Object.assign({}, F, { w: th.cloud[0], c: th.cloud[1] })),
+      hill: mk(hill, Object.assign({}, F, { l: th.hill[0], L: th.hill[1] })),
+      far: mk(far, { G: th.far }),
+      ground: mk(ground, Object.assign({}, F, { G: g[0], l: g[1], L: g[2], b: g[3], B: g[4], Y: g[5] })),
+    };
     // 火花
     const sp1 = NV.Grid.from(['.......', '...w...', '...y...', '.wyyyw.', '...y...', '...w...', '.......']);
     const sp2 = NV.Grid.from(['.........', '.w.....w.', '..y...y..', '...yoy...', '....w....', '...yoy...', '..y...y..', '.w.....w.', '.........']);
-    BG.spark = [mk(sp1, F), mk(sp2, F)];
-    return BG;
+    out.spark = [mk(sp1, F), mk(sp2, F)];
+    BGC[th.id] = out;
+    return out;
   }
 
   // ドットの丸
@@ -4683,6 +5284,81 @@ table.rank tr.me td{color:var(--gold)}
           S.play('summon', 0.8);
         } else if (k === 'land') {
           this.dust(x, side);
+        } else if (k === 'orbthrow') {
+          // いぬ：玉に なって とんでいく
+          this.puff(x, '#fca044', 6, 10);
+          S.play('summon', 0.6);
+        } else if (k === 'orbland') {
+          this.puff(x, '#fca044', 5, 8);
+        } else if (k === 'orbget') {
+          const mineSide = side === me;
+          this.popText(x, 30, amt >= 7 ? '玉 7/7！' : '玉 ' + amt + '/7', mineSide ? '#fca044' : '#bcbcbc', false, amt >= 7);
+          this.fx.push({ k: 'ring', x, t: 0, life: 0.5, col: '#fca044' });
+          S.play('coin', mineSide ? 0.9 : 0.4);
+        } else if (k === 'orbsteal') {
+          const mineSide = side === me;
+          this.popText(x, 34, mineSide ? '玉を とられた！' : '玉を うばった！', mineSide ? '#f83800' : '#58d854');
+          S.play('steal', 0.6);
+        } else if (k === 'behind') {
+          this.popText(x, 36, '城の うらに ついた！', side === me ? '#fce0a8' : '#f83800');
+        } else if (k === 'orbbreak') {
+          this.popText(x, 30, '玉が くだけた…', '#bcbcbc');
+          this.puff(x, '#e45c10', 6, 10);
+        } else if (k === 'cure') {
+          // いしゃ：味方の 妨害を ぜんぶ なおす
+          const mineSide = side === me;
+          this.popText(x, 40, amt ? 'ぜんいん しんさつ！ ' + amt + 'たい なおった' : 'ぜんいん しんさつ！', '#a4e4fc', false, true);
+          this.fx.push({ k: 'ring', x, t: 0, life: 0.8, col: '#a4e4fc' });
+          this.fx.push({ k: 'tint', t: 0, life: 0.5, col: '#fcfcfc' });
+          if (amt >= 3) this.cutin((mineSide ? '' : 'あいての ') + 'いしゃが きた！', mineSide ? '妨害を ぜんぶ なおした！ 15秒間 かからない' : '妨害が きかない！', mineSide ? '#3cbcfc' : '#f83800', mineSide, 1.8);
+          S.play('warcry', 0.8);
+        } else if (k === 'orbdrop') {
+          this.popText(x, 30, '玉が おちた！', '#fca044');
+          this.puff(x, '#fca044', 5, 8);
+        } else if (k === 'dragon') {
+          const mineSide = side === me;
+          this.cutin(mineSide ? 'いぬが あらわれた！' : 'あいての いぬが あらわれた！', mineSide ? 'もう1回 いぬを 出すと ねがいが かなう' : 'ねがいが くる！ 気をつけて！', mineSide ? '#00a800' : '#f83800', mineSide, 2.4);
+          this.shake(2, 0.6);
+          S.play('bigin', 1);
+        } else if (k === 'wish') {
+          // いぬの ねがい
+          const mineSide = side === me, W = ['てきを ふきとばせ！', 'しろを こわせ！', 'なかまを むてきに！'];
+          this.cutin((mineSide ? '' : 'あいての ') + 'ねがい「' + W[amt].replace('！', '') + '」', mineSide ? 'いぬが かなえてくれた！' : 'いぬが かなえてしまった…', mineSide ? '#00a800' : '#f83800', mineSide, 2.4);
+          if (amt === 0) {
+            this.flash = Math.max(this.flash, 0.7); this.shake(5, 1.0);
+            const en = 1 - side, d = en === 0 ? -1 : 1;
+            for (let i = 0; i < 14; i++) this.fx.push({ k: 'boom', x: C.BASE_X[en] - d * (200 + i * 160), t: 0, d: 0.1 + i * 0.05, life: 0.8 + i * 0.05, big: i % 2 === 0 });
+            S.play('boom', 1); setTimeout(() => S.play('boom', 0.9), 250);
+          } else if (amt === 1) {
+            this.flash = Math.max(this.flash, 0.5); this.shake(6, 1.0);
+            for (let i = 0; i < 6; i++) this.fx.push({ k: 'boom', x: x + (i - 2.5) * 40, t: 0, d: 0.15 + i * 0.07, life: 0.9, big: true });
+            this.baseShake[1 - side] = 1.0;
+            S.play('boom', 1); setTimeout(() => S.play('crit', 1), 200);
+          } else {
+            this.fx.push({ k: 'tint', t: 0, life: 0.9, col: '#b8f818' });
+            S.play('warcry', 1);
+          }
+        } else if (k === 'gbstart') {
+          this.popText(x, 34, 'ひと勝負！', '#fce0a8');
+        } else if (k === 'gamble') {
+          // ナパかぶの 勝負の けっか
+          const mineSide = side === me, kind = Math.floor(amt / 1000), kk = (amt % 1000) / 100;
+          if (kind === 3) {
+            this.popText(x, 40, 'だいぼうとう！！', '#f8b800', true, true);
+            this.cutin((mineSide ? '' : 'あいてが ') + 'だいぼうとう！！', '大豆 3倍＋味方 ぜんいん 大強化', '#f8b800', mineSide, 2.2);
+            S.play('gyakuten', 1);
+          } else if (kind === 2) {
+            this.popText(x, 40, 'ぼうとう ×' + kk.toFixed(1), '#58d854', false, true);
+            S.play('coin', 1);
+          } else if (kind === 1) {
+            this.popText(x, 40, 'ぼうらく… 大豆 0', '#3cbcfc', false, true);
+            S.play('death', 0.6);
+          } else {
+            this.popText(x, 40, 'だいぼうらく……', '#d8b8f8', false, true);
+            this.cutin((mineSide ? '' : 'あいてが ') + 'だいぼうらく……', '大豆 0＋味方 ぜんいん 大弱体', '#6844fc', mineSide, 2.2);
+            this.fx.push({ k: 'tint', t: 0, life: 0.8, col: '#6844fc' });
+            S.play('pinch', 0.8);
+          }
         } else if (k === 'grab') {
           // つれかえる：かつぐ
           this.popText(x, 34, 'よいしょ！', '#58d854');
@@ -4712,7 +5388,7 @@ table.rank tr.me td{color:var(--gold)}
           this.fx.push({ k: 'boom', x, t: 0, d: land, life: land + 0.6, big: false });
           setTimeout(() => { if (onScreenX(this, x)) S.play(coin ? 'coin' : 'boom', 0.6); if (!coin) this.shake(1, 0.15); }, land * 1000);
         } else if (k === 'poly') {
-          this.popText(x, 40, 'カリフラー！', '#fcfcfc');
+          this.popText(x, 40, 'カリフラー化！', '#fcfcfc');
           this.puff(x, '#fcfcfc', 12, 14);
           S.play('steal', 0.7);
         } else if (k === 'portalEnd') {
@@ -4777,10 +5453,10 @@ table.rank tr.me td{color:var(--gold)}
           this.popText(x, 34, 'さいふ +' + amt, '#fce0a8');
           S.play('coin', 1);
         } else if (k === 'magma') {
-          // 巨大マグマ龍：マグマの ブレスで 体力の すくない キャラを ぜんぶ やく
+          // 巨大溶岩龍：溶岩の ブレスで 体力の すくない キャラを ぜんぶ やく
           const mineSide = side === me, nf = Math.floor(amt / 100), nm = amt % 100;
           const d = side === 0 ? -1 : 1;
-          this.cutin((mineSide ? '' : 'あいての ') + 'マグマブレス！', `体力300いかを ぜんぶ やいた（敵 ${nf}体・味方 ${nm}体）`, '#d82800', mineSide, 2.2);
+          this.cutin((mineSide ? '' : 'あいての ') + '溶岩ブレス！', `体力300いかを ぜんぶ やいた（敵 ${nf}体・味方 ${nm}体）`, '#d82800', mineSide, 2.2);
           this.fx.push({ k: 'tint', t: 0, life: 0.9, col: '#f83800' });
           for (let i = 0; i < 12; i++) this.fx.push({ k: 'boom', x: x + d * (60 + i * 130), t: 0, d: 0.15 + i * 0.06, life: 0.85 + i * 0.06, big: i % 3 === 0 });
           this.shake(4, 0.9); this.flash = Math.max(this.flash, 0.4);
@@ -4858,8 +5534,28 @@ table.rank tr.me td{color:var(--gold)}
       const list = def.area ? tg : tg.slice(0, 1);
       if (!list.length) list.push({ x: x + d * Math.min(hi, 120), h: 10 });
       if (def.area) this.fx.push({ k: 'arc', x: x + d * ((Math.max(0, lo) + hi) / 2), w: Math.max(80, hi - Math.max(0, lo)), t: 0, life: 0.24 });
-      for (const q of list) this.fx.push({ k: 'spark', x: q.x, h: q.h, t: 0, life: 0.22 });
-      if (onScreen) NV.Sound.play(def.area ? 'hitArea' : 'hit', 0.5);
+      // 攻撃の しゅるいで 見た目と 音を かえる（炎・氷・斬る・銃 など）
+      const style = NV.hitStyle(def), rich = this.fx.length < 320;
+      const sdir = this.vx(x + d) > this.vx(x) ? 1 : -1; // 画面の上での 向き
+      for (const q of (rich ? list : list.slice(0, 2))) {
+        const h = q.h;
+        if (style === 'fire') {
+          this.fx.push({ k: 'flame', x: q.x, h, t: 0, life: 0.5, s: Math.random() * 10 });
+          if (rich) for (let i = 0; i < 3; i++) this.fx.push({ k: 'smoke', x: q.x + (Math.random() - 0.5) * 20, y: -h, vx: (Math.random() - 0.5) * 20, vy: -18 - Math.random() * 12, r: 1 + Math.random(), t: 0, life: 0.35, col: Math.random() < 0.5 ? F.O : F.y });
+        } else if (style === 'ice') this.fx.push({ k: 'shard', x: q.x, h, t: 0, life: 0.35 });
+        else if (style === 'slash') this.fx.push({ k: 'slash', x: q.x, h, dir: sdir, t: 0, life: 0.18 });
+        else if (style === 'shot') { this.fx.push({ k: 'tracer', x: q.x, from: x, h, t: 0, life: 0.14 }); this.fx.push({ k: 'spark', x: q.x, h, t: 0, life: 0.16 }); }
+        else if (style === 'goo') this.fx.push({ k: 'goo', x: q.x, h, t: 0, life: 0.5, col: def.id === 'sakuranbima' ? F.r : F.P });
+        else if (style === 'wind') this.fx.push({ k: 'wind', x: q.x, h, dir: sdir, t: 0, life: 0.3 });
+        else if (style === 'zap') this.fx.push({ k: 'zap', x: q.x, h, t: 0, life: 0.2, s: Math.random() * 10 });
+        else if (style === 'magic') this.fx.push({ k: 'magic', x: q.x, h, t: 0, life: 0.45, s: Math.random() * 6 });
+        else if (style === 'heavy') {
+          this.fx.push({ k: 'spark', x: q.x, h, t: 0, life: 0.26 });
+          if (rich) for (const sx of [-1, 1]) this.fx.push({ k: 'smoke', x: q.x + sx * 6, y: -1, vx: sx * 30, vy: -6, r: 1.6, t: 0, life: 0.4, col: '#ac7c00' });
+        } else this.fx.push({ k: 'spark', x: q.x, h, t: 0, life: 0.22 });
+      }
+      if (style === 'heavy' && onScreen && def.atk >= 300) this.shake(1.2, 0.12);
+      if (onScreen) NV.Sound.play(style === 'punch' ? (def.area ? 'hitArea' : 'hit') : style, 0.5);
       const st = def.abilities.find(q => q.type === 'stop' || q.type === 'slow' || q.type === 'weaken');
       if (st) for (const q of list) this.fx.push({ k: 'status', x: q.x, t: 0, life: 0.45, col: st.type === 'stop' ? F.c : st.type === 'slow' ? F.v : F.p });
     }
@@ -4899,6 +5595,7 @@ table.rank tr.me td{color:var(--gold)}
       if (this.endFocus != null) { this.cam += (this.vx(this.endFocus) - this.cam) * Math.min(1, dt * 5); this.clampCam(); }
       b.imageSmoothingEnabled = false;
       this.drawBg();
+      if (vm) this.drawWishSky(vm);
       if (vm && vm.cs) this.cs = vm.cs;
       for (let s = 0; s < 2; s++) { this.drawBase(s); if (this.baseShake[s] > 0) this.baseShake[s] -= dt; }
       this._labs = [];
@@ -4919,6 +5616,7 @@ table.rank tr.me td{color:var(--gold)}
           b.fillRect(Math.round(ax - rx), gy0 - 4, 1, 5); b.fillRect(Math.round(ax + rx), gy0 - 4, 1, 5);
         }
         for (const u of list) this.drawUnit(u);
+        this.drawOrbs(vm);
         // ワープまめの ゲート：城の前にも もう ひとつ
         for (const u of list) {
           if (!(u[6] & 512) || u[5] === 4) continue;
@@ -4968,14 +5666,95 @@ table.rank tr.me td{color:var(--gold)}
       this.clampCam();
     }
 
+    // いぬ：玉が そろうと 空が くらくなり、おくに いぬが あらわれる
+    drawWishSky(vm) {
+      const on = vm.on || [-1, -1], b = this.b, gy = this.groundV;
+      const any = on[0] === 8 || on[1] === 8;
+      this.skyDark = Math.max(0, Math.min(1, (this.skyDark || 0) + (any ? 0.03 : -0.03)));
+      if (this.skyDark <= 0) return;
+      b.fillStyle = `rgba(8,0,40,${0.62 * this.skyDark})`; b.fillRect(0, 0, this.Wv, gy);
+      for (let s = 0; s < 2; s++) {
+        if (on[s] !== 8) continue;
+        const d = s === 0 ? -1 : 1;
+        // じぶんの 陣地の おく（すこし ゆっくり うごく）
+        const wx = C.BASE_X[s] + d * C.FIELD * 0.3;
+        const face = (this.vx(C.BASE_X[1 - s]) > this.vx(C.BASE_X[s])) ? 1 : -1;
+        const cv = NV.skyDragon(face, Math.floor(this.t * 2) % 4);
+        const sx = Math.round((this.vx(wx) - this.cam) * 0.6 + this.Wv / 2 - cv.width / 2);
+        const yy = Math.round(this.topV + 8 + Math.sin(this.t * 1.3 + s) * 3);
+        b.globalAlpha = 0.95 * this.skyDark; b.drawImage(cv, sx, yy); b.globalAlpha = 1;
+      }
+    }
+    // いぬの 玉（とんでいる・おちている・敵が もっている）と、城の 上の 玉の 数
+    drawOrbs(vm) {
+      const b = this.b, cv = NV.orbSprite(), gy = this.groundV;
+      for (const o of vm.ob || []) {
+        const [id, side, x, st, prog] = o;
+        const sx = this.sxv(this.vx(x));
+        if (sx < -20 || sx > this.Wv + 20) continue;
+        let y = gy - 9;
+        if (st === 0) y -= Math.round(Math.sin(prog / 100 * Math.PI) * 70);
+        else if (st === 1) {
+          y -= Math.round(Math.abs(Math.sin(this.t * 3 + id)) * 2);
+          if (Math.floor(this.t * 4 + id) % 2) { b.fillStyle = 'rgba(252,160,68,.35)'; b.fillRect(sx - 6, gy - 2, 13, 2); }
+        } else y -= 30 + Math.round(Math.sin(this.t * 6 + id) * 1.5);
+        b.drawImage(cv, sx - 4, y);
+        // だれの 玉か わかるように 小さな しるし（ふれると ゲットできる がわ）
+        if (st !== 0) { b.fillStyle = side === this.me ? NV.TEAM_COL[0] : NV.TEAM_COL[1]; b.fillRect(sx - 1, y - 2, 3, 1); }
+      }
+      const on = vm.on || [];
+      for (let s = 0; s < 2; s++) {
+        if (on[s] == null || on[s] < 0) continue;
+        const bx = this.sxv(this.vx(C.BASE_X[s]));
+        if (bx < -40 || bx > this.Wv + 40) continue;
+        const n = on[s] === 8 ? 7 : on[s], y = this.groundV - 101;
+        for (let i = 0; i < 7; i++) {
+          const xx = Math.round(bx - 24 + i * 7);
+          if (i < n) {
+            if (on[s] === 8 && Math.floor(this.t * 6 + i) % 2) { b.fillStyle = '#b8f818'; b.fillRect(xx, y - 2, 5, 1); }
+            b.drawImage(cv, 0, 0, 9, 9, xx, y, 5, 5);
+          } else { b.fillStyle = 'rgba(0,0,0,.55)'; b.fillRect(xx, y, 5, 5); b.fillStyle = '#7c7c7c'; b.fillRect(xx + 1, y + 1, 3, 3); }
+        }
+      }
+    }
+
+    // 背景の かざり（星・月・夕日・雪・花びら）。つぶは 時間だけで きめるので おもくならない
+    drawSkyExtra(th, W, gy, layer) {
+      const b = this.b, t = this.t;
+      if (layer === 'back') {
+        if (th.stars) for (let i = 0; i < 46; i++) {
+          const x = ((i * 97 + 13) % 997) / 997 * W, y = this.topV + ((i * 61) % 89) / 89 * (gy - this.topV - 40);
+          if ((Math.floor(t * 2 + i) % 7) === 0) continue;
+          b.fillStyle = i % 5 ? '#fcfcfc' : '#fce0a8'; b.fillRect(Math.round(x), Math.round(y), 1, 1);
+        }
+        if (th.moon) { const mx = Math.round(W * 0.78 - this.cam * 0.05 % 40), my = this.topV + 16; pcircle(b, mx, my, 9, '#fce0a8'); pcircle(b, mx + 4, my - 2, 8, th.sky); }
+        if (th.sun) { const sx = Math.round(W * 0.3 - (this.cam * 0.08) % 60); pcircle(b, sx, gy - 34, 16, '#fca044'); pcircle(b, sx, gy - 34, 13, '#f8d878'); }
+      } else {
+        if (th.snow) {
+          b.fillStyle = '#fcfcfc';
+          for (let i = 0; i < 60; i++) {
+            const sp = 8 + (i % 4) * 5, x = ((i * 53 + t * (6 + i % 3) * 2) % W + W) % W, y = this.topV + ((i * 29 + t * sp) % (gy - this.topV + 10));
+            b.fillRect(Math.round(x + Math.sin(t * 2 + i) * 2), Math.round(y), i % 3 ? 1 : 2, i % 3 ? 1 : 2);
+          }
+        }
+        if (th.petals) {
+          for (let i = 0; i < 26; i++) {
+            const sp = 6 + (i % 3) * 4, x = ((i * 71 - t * (10 + i % 4 * 3)) % W + W) % W, y = this.topV + ((i * 37 + t * sp) % (gy - this.topV + 10));
+            b.fillStyle = i % 2 ? '#f8b8f8' : '#f878f8'; b.fillRect(Math.round(x + Math.sin(t * 3 + i) * 3), Math.round(y), 2, 1);
+          }
+        }
+      }
+    }
+
     drawBg() {
-      const b = this.b, P = bgParts(), W = this.Wv, gy = this.groundV;
+      const b = this.b, th = this.theme || THEMES[0], P = bgParts(th), W = this.Wv, gy = this.groundV;
       const sky = NV.Assets.img['bg:sky'];
       if (sky) { b.drawImage(sky, 0, 0, W, gy); }
       else {
-        b.fillStyle = '#3cbcfc'; b.fillRect(0, 0, W, gy);
-        b.fillStyle = '#a4e4fc'; b.fillRect(0, gy - 30, W, 30);
+        b.fillStyle = th.sky; b.fillRect(0, 0, W, gy);
+        b.fillStyle = th.low; b.fillRect(0, gy - 30, W, 30);
         for (let x = 0; x < W; x += 2) b.fillRect(x, gy - 31 - ((x / 2) % 2), 1, 1);
+        this.drawSkyExtra(th, W, gy, 'back');
         // 遠景
         const off1 = Math.round(this.cam * 0.25);
         for (let i = -1; i < W / 110 + 2; i++) b.drawImage(P.far, Math.round(i * 110 - (off1 % 110)), gy - 34);
@@ -4987,7 +5766,8 @@ table.rank tr.me td{color:var(--gold)}
         }
         // 丘
         const off3 = Math.round(this.cam * 0.6);
-        for (let i = -1; i < W / 150 + 2; i++) b.drawImage(P.hill, Math.round(i * 150 - (off3 % 150)) + ((i * 37) % 40), gy - 25);
+        for (let i = -1; i < W / 150 + 2; i++) b.drawImage(P.hill, Math.round(i * 150 - (off3 % 150)) + ((i * 37) % 40), gy - 29);
+        this.drawSkyExtra(th, W, gy, 'front');
       }
       // 地面
       const ground = NV.Assets.img['bg:ground'];
@@ -5013,7 +5793,7 @@ table.rank tr.me td{color:var(--gold)}
         return;
       }
       const cs = this.cs ? NV.CASTLES[this.cs[side]] : null;
-      const s = NV.baseSprite(team, cs && cs.color);
+      const s = NV.baseSprite(team, cs && cs.color, cs && cs.style);
       if (x < -s.w || x > this.Wv + s.w) return;
       b.save();
       if (!mine) { b.translate(x, 0); b.scale(-1, 1); b.drawImage(s.cv, -(s.w >> 1), gy - s.h); }
@@ -5047,6 +5827,7 @@ table.rank tr.me td{color:var(--gold)}
       let f = 'w0', mode = '';
       if (st === 0) f = Math.floor(this.t * (3 + def.speed / 35) + id) % 2 ? 'w1' : 'w0';
       if (st === 1 && atk >= 0) { const at = atk / 30; f = at < def.pre ? 'wind' : at < def.pre + 0.25 ? 'hit' : 'w0'; }
+      if (flags & 4096 && st !== 1) f = Math.floor(this.t * 5 + id) % 2 ? 'wind' : 'hit'; // ナパかぶ：勝負中
       if (st === 3) { y -= 3; mode = Math.floor(this.t * 20) % 2 ? 'flash' : ''; }
       if (st === 4) {
         const sd = this.seen.get(id) || {};
@@ -5123,6 +5904,18 @@ table.rank tr.me td{color:var(--gold)}
       if (flags & 4) icon('weak');
       if (flags & 16) icon('heal');
       if (flags & 256) icon('copy');
+      // いしゃの まもり：白い 十字
+      if (flags & 8192) { b.fillStyle = '#000'; b.fillRect(ix, icy - 6, 6, 6); b.fillStyle = '#fcfcfc'; b.fillRect(ix + 1, icy - 5, 4, 4); b.fillStyle = '#f83800'; b.fillRect(ix + 2, icy - 5, 2, 4); b.fillRect(ix + 1, icy - 4, 4, 2); ix += 6; }
+      // ナパかぶ：勝負中（グラフが 上がったり 下がったり・大豆が とぶ）
+      if (flags & 4096) {
+        const up = Math.floor(this.t * 3 + id) % 2 === 0, gx = sx - 6, gy = topY - 16;
+        b.fillStyle = '#000'; b.fillRect(gx - 1, gy - 1, 14, 10);
+        b.fillStyle = '#fcfcfc'; b.fillRect(gx, gy, 12, 8);
+        b.fillStyle = up ? '#00a800' : '#f83800';
+        const pts = up ? [6, 5, 6, 3, 4, 1] : [1, 3, 2, 5, 6, 7];
+        for (let i = 0; i < 6; i++) { b.fillRect(gx + 1 + i * 2, gy + pts[i], 2, 1); if (i) { const a = pts[i - 1], c = pts[i]; for (let yy = Math.min(a, c); yy <= Math.max(a, c); yy++) b.fillRect(gx + 1 + i * 2, gy + yy, 1, 1); } }
+        if (Math.random() < 0.25) this.fx.push({ k: 'smoke', x: this.me === 0 ? x : x, y: -(y - topY) * 0.6, vx: (Math.random() - 0.5) * 40, vy: -30 - Math.random() * 20, r: 1, t: 0, life: 0.5, col: F.y });
+      }
       // ロマン砲：ためている間 光る
       if (flags & 1024 && Math.floor(this.t * 8) % 2) { b.fillStyle = F.y; for (let i = 0; i < 4; i++) { const a = this.t * 6 + i * Math.PI / 2; b.fillRect(Math.round(sx + Math.cos(a) * 9), Math.round(topY + 6 + Math.sin(a) * 5), 2, 2); } }
       // 暗殺のシャークの ねらい（えらんだ キャラに 赤い照準）
@@ -5134,7 +5927,7 @@ table.rank tr.me td{color:var(--gold)}
     }
 
     drawFx(dt) {
-      const b = this.b, P = bgParts(), gy = this.groundV;
+      const b = this.b, P = bgParts(this.theme), gy = this.groundV;
       const keep = [];
       for (const f of this.fx) {
         f.t += dt;
@@ -5146,6 +5939,70 @@ table.rank tr.me td{color:var(--gold)}
         if (f.k === 'spark') {
           const sp = P.spark[p < 0.5 ? 0 : 1];
           b.drawImage(sp, x - (sp.width >> 1), gy - (f.h || 10) - (sp.height >> 1));
+        } else if (f.k === 'flame') {
+          // 炎：ゆらゆら 上に のびる ほのお
+          const cy = gy - (f.h || 10);
+          for (let i = 0; i < 5; i++) {
+            const ox = (i - 2) * 3 + Math.round(Math.sin(this.t * 20 + i + f.s) * 1.5), up = p * 14 + (i % 2) * 3;
+            const r = Math.max(1, 3.2 - Math.abs(i - 2) * 0.7 - p * 2);
+            pcircle(b, x + ox, cy - up + 2, r + 1, p < 0.6 ? F.r : F.O);
+            pcircle(b, x + ox, cy - up + 2, r, p < 0.4 ? F.y : F.O);
+            if (p < 0.5) b.fillStyle = F.w, b.fillRect(x + ox, cy - up + 2, 1, 1);
+          }
+        } else if (f.k === 'shard') {
+          // 氷：とがった かけらが とびちる
+          const cy = gy - (f.h || 10);
+          for (let i = 0; i < 6; i++) {
+            const a = i / 6 * Math.PI * 2 + 0.3, r0 = 2 + p * 9;
+            b.fillStyle = i % 2 ? F.c : F.w;
+            for (let k2 = 0; k2 < 3; k2++) b.fillRect(Math.round(x + Math.cos(a) * (r0 + k2)), Math.round(cy + Math.sin(a) * (r0 + k2) * 0.8), k2 ? 1 : 2, k2 ? 1 : 2);
+          }
+          if (p < 0.3) pcircle(b, x, cy, 2, F.c);
+        } else if (f.k === 'slash') {
+          // 斬る：三日月の すじ
+          const cy = gy - (f.h || 10), rr = 11 + p * 4;
+          for (let i = 0; i <= 10; i++) {
+            const a = -1.2 + i / 10 * 2.4;
+            b.fillStyle = i > 2 && i < 8 ? F.w : F.Y;
+            b.fillRect(Math.round(x - f.dir * 6 + f.dir * Math.cos(a) * rr), Math.round(cy + Math.sin(a) * rr), 2, i > 3 && i < 7 ? 2 : 1);
+          }
+        } else if (f.k === 'tracer') {
+          // 銃：たまの すじ
+          const fx0 = this.sxv(this.vx(f.from)), y0 = gy - 12, y1 = gy - (f.h || 10);
+          const n = Math.max(2, Math.round(Math.abs(x - fx0) / 3));
+          b.fillStyle = p < 0.5 ? F.w : F.y;
+          for (let i = Math.floor(n * p); i <= n; i += 2) b.fillRect(Math.round(fx0 + (x - fx0) * i / n), Math.round(y0 + (y1 - y0) * i / n), 2, 1);
+        } else if (f.k === 'goo') {
+          // 胞子・ねばねば：しぶきが とんで おちる
+          const cy = gy - (f.h || 10);
+          for (let i = 0; i < 6; i++) {
+            const a = i * 1.05 + 0.4;
+            pcircle(b, x + Math.cos(a) * p * 11, cy - Math.abs(Math.sin(a)) * p * 8 + p * p * 14, Math.max(1, 2 - p * 1.5), i % 2 ? f.col : F.w);
+          }
+        } else if (f.k === 'wind') {
+          // 風：前へ ながれる すじ
+          const cy = gy - (f.h || 10);
+          b.fillStyle = F.w;
+          for (let i = 0; i < 3; i++) { const len = 5 + i * 2, xx = Math.round(x - f.dir * 6 + f.dir * p * 20 + f.dir * i * 2); b.fillRect(Math.min(xx, xx + f.dir * len), cy - 5 + i * 4, len, 1); }
+        } else if (f.k === 'zap') {
+          // 電気：ジグザグの いなずま
+          if (Math.floor(this.t * 30) % 3 !== 0) {
+            const cy = gy - (f.h || 10);
+            let px = x, py = cy - 22;
+            b.fillStyle = p < 0.5 ? F.w : F.y;
+            for (let i = 0; i < 6; i++) {
+              const nx = x + ((i * 7 + Math.floor(f.s)) % 5 - 2) * 2, ny = py + 4;
+              for (let k2 = 0; k2 <= 4; k2++) b.fillRect(Math.round(px + (nx - px) * k2 / 4), Math.round(py + (ny - py) * k2 / 4), 1, 1);
+              px = nx; py = ny;
+            }
+          }
+        } else if (f.k === 'magic') {
+          // にじ：いろとりどりの きらきら
+          const cy = gy - (f.h || 10), cols = [F.r, F.o, F.y, F.l, F.C, F.u, F.P];
+          for (let i = 0; i < 7; i++) {
+            const a = i / 7 * Math.PI * 2 + p * 3 + f.s, r0 = 2 + p * 12;
+            b.fillStyle = cols[i]; b.fillRect(Math.round(x + Math.cos(a) * r0), Math.round(cy + Math.sin(a) * r0 * 0.7), 2, 2);
+          }
         } else if (f.k === 'arc') {
           const rx = f.w * PX / 2;
           b.fillStyle = (this.t * 30 | 0) % 2 ? F.w : F.Y;
@@ -5677,6 +6534,7 @@ table.rank tr.me td{color:var(--gold)}
     party: store.get('party', NV.PRESETS[0].units.slice()),
     cpuLv: store.get('cpuLv', 1),
     cpuArch: store.get('cpuArch', 'random'),
+    cpuDeck: store.get('cpuDeck', null), // カスタム：あいての デッキ（{ name, units, castle }）
     filter: 'all',
     detail: null,
     mode: null,       // 'cpu' | 'host' | 'guest'
@@ -5816,20 +6674,21 @@ table.rank tr.me td{color:var(--gold)}
       [`こうかおん：${S.prefs.se ? 'ON' : 'OFF'}`, () => { S.setSe(!S.prefs.se); showSettings(); }],
       [`BGM：${S.prefs.bgm ? 'ON' : 'OFF'}`, () => { S.unlock(); S.setBgm(!S.prefs.bgm); showSettings(); }],
       [`BGMの おおきさ：${['小', '中', '大'][S.bgmLevel()]}`, () => { S.unlock(); S.setBgmLevel((S.bgmLevel() + 1) % 3); showSettings(); }],
-      [`くわしいステータス：${app.adv ? 'ON' : 'OFF'}`, () => { app.adv = !app.adv; store.set('adv', app.adv); showSettings(); }],
       ['セーブデータを ファイルに 保存', () => exportSave()],
       ['セーブデータを よみこむ', () => importDialog()],
     ];
     const btns = make();
     if (document.fullscreenEnabled) btns.push(['ぜんがめん', () => { const p = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); if (p && p.catch) p.catch(() => {}); closeOverlay(); }]);
-    btns.push(['とじる', closeOverlay]);
+    // ボタンは 2れつで ならべる（よこに ながく ならぶと くずれるので）
+    const grid = el('div', 'set-grid');
+    for (const [label, fn] of btns) { const b = el('button', 'btn win', label); b.onclick = () => { S.play('tap'); fn(); }; grid.appendChild(b); }
     const list = el('div', 'note');
     list.append('おとの ファイル：assets/se/なまえ.mp3 と assets/bgm/なまえ.mp3 に おくと なります（.m4a でも OK）。');
     const tb = el('table', 'rank');
     for (const [k, d] of NV.SOUND_LIST.se) { const tr = el('tr'); tr.append(el('td', 'nm', 'se/' + k + '.mp3'), el('td', 'nm', d)); tb.appendChild(tr); }
     for (const [k, d] of NV.SOUND_LIST.bgm) { const tr = el('tr'); tr.append(el('td', 'nm', 'bgm/' + k + '.mp3'), el('td', 'nm', d)); tb.appendChild(tr); }
     const det = el('details'); det.appendChild(el('summary', null, 'おとの ファイル名 いちらん')); det.appendChild(tb);
-    overlay('せってい', ['「くわしいステータス」を ON にすると、しゃてい・はやさ・のけぞり などの かくれた数字も 見られます（上級者むけ）。', list, det], btns, OUT);
+    overlay('せってい', [grid, el('p', 'note', 'キャラの くわしい 説明（しゃてい・はやさ・こまかい しくみ）は、へんせい画面の 説明欄の「くわしく」で 切りかえられます。'), list, det], [['とじる', closeOverlay]], OUT);
   }
 
   function askName(after) {
@@ -5959,9 +6818,13 @@ table.rank tr.me td{color:var(--gold)}
     box.scrollTop = 0;
     $('p-match').classList.toggle('sel', !!app.showMu);
     $('p-match').textContent = app.showMu ? 'あいしょうを とじる' : 'デッキの あいしょう';
-    if (app.showMu) { for (const n of matchupNodes()) box.appendChild(typeof n === 'string' ? el('p', null, n) : n); return; }
+    if (app.showMu) { for (const n of matchupNodes()) if (n) box.appendChild(typeof n === 'string' ? el('p', null, n) : n); return; }
     // 何もえらんでいない時は、へんせいの 1たいめ（いなければ城）を見せる
     if (!def) def = app.party.length ? NV.UNIT_INDEX[app.party[0]] : NV.CASTLE_INDEX[app.castle];
+    // かんたん ／ くわしく の きりかえ（くわしく＝こまかい しくみ・数字も ぜんぶ）
+    const tg = el('button', 'btn win dtoggle' + (app.adv ? ' sel' : ''), app.adv ? 'かんたんに' : 'くわしく');
+    tg.onclick = () => { S.play('tap'); app.adv = !app.adv; store.set('adv', app.adv); renderDetail(def); };
+    box.appendChild(tg);
     if (def.ult) { box.appendChild(castleInfo(def)); return; }
     const h = el('h3');
     h.appendChild(NV.portrait(def, 40));
@@ -5971,6 +6834,14 @@ table.rank tr.me td{color:var(--gold)}
     box.appendChild(h);
     // まず ひとことで どんなキャラか
     box.appendChild(el('p', 'sum', def.sum));
+    if (!app.adv) {
+      // かんたん：みじかい 説明と 大きな 数字だけ
+      box.appendChild(el('p', 'desc', def.brief || def.desc || ''));
+      const big0 = el('div', 'stat3');
+      statLines(def, big0);
+      box.appendChild(big0);
+      return;
+    }
     if (def.abilities.length) {
       const ul = el('ul');
       for (const a of def.abilities) ul.appendChild(el('li', null, NV.abilityText(a)));
@@ -6150,25 +7021,12 @@ table.rank tr.me td{color:var(--gold)}
     f.appendChild(el('b', null, 'とうしさき'));
     f.append(' ' + investText(cs));
     d.appendChild(f);
-    d.appendChild(el('p', 'note', cs.farm.desc));
+    if (app.adv) d.appendChild(el('p', 'note', cs.farm.desc));
     return d;
   }
   function investText(cs) {
     return cs.farm.name ? `はたけ（大豆）＋ ${cs.farm.name}（${cs.farm.what}）` : 'はたけ（大豆）だけ';
   }
-  function showCastles() {
-    const list = el('div', 'preset-list');
-    const order = ['beat', 'ramp', 'ctrl', 'neutral'];
-    // 普通の城を いちばん上に、あとは タイプ順
-    for (const cs of NV.CASTLES.slice().sort((a, b) => (b.id === 'futsuu') - (a.id === 'futsuu') || order.indexOf(a.arch) - order.indexOf(b.arch))) {
-      const b = el('button', 'win preset castle-pick' + (cs.id === app.castle ? ' sel' : ''));
-      b.appendChild(castleInfo(cs, true));
-      b.onclick = () => { if (app.ready) return; S.play('tap'); app.castle = cs.id; store.set('castle', cs.id); app.detail = null; closeOverlay(); renderParty(); };
-      list.appendChild(b);
-    }
-    overlay('城を えらぶ', ['城ごとに「ひっさつ技」と「とうしさき」が ちがう。とうしすると どの城でも はたけ（大豆）が そだち、城ごとの とうしさきも いっしょに Lvアップする。', list], [['とじる', closeOverlay]], OUT);
-  }
-
   function showPresets() {
     const list = el('div', 'preset-list');
     for (const p of NV.PRESETS) {
@@ -6211,7 +7069,7 @@ table.rank tr.me td{color:var(--gold)}
       card('neutral', 'きほんキャラと 対策キャラで、あいてを 見てから 出しわける。', 'とくに なし（どれとも ごぶ）', 'とくに なし', ['daizuhei', 'kabemame', 'onooni', 'noppo', 'kinkoban']),
       card('combo', 'ひとりでは 弱いが、組み合わせて 化ける。射程3倍の のっぽまめ、空から とびこむ ユニユニ、アワニザルに コピー… など。同じキャラの 効果は 重ねがけ OK。', '組み合わせ しだい', '組み合わせ しだい', ['ahoraji', 'monomane', 'warpmame', 'romanhou', 'toomegane']),
       el('p', 'note', 'まぜても OK：スタミナ対策に「シャーク」（大型に3倍）、ためこむ相手に「ごうとう」や「強盗のシャーク」（たおした時に 大豆を うばう）など、対策キャラを 1〜2体 入れるのも 作戦。'),
-      el('p', 'note', 'メタ（ふだんは割高）：「盾のシャーク」は 城がたたかれると 自動で出てくる 速攻対策。「きんこばん」は 前線に いる間だけ 大豆を ぬすまれたり もやされたり しなくなる。'),
+      app.adv ? el('p', 'note', 'メタ（ふだんは割高）：「盾のシャーク」は 城がたたかれると 自動で出てくる 速攻対策。「きんこばん」は 前線に いる間だけ 大豆を ぬすまれたり もやされたり しなくなる。') : '',
       el('p', 'note', '城も デッキの いちぶ：ひっさつ技と とうしさきで、同じ キャラでも 戦いかたが かわる。'),
     ];
   }
@@ -6241,7 +7099,8 @@ table.rank tr.me td{color:var(--gold)}
       b.appendChild(el('span', 'n', '城'));
       b.appendChild(NV.castleIcon(cs, 48));
       b.setAttribute('aria-label', cs.name + '（城を えらぶ）');
-      b.onclick = openGuard(() => { S.play('tap'); if (app.ready) { app.detail = cs; app.showMu = false; renderDetail(cs); return; } showCastles(); });
+      // 城の わくを おすと 一覧が「しろ」に かわる（キャラと 同じように えらべる）
+      b.onclick = openGuard(() => { S.play('tap'); app.detail = cs; app.showMu = false; if (app.ready) { renderDetail(cs); return; } app.filter = 'castle'; renderParty(); });
       sl.appendChild(b);
     }
     // フィルタ
@@ -6255,10 +7114,45 @@ table.rank tr.me td{color:var(--gold)}
       b.onclick = () => { S.play('tap'); app.filter = k; renderParty(); };
       fl.appendChild(b);
     }
+    {
+      const b = el('button', 'btn win tab-castle' + (app.filter === 'castle' ? ' sel' : ''));
+      b.appendChild(el('span', null, 'しろ'));
+      b.appendChild(el('small', null, NV.CASTLE_INDEX[app.castle].name));
+      b.onclick = () => { S.play('tap'); app.filter = 'castle'; app.detail = NV.CASTLE_INDEX[app.castle]; renderParty(); };
+      fl.appendChild(b);
+    }
     // 一覧
     const gr = $('p-grid');
     const keep = gr.scrollTop;
     gr.textContent = '';
+    if (app.filter === 'castle') {
+      // 城の 一覧（キャラと 同じ 見た目。えらぶと その城に なる）
+      const order = ['beat', 'ramp', 'ctrl', 'neutral'];
+      for (const cs of NV.CASTLES.slice().sort((a, b) => (b.id === 'futsuu') - (a.id === 'futsuu') || order.indexOf(a.arch) - order.indexOf(b.arch))) {
+        const on = cs.id === app.castle;
+        const b = el('button', 'card win castle' + (on ? ' in' : ''));
+        b.style.setProperty('--ac', NV.ARCH[cs.arch].color);
+        const cin = el('span', 'cin');
+        const pic = el('span', 'pic'); pic.appendChild(NV.castleIcon(cs, 40)); cin.appendChild(pic);
+        const body = el('span', 'cb');
+        body.appendChild(el('span', 'nm', cs.name));
+        body.appendChild(el('span', 'cs', 'ひっさつ「' + cs.ult.name + '」'));
+        cin.appendChild(body);
+        b.appendChild(cin);
+        if (on) b.appendChild(el('span', 'chk', '城'));
+        b.onclick = () => {
+          app.detail = cs; app.showMu = false;
+          if (app.ready || on) { renderDetail(cs); return; }
+          S.play('tap'); app.castle = cs.id; store.set('castle', cs.id);
+          renderParty();
+        };
+        gr.appendChild(b);
+      }
+      gr.scrollTop = keep;
+      renderDetail(app.detail);
+      renderPartyInfo();
+      return;
+    }
     const tab = NV.COST_TABS.find(t => t.k === app.filter) || NV.COST_TABS[0];
     const list = NV.UNITS.filter(d => !d.hidden && (tab.k === 'all' || (d.cost >= tab.min && d.cost <= tab.max))).sort((a, b) => a.cost - b.cost);
     for (const def of list) {
@@ -6303,22 +7197,25 @@ table.rank tr.me td{color:var(--gold)}
       for (const id of c.units) if (NV.UNIT_INDEX[id]) foe.appendChild(NV.portrait(NV.UNIT_INDEX[id], 28, 1));
       foe.appendChild(NV.castleIcon(NV.CASTLE_INDEX[c.castle], 28, 1));
       info.append(t, foe);
-      go.textContent = full ? 'しゅつげき！' : `あと ${5 - app.party.length}たい`;
-      go.disabled = !full;
-      go.classList.remove('ready');
+      setGo(go, full);
     } else if (app.mode === 'cpu') {
       const lv = ['よわい', 'ふつう', 'つよい'];
       const b1 = el('button', 'btn win'); b1.style.minHeight = '36px';
       b1.append('CPU：'); b1.appendChild(el('b', null, lv[app.cpuLv]));
       b1.onclick = () => { S.play('tap'); app.cpuLv = (app.cpuLv + 1) % 3; store.set('cpuLv', app.cpuLv); renderPartyInfo(); };
-      const archs = ['random', 'beat', 'ramp', 'ctrl', 'neutral'], an = { random: 'おまかせ', beat: 'アタック', ramp: 'スタミナ', ctrl: 'ディフェンス', neutral: 'バランス' };
       const b2 = el('button', 'btn win'); b2.style.minHeight = '36px';
-      b2.append('あいてのデッキ：'); b2.appendChild(el('b', null, an[app.cpuArch]));
-      b2.onclick = () => { S.play('tap'); app.cpuArch = archs[(archs.indexOf(app.cpuArch) + 1) % archs.length]; store.set('cpuArch', app.cpuArch); renderPartyInfo(); };
+      const cd = app.cpuArch === 'custom' && app.cpuDeck;
+      b2.append('あいてのデッキ：'); b2.appendChild(el('b', null, cd ? (app.cpuDeck.name || 'カスタム') : CPU_ARCH_NAME[app.cpuArch] || 'おまかせ'));
+      b2.onclick = () => { S.play('tap'); showCpuDeckPick(); };
       info.append(b1, b2);
-      go.textContent = full ? 'しゅつげき！' : `あと ${5 - app.party.length}たい`;
-      go.disabled = !full;
-      go.classList.remove('ready');
+      // カスタムの 時は あいての デッキを 小さく 見せる
+      if (cd) {
+        const foe = el('span', 'foe');
+        for (const id of app.cpuDeck.units) if (NV.UNIT_INDEX[id]) foe.appendChild(NV.portrait(NV.UNIT_INDEX[id], 26, 1));
+        const ccs = NV.CASTLE_INDEX[app.cpuDeck.castle]; if (ccs) foe.appendChild(NV.castleIcon(ccs, 26, 1));
+        info.appendChild(foe);
+      }
+      setGo(go, full);
     } else {
       const th = app.net && app.net.theirs;
       info.appendChild(el('span', null, app.code === 'free' ? 'フリーマッチ' : 'へや ' + app.code));
@@ -6326,9 +7223,24 @@ table.rank tr.me td{color:var(--gold)}
       info.appendChild(st);
       info.appendChild(el('span', 'dim', app.net ? app.net.kind : ''));
       go.disabled = !full;
-      go.textContent = app.ready ? 'じゅんびOK！（とりけす）' : full ? 'じゅんびOK' : `あと ${5 - app.party.length}たい`;
+      go.textContent = '';
+      go.append(app.ready ? 'じゅんびOK！（とりけす）' : full ? 'じゅんびOK' : `あと ${5 - app.party.length}たい`);
+      if (full) go.appendChild(goCastle());
       go.classList.toggle('ready', app.ready);
     }
+  }
+  // しゅつげきボタンに いまの 城を 出す（城の かえわすれ ぼうし）
+  function goCastle() {
+    const cs = NV.CASTLE_INDEX[app.castle], t = el('small', 'gocs');
+    t.appendChild(NV.castleIcon(cs, 22)); t.append(cs.name);
+    return t;
+  }
+  function setGo(go, full) {
+    go.textContent = '';
+    go.append(full ? 'しゅつげき！' : `あと ${5 - app.party.length}たい`);
+    if (full) go.appendChild(goCastle());
+    go.disabled = !full;
+    go.classList.remove('ready');
   }
 
   $('p-go').onclick = () => {
@@ -6667,8 +7579,53 @@ table.rank tr.me td{color:var(--gold)}
   R.zoom = +store.get('zoom', 1) || 1;
   R.onGold = () => { const m = $('b-money'); m.classList.remove('flash'); void m.offsetWidth; m.classList.add('flash'); };
 
+  // CPU戦の あいての デッキを えらぶ（タイプで おおまかに ／ デッキを そのまま 指定）
+  const CPU_ARCH_NAME = { random: 'おまかせ', beat: 'アタック', ramp: 'スタミナ', ctrl: 'ディフェンス', neutral: 'バランス', combo: 'コンボ' };
+  function showCpuDeckPick(tab) {
+    tab = tab || app.cpuDeckTab || 'preset'; app.cpuDeckTab = tab;
+    const setArch = k => { S.play('tap'); app.cpuArch = k; store.set('cpuArch', k); closeOverlay(); renderPartyInfo(); };
+    const setDeck = d => {
+      const units = (d.units || []).map(NV.fixId).filter(id => NV.UNIT_INDEX[id] && !NV.UNIT_INDEX[id].hidden).slice(0, 5);
+      if (!units.length) { S.play('deny'); return; }
+      S.play('tap');
+      app.cpuDeck = { name: String(d.name || 'カスタム').slice(0, 12), units, castle: castleOk(d.castle) };
+      app.cpuArch = 'custom';
+      store.set('cpuDeck', app.cpuDeck); store.set('cpuArch', 'custom');
+      closeOverlay(); renderPartyInfo();
+    };
+    // タイプで えらぶ（おすすめデッキの 中から ランダム）
+    const grid = el('div', 'set-grid');
+    for (const k of ['random', 'beat', 'ramp', 'ctrl', 'neutral', 'combo']) {
+      const b = el('button', 'btn win' + (app.cpuArch === k ? ' sel' : ''));
+      if (k !== 'random') b.appendChild(archTag(k)); else b.append('おまかせ');
+      b.onclick = () => setArch(k);
+      grid.appendChild(b);
+    }
+    // デッキを そのまま えらぶ（カスタム）
+    const tabs = el('div', 'row filters');
+    for (const [k, n] of [['preset', 'おすすめ'], ['mine', 'じぶん'], ['fam', 'かぞく']]) {
+      const b = el('button', 'btn win' + (k === tab ? ' sel' : ''), n);
+      b.onclick = () => { S.play('tap'); showCpuDeckPick(k); };
+      tabs.appendChild(b);
+    }
+    const list = el('div', 'preset-list decks');
+    if (tab === 'preset') {
+      for (const p of NV.PRESETS) list.appendChild(deckRow({ name: p.name, units: p.units, castle: p.castle, note: p.desc }, () => setDeck(p)));
+    } else if (tab === 'mine') {
+      if (app.party.length) list.appendChild(deckRow({ name: 'いまの じぶんの デッキ（ミラー）', units: app.party, castle: app.castle }, () => setDeck({ name: 'ミラー', units: app.party, castle: app.castle })));
+      if (!myDecks.length) list.appendChild(el('p', 'note', '登録デッキは まだ ありません。「デッキちょう」で 登録すると ここから えらべます。'));
+      for (const d of myDecks) list.appendChild(deckRow(d, () => setDeck(d)));
+    } else {
+      const fl = Object.values(famDecks).sort((a, b) => b.t - a.t);
+      if (!fl.length) list.appendChild(el('p', 'note', 'オンラインで つながると、あいての 登録デッキが ここに とどきます。'));
+      for (const d of fl) list.appendChild(deckRow(d, () => setDeck(d), null, d.by));
+    }
+    overlay('あいての デッキ', [el('div', 'sub', 'タイプで えらぶ（その タイプの おすすめデッキから ランダム）'), grid, el('div', 'sub', 'デッキを えらぶ（カスタム：その デッキと たたかう）'), tabs, list], [['とじる', closeOverlay]], OUT);
+  }
   function startCpuBattle() {
-    const cp = NV.pickCpuParty(app.cpuArch);
+    const cp = app.cpuArch === 'custom' && app.cpuDeck && app.cpuDeck.units && app.cpuDeck.units.length
+      ? { units: app.cpuDeck.units.filter(id => NV.UNIT_INDEX[id]), castle: castleOk(app.cpuDeck.castle) }
+      : NV.pickCpuParty(app.cpuArch === 'custom' ? 'random' : app.cpuArch);
     startBattle({ mode: 'cpu', me: 0, parties: [app.party.slice(), cp.units], castles: [app.castle, cp.castle] });
   }
   function startCampBattle(i) {
@@ -6696,6 +7653,8 @@ table.rank tr.me td{color:var(--gold)}
     show('battle');
     buildHud(B);
     R.reset(B.me);
+    // 背景：たたかいの ID から きめる（オンラインは 2人とも 同じ 景色）
+    { let h = 7; for (const ch of String(B.bid)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; R.theme = NV.BG_THEMES[h % NV.BG_THEMES.length]; }
     sizeCanvases();
     app.again = false;
     if (o.mode === 'host') app.net.setMine({ ph: 'battle', bid: B.bid, ready: false, sn: fitSn(B.battle.snapshot(1)), res: null, known: null, decks: null, again: null });
@@ -6733,7 +7692,7 @@ table.rank tr.me td{color:var(--gold)}
     const wrap = $('b-slots');
     wrap.textContent = '';
     hud.slots = [];
-    hud.last = {};
+    hud.last = {}; hud.efPrev = null;
     B.party.forEach((id, i) => {
       const def = NV.UNIT_INDEX[id];
       const b = el('button', 'btn win uslot');
@@ -6747,12 +7706,15 @@ table.rank tr.me td{color:var(--gold)}
       const cdn = NV.ab(def, 'costDown');
       const cnt = cdn ? el('span', 'cnt', NV.costDownLabel(cdn) + ' 0' + (cdn.by === 'ult' ? '%' : '') + (cdn.need != null ? '/' + cdn.need : '')) : null;
       if (cnt) b.appendChild(cnt);
+      // いぬ：あつめた 玉の 数
+      const orb = NV.ab(def, 'orb') ? el('span', 'cnt orb', '玉 0/7') : null;
+      if (orb) b.appendChild(orb);
       // ブチョー：右どなりに 効く しるし
       if (NV.ab(def, 'resetRight')) b.appendChild(el('span', 'rr', '▶'));
       // タップで召喚／長押しで名前と能力
       longPress(b, () => tapSlot(i, b), () => showSlotTip(def, b, i));
       wrap.appendChild(b);
-      hud.slots.push({ b, cost, cd, def, cnt, cdn });
+      hud.slots.push({ b, cost, cd, def, cnt, cdn, orb });
     });
     // ブチョーで 右どなりが リセットされたら ボタンを 光らせる
     R.onReset = slot => { const h = hud.slots[slot]; if (!h) return; h.b.classList.remove('go'); void h.b.offsetWidth; h.b.classList.add('go'); };
@@ -6851,7 +7813,31 @@ table.rank tr.me td{color:var(--gold)}
     const B = app.B; if (!B || !B.cur || B.over) return;
     if (!B.cur.ok[i]) { S.play('deny', 0.6); b.classList.remove('deny'); void b.offsetWidth; b.classList.add('deny'); return; }
     S.play('tap', 0.6);
+    // いぬ：玉が そろっていたら ねがいを えらぶ
+    const def = NV.UNIT_INDEX[B.party[i]];
+    if (def && NV.ab(def, 'orb') && B.cur.on && B.cur.on[B.me] === 8) { openWish(i); return; }
     sendCmd({ a: 'sum', i });
+  }
+  // いぬの ねがい（たたかいは 止まらない）
+  const WISHES = [
+    ['てきを ふきとばせ', '場の 敵 ぜんいんに 3000ダメージ＋ふっとばし'],
+    ['しろを こわせ', `あいての 城に ${Math.round(C.BASE_HP * 0.35)}ダメージ`],
+    ['なかまを むてきに', '味方 全回復＋20秒 攻撃2倍・足1.5倍＋ほかの キャラが すぐ 出せる'],
+  ];
+  function openWish(i) {
+    const box = $('b-wish');
+    box.textContent = '';
+    box.appendChild(el('div', 'wt', 'いぬ「ねがいを 1つ かなえてやろう」'));
+    WISHES.forEach(([t, sub], c) => {
+      const btn = el('button', 'btn win wb');
+      btn.appendChild(el('b', null, t)); btn.appendChild(el('small', null, sub));
+      btn.onclick = () => { S.play('tap'); box.classList.remove('on'); sendCmd({ a: 'wish', i, c }); };
+      box.appendChild(btn);
+    });
+    const x = el('button', 'btn win wx', 'やめる');
+    x.onclick = () => { S.play('tap', 0.5); box.classList.remove('on'); };
+    box.appendChild(x);
+    box.classList.add('on');
   }
   longPress($('b-farm'), () => {
     S.unlock();
@@ -6872,7 +7858,8 @@ table.rank tr.me td{color:var(--gold)}
     const B = app.B; if (!B || B.over) return;
     if (B.mode === 'cpu') {
       B.paused = true;
-      overlay('ポーズ', [], [['つづける', () => { B.paused = false; closeOverlay(); }], ['こうさん', () => { B.paused = false; closeOverlay(); sendCmd({ a: 'surr' }); }], B.camp != null ? ['ちずへ', () => { closeOverlay(); const i = B.camp; app.B = null; showCamp(i); }] : ['メニューへ', () => { closeOverlay(); app.B = null; show('title'); }]]);
+      // やめる ときは こうさん だけ（まけに なって 結果画面から メニュー・ちずへ もどれる）
+      overlay('ポーズ', [el('p', 'note', 'やめる ときは「こうさん」。まけに なって 結果画面へ すすみます。')], [['つづける', () => { B.paused = false; closeOverlay(); }], ['こうさん', () => { B.paused = false; closeOverlay(); sendCmd({ a: 'surr' }); }]]);
     } else {
       overlay('こうさん する？', ['こうさん すると まけに なります。'], [['こうさんする', () => { closeOverlay(); sendCmd({ a: 'surr' }); }], ['やめる', closeOverlay]]);
     }
@@ -6891,6 +7878,13 @@ table.rank tr.me td{color:var(--gold)}
     set('time', sn.tl, v => { $('b-time').textContent = fmtTime(v); $('b-time').style.color = v <= 30 ? '#f87858' : ''; });
     set('hpm', sn.b[me], v => { $('hp-me').style.width = Math.max(0, v / C.BASE_HP * 100) + '%'; $('b-pinch').classList.toggle('on', v > 0 && v < C.BASE_HP * 0.35); });
     set('hpe', sn.b[1 - me], v => { $('hp-en').style.width = Math.max(0, v / C.BASE_HP * 100) + '%'; });
+    // あいての とうしLv（上がったら 光る＋城の上に 小さく 出す）
+    set('ef', sn.ef || 0, (v) => {
+      const e = $('lv-en'), prev = hud.efPrev;
+      e.textContent = 'Lv' + (v + 1);
+      if (prev != null && v > prev) { e.classList.remove('up'); void e.offsetWidth; e.classList.add('up'); R.popText(C.BASE_X[1 - me], 70, 'Lv' + (v + 1) + '！', '#fce0a8'); }
+      hud.efPrev = v;
+    });
     set('fl', sn.fl + '|' + sn.fc + '|' + (sn.m >= sn.fc), () => {
       $('f-lv').textContent = 'Lv' + (sn.fl + 1);
       $('f-cost').textContent = sn.fc ? sn.fc + '大豆' : 'MAX';
@@ -6917,7 +7911,14 @@ table.rank tr.me td{color:var(--gold)}
       if (s.cnt && sn.cx) set('x' + i, sn.cx[i], v => { s.cnt.textContent = NV.costDownLabel(s.cdn) + ' ' + v + (s.cdn.by === 'ult' ? '%' : '') + (s.cdn.need != null ? '/' + s.cdn.need : ''); s.cnt.classList.toggle('ok', (s.cdn.need != null && v >= s.cdn.need) || (s.cdn.by === 'ult' && v >= 100)); });
       set('cd' + i, sn.cd[i], v => { s.cd.style.height = v + '%'; });
       set('ok' + i, sn.ok[i], v => { s.b.classList.toggle('no', !v); });
+      if (s.orb && sn.on) set('o' + i, sn.on[me], v => {
+        s.orb.textContent = v === 8 ? 'ねがい！' : '玉 ' + Math.max(0, v) + '/7';
+        s.orb.classList.toggle('ok', v === 8); s.b.classList.toggle('wishgo', v === 8);
+        if (v !== 8) $('b-wish').classList.remove('on');
+      });
     });
+    // ナパかぶで 上限を こえた 大豆
+    set('ov', sn.m > sn.cap ? 1 : 0, v => { $('b-money').classList.toggle('over', !!v); });
   }
 
   // ---- キャラ情報（タップで表示） ----
@@ -6995,6 +7996,8 @@ table.rank tr.me td{color:var(--gold)}
     if (dt.charge) L.push(['だいず砲', `${dt.charge} たまった`, true]);
     if (dt.gate) L.push(['ゲート', `のこり ${dt.gate.left}秒・` + (dt.gate.ok ? 'つかえる' : 'まわりに 敵が いて つかえない'), dt.gate.ok]);
     if (dt.evo >= 0) L.push(['かくせい ゲージ', dt.evo + '%', true]);
+    if (dt.luck >= 0) L.push(['いい結果の かくりつ', dt.luck + '%', dt.luck >= 50]);
+    if (dt.behind) L.push(['城の うら', 'たたかわないが、場に いる間の とくちょうは 効く', null]);
     if (dt.vuln) L.push(['朝礼で 停止中', `受ける ダメージ ×${dt.vuln}`, false]);
     if (dt.aslow) L.push(['足が おそい', `ファファファファッ君の そば（速さ ${Math.round(dt.aslow * 100)}%）`, false]);
     if (dt.brk) L.push(['こわす', `妨害中の 敵に ×${dt.brk}（会長の そば）`, true]);
@@ -7347,6 +8350,7 @@ table.rank tr.me td{color:var(--gold)}
   });
 
   NV.app = app; // デバッグ用
+  app.R = R;
   NV.dbg = { get demo() { return demo; }, demoR, R };
 })(window);
 

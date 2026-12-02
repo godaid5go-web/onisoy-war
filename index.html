@@ -445,14 +445,15 @@ table.rank tr.me td{color:var(--gold)}
     BOUNTY_RATE: 0.35,       // bounty省略時：コスト×この値
     // とうし（はたけ）: Lvごとの 収入/秒・さいふ上限・次のLvへのコスト
     FARM: [
+      // さいふの 上限は 後半ほど 大きく のびる（Lv7で 3000の 大型も 出せる）
       { inc: 15, cap: 600,  up: 150 },
       { inc: 22, cap: 900,  up: 300 },
-      { inc: 29, cap: 1200, up: 450 },
-      { inc: 36, cap: 1500, up: 600 },
-      { inc: 43, cap: 1800, up: 750 },
-      { inc: 50, cap: 2100, up: 900 },
-      { inc: 57, cap: 2400, up: 1050 },
-      { inc: 64, cap: 2700, up: 0 },
+      { inc: 29, cap: 1250, up: 450 },
+      { inc: 36, cap: 1650, up: 600 },
+      { inc: 43, cap: 2100, up: 750 },
+      { inc: 50, cap: 2600, up: 900 },
+      { inc: 57, cap: 3200, up: 1050 },
+      { inc: 64, cap: 4000, up: 0 },
     ],
   };
 

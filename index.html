@@ -466,7 +466,8 @@ table.rank tr.me td{color:var(--gold)}
     KB_STEP: 250,            // 自動のけぞり：このダメージごとに1回
     KB_MAX_AUTO: 4,          // 自動のけぞりの最大回数
     KB_DIST: 110,            // のけぞりで下がる距離
-    ULT_BASE_REACH: 2600,    // だいず砲の 射程が これ いじょう なら 相手の城にも 当たる（城どうしの きょりは 2400）
+    ULT_BASE_REACH: 2600,   // だいず砲の 射程が これ いじょう なら 相手の城にも 当たる（城どうしの きょりは 2400）
+    BASE_ULT: 1.5,          // 城の 体力が 1% へるごとに、ひっさつゲージが 1.5% たまる
     KB_TIME: 0.45,           // のけぞり時間（秒）
     DIE_TIME: 0.8,           // 倒れる演出の時間（秒）
     KNOCK_GRACE: 3.5,        // 「ふっとばす」能力を受けたあと、次にふっとばされない時間（ハメ防止）
@@ -571,9 +572,9 @@ table.rank tr.me td{color:var(--gold)}
     { id: 'broccoli', name: 'ブロコリー', frame: 'アタック', arch: 'beat', ai: 'swarm',
       hp: 230, atk: 19, rate: 1.1, pre: 0.25, range: 130, area: false, speed: 70,
       cost: 90, cd: 3, tags: ['small', 'broco'],
-      abilities: [{ type: 'pack', tag: 'broco', radius: 260, atk: 0.08, spd: 0.03, max: 8 }],
+      abilities: [{ type: 'pack', same: true, radius: 260, atk: 0.08, spd: 0.03, max: 8 }],
       look: { shape: 'broco', color: '#58d854', color2: '#00a800', size: 1 },
-      desc: 'まわりにブロコリーのなかまが多いほど、攻撃力と速さが少しずつ上がる。' },
+      desc: 'まわりに 同じ とくちょう（なかまが 多いほど 強い）を もつ 味方が 多いほど、攻撃力と 速さが 少しずつ 上がる。ほかの ブロコリーや、ダイズウイルスで この とくちょうが うつった 味方を かぞえる。' },
     { id: 'brocking', name: 'ブロコリー王', frame: 'アタック', arch: 'beat', ai: 'support',
       hp: 700, atk: 0, rate: 1, pre: 0.2, range: 320, area: false, speed: 45,
       cost: 420, cd: 18, tags: ['broco'],
@@ -914,7 +915,7 @@ table.rank tr.me td{color:var(--gold)}
     onisoisama: '敵を すりぬけて 城へ 一直線。城に 大ダメージ。ちなみに 偽物。',
     goutou: '黒い キャップと サングラスの ジン。敵を たおすと 大豆を ぬすむ。',
     interimegane: 'コテコテの メガネの 小ザル。いるだけで 味方の 再生産が 速くなる。',
-    broccoli: 'なかまの ブロコリーが 多いほど 強くなる。',
+    broccoli: 'なかまが 多いほど 強くなる。ウイルスで ふやすと もっと 強い。',
     brocking: '攻撃は しない。ときどき ブロコリーを よびだす 王さま。',
     broblo: '当たった 敵を かならず のけぞらせる。',
     kanezuru: '五円玉を くわえた 鶴。城の前で 大豆を かせぐ。',
@@ -1067,8 +1068,8 @@ table.rank tr.me td{color:var(--gold)}
              desc: '12秒間 召喚コストが半額。その間 再生産も 2.5倍速。' },
       farm: { name: '商売', what: '撃破大豆', inc: 1, bounty: 0.1, desc: '商売Lvごとに 敵を倒して もらえる大豆+10%。' } },
     { id: 'shachoch', style: 'tower', name: 'シャチョーチャンネル', arch: 'ramp', color: '#6844fc',
-      ult: { type: 'superchat', name: 'スパチャの嵐', charge: 70, pct: 0.4, inv: 1, n: 12, dmg: 50, radius: 80,
-             desc: 'すぐに 大豆が さいふ上限の40% ふえて、とうしLv+1。さらに 投げ銭12こが 敵に ふりそそぐ（1こ50ダメージ・はんい）。' },
+      ult: { type: 'superchat', name: 'スパチャの嵐', charge: 75, pct: 0.3, inv: 1, n: 8, dmg: 50, radius: 80,
+             desc: 'すぐに 大豆が さいふ上限の30% ふえて、とうしLv+1。さらに 投げ銭8こが 敵に ふりそそぐ（1こ50ダメージ・はんい）。' },
       farm: { name: '収益化', what: '大豆', inc: 1.3, desc: '収益化で はたけの 大豆の伸びが 1.3倍。' } },
     { id: 'pforest', style: 'tree', name: 'P国原生林', arch: 'ramp', color: '#005800',
       ult: { type: 'heal', name: '森のめぐみ', charge: 70, pct: 1, base: 1200, guard: 0.5, dur: 8,
@@ -1087,8 +1088,8 @@ table.rank tr.me td{color:var(--gold)}
              desc: '敵全員を5秒間 停止（大型は 半分）。止まっている 間、敵が 受ける ダメージ2倍。' },
       farm: { name: '軍備', what: '攻撃力', inc: 1, atk: 0.04, desc: '軍備Lvごとに 味方の攻撃力+4%。' } },
     { id: 'shisou', style: 'tower', name: 'おにそ思想塔', arch: 'ctrl', color: '#d800cc',
-      ult: { type: 'missile', name: 'おにそミサイル', charge: 60, n: 8, dmg: 160, radius: 110,
-             desc: 'ミサイル8発が 敵の いる場所に ランダムに 落ちる（1発160ダメージ・はんい）。かたまっている所ほど 何発も 当たる。' },
+      ult: { type: 'missile', name: 'おにそミサイル', charge: 80, n: 4, dmg: 160, radius: 110,
+             desc: 'ミサイル4発が 敵の いる場所に ランダムに 落ちる（1発160ダメージ・はんい）。かたまっている所ほど 何発も 当たる。' },
       farm: { name: '軍備', what: '攻撃力', inc: 1, atk: 0.04, desc: '軍備Lvごとに 味方の攻撃力+4%。' } },
     { id: 'shiran', style: 'building', name: 'シラン市庁舎', arch: 'neutral', color: '#9878f8',
       ult: { type: 'decree', name: '非常事態宣言', charge: 65, dur: 10, atk: 0.4, slow: 0.4, lock: 9,
@@ -1241,7 +1242,7 @@ table.rank tr.me td{color:var(--gold)}
       case 'stop': return `${a.chance < 1 ? pct(a.chance) + 'で' : ''}停止 ${a.dur}秒`;
       case 'weaken': return `${a.chance < 1 ? pct(a.chance) + 'で' : ''}攻撃力ダウン ${a.dur}秒（${pct(a.mult)}に）`;
       case 'knock': return a.sure ? `当たった敵を かならず のけぞらせる${a.perTag ? '（なかまの数で遠くへ）' : ''}` : `${a.chance < 1 ? pct(a.chance) + 'で' : ''}ふっとばす`;
-      case 'pack': return `${a.radius >= 9999 ? '場' : 'まわり'}の${a.tag === 'broco' ? 'ブロコリー' : a.tag === 'shark' ? 'シャーク' : a.tag}1体ごとに 攻撃+${pct(a.atk)}${a.spd ? '・速さ+' + pct(a.spd) : ''}（${a.max}体まで）`;
+      case 'pack': return `${a.radius >= 9999 ? '場' : 'まわり'}の${a.same ? ' 同じ とくちょうを もつ 味方' : a.tag === 'shark' ? 'シャーク' : a.tag}1体ごとに 攻撃+${pct(a.atk)}${a.spd ? '・速さ+' + pct(a.spd) : ''}（${a.max}体まで${a.same ? '。ダイズウイルスで うつった 味方も かぞえる' : ''}）`;
       case 'spawner': return `${a.every}秒ごとに ${(NV.UNIT_INDEX[a.unit] || {}).name || a.unit} を${a.n > 1 ? a.n + '体 ' : ''}よびだす${a.max ? `（場に${a.max}体まで）` : ''}`;
       case 'burn': return a.onKill ? `敵キャラをたおしたとき 相手の大豆を${a.amt}へらす` : `攻撃を当てるたびに 相手の大豆を${a.amt}へらす`;
       case 'guardMoney': return '前線にいる間 自分の大豆を ぬすまれたり へらされたり しない';
@@ -1608,13 +1609,25 @@ table.rank tr.me td{color:var(--gold)}
 
       // 経済
       for (const s of this.sides) {
-        // ピンチ（城の体力35%以下）：1回だけ ひっさつ技が すぐ使えるようになり、そのあとも たまるのが 1.5倍
+        // 城が けずられるほど ひっさつ技が たまる（城の 体力1%ぶんで ゲージ C.BASE_ULT%）
+        const full = s.castle.ult.charge;
+        if (s.lastBaseHp == null) s.lastBaseHp = s.baseHp;
+        const lost = s.lastBaseHp - s.baseHp;
+        s.lastBaseHp = s.baseHp;
+        if (lost > 0 && s.baseHp > 0) {
+          const add = full * lost / C.BASE_HP * C.BASE_ULT;
+          if (s.ultT < full) {
+            s.ultT = Math.min(full, s.ultT + add);
+            s.baseUltAcc = (s.baseUltAcc || 0) + add / full;
+            if (s.baseUltAcc >= 0.05) { this.event({ k: 'ultgain', side: s.side, x: C.BASE_X[s.side], amt: Math.round(s.baseUltAcc * 100) }); s.baseUltAcc = 0; }
+          }
+        }
+        // ピンチ（城の体力35%いか）：演出だけ
         if (!s.pinch && s.baseHp > 0 && s.baseHp < C.BASE_HP * 0.35) {
-          s.pinch = true; s.pinchUlt = true;
-          s.ultT = s.castle.ult.charge;
+          s.pinch = true;
           this.event({ k: 'pinch', side: s.side, x: C.BASE_X[s.side] });
         }
-        if (s.ultT < s.castle.ult.charge) s.ultT = Math.min(s.castle.ult.charge, s.ultT + DT * (s.pinch ? 1.5 : 1) * (s.um ? s.um.rate : 1));
+        if (s.ultT < full) s.ultT = Math.min(full, s.ultT + DT * (s.um ? s.um.rate : 1));
         for (const k of ['atkT', 'incT', 'saleT', 'spdDownT', 'rateT', 'guardT', 'lockT']) if (s.fx[k] > 0) s.fx[k] -= DT;
         const inc = this.incomePerSec(s.side) * DT;
         const cap = this.cap(s.side);
@@ -2067,7 +2080,9 @@ table.rank tr.me td{color:var(--gold)}
           for (const v of this.units) {
             if (v === u || v.side !== u.side || v.st === 'die' || v.infected === u.copyFrom || NV.ab(v.def, 'copy') || v.cureT > 0 || Math.abs(v.x - u.x) > cp.radius) continue;
             if (this.rand() >= cp.chance) continue;
-            v.def = withAbilities(v.def, u.copyAbs, u.copyArea); v.infected = u.copyFrom; v.ghost = v.ghost || !!NV.ab(v.def, 'ghost'); n++;
+            // ちがう ウイルスに うつされたら、前に うつった とくちょうは けして うわがき
+            const base = v.def._base || v.def;
+            v.def = withAbilities(base, u.copyAbs, u.copyArea); v.infected = u.copyFrom; v.ghost = !!NV.ab(base, 'ghost') || !!NV.ab(v.def, 'ghost'); n++;
           }
           if (n) this.event({ k: 'infect', side: u.side, x: u.x, amt: n });
         }
@@ -2256,7 +2271,11 @@ table.rank tr.me td{color:var(--gold)}
             }
             case 'pack': {
               let n = 0;
-              for (const v of this.units) if (v !== u && v.side === u.side && v.st !== 'die' && v.def.tags.includes(a.tag) && Math.abs(v.x - u.x) <= a.radius) n++;
+              for (const v of this.units) {
+                if (v === u || v.side !== u.side || v.st === 'die' || Math.abs(v.x - u.x) > a.radius) continue;
+                // same：同じ とくちょう（なかまで 強くなる）を もつ 味方を かぞえる（ウイルスで うつった 味方も）
+                if (a.same ? NV.ab(v.def, 'pack') && NV.ab(v.def, 'pack').same : v.def.tags.includes(a.tag)) n++;
+              }
               n = Math.min(a.max, n);
               u.packAtk = n * (a.atk || 0); u.packSpd = n * (a.spd || 0);
               break;
@@ -2811,7 +2830,7 @@ table.rank tr.me td{color:var(--gold)}
     ult(side) {
       const s = this.sides[side];
       if (!this.ultReady(side) || this.over) return false;
-      s.ultT = 0; s.pinchUlt = false;
+      s.ultT = 0;
       s.stats.ults = (s.stats.ults || 0) + 1;
       // ひっさつ厨：待ち時間 いがいの 数字を ぜんぶ 2倍（機械的に）
       const mul = this.ultMul(side);
@@ -3000,7 +3019,6 @@ table.rank tr.me td{color:var(--gold)}
         cs: [this.sides[0].castle.idx, this.sides[1].castle.idx],
         sale: s.fx.saleT > 0 ? 1 : 0,
         lk: s.fx.lockT > 0 ? Math.ceil(s.fx.lockT) : 0,
-        pu: s.pinchUlt && this.ultReady(side) ? 1 : 0,
         um: this.ultMul(side),
         uf: s.um ? [Math.round(s.um.atk * 100) / 100, Math.round(s.um.rng * 100) / 100, Math.round(s.um.rate * 100) / 100] : [1, 1, 1],
         dt: s.look != null ? this.detail(s.look) : null,
@@ -3406,6 +3424,7 @@ table.rank tr.me td{color:var(--gold)}
   let volMul = 1;
   const fileSE = {};
   let bgmEl = null, bgmName = null, bgmSrc = null, seqTimer = null;
+  const allBgm = new Set();   // 作った 曲の 再生まど（のこらないように ぜんぶ おぼえておく）
 
   function ensure() {
     if (ctx) { if (ctx.state === 'suspended') ctx.resume().catch(() => {}); return ctx; }
@@ -3546,7 +3565,10 @@ table.rank tr.me td{color:var(--gold)}
       if (bgmName === name && !force && (bgmEl || seqTimer)) return;
       const same = bgmName === name;
       bgmName = name;
-      if (bgmEl) { bgmEl.pause(); bgmEl = null; }
+      // 前の 曲は ぜんぶ 止める（まだ 再生の 準備中の ものも）
+      for (const el of allBgm) { try { el.pause(); } catch (e) { /* なし */ } }
+      allBgm.clear();
+      bgmEl = null;
       stopSeq();
       if (!prefs.bgm || !name) return;
       // 同じ場面の 鳴らしなおしは 同じ曲。場面が かわったら 候補から ランダムに えらぶ
@@ -3557,14 +3579,15 @@ table.rank tr.me td{color:var(--gold)}
       }
       bgmSrc = src;
       if (src) {
-        bgmEl = new Audio(src); bgmEl.loop = true;
+        const el = bgmEl = new Audio(src); el.loop = true; allBgm.add(el);
         // iPhone は audio の音量を 変えられないので、Web Audio の ボリュームを とおして 鳴らす
         let routed = false;
         if (location.protocol !== 'file:' && ensure() && ctx.createMediaElementSource) {
           try { ctx.createMediaElementSource(bgmEl).connect(bgmBus); bgmEl.volume = 1; routed = true; } catch (e) { /* なし */ }
         }
         if (!routed) bgmEl.volume = Math.min(1, prefs.vol * bgmVol());
-        const p = bgmEl.play(); if (p && p.catch) p.catch(() => { bgmEl = null; });
+        // 再生に しっぱいしても、もう 別の 曲に かわっていたら さわらない
+        const p = el.play(); if (p && p.catch) p.catch(() => { if (bgmEl === el) bgmEl = null; allBgm.delete(el); });
         return;
       }
       if (ctx) startSeq(name);
@@ -3576,7 +3599,7 @@ table.rank tr.me td{color:var(--gold)}
       if (bgmBus) bgmBus.gain.value = bgmVol();
       if (bgmEl && bgmEl.volume < 1) bgmEl.volume = Math.min(1, prefs.vol * bgmVol());
     },
-    setBgm(on) { prefs.bgm = on; savePrefs(); if (!on) { if (bgmEl) bgmEl.pause(); bgmEl = null; stopSeq(); } else this.bgm(bgmName, true); },
+    setBgm(on) { prefs.bgm = on; savePrefs(); if (!on) { for (const el of allBgm) el.pause(); allBgm.clear(); bgmEl = null; stopSeq(); } else this.bgm(bgmName, true); },
   };
 })(window);
 
@@ -5273,7 +5296,7 @@ table.rank tr.me td{color:var(--gold)}
           S.play('bigin', 1);
         } else if (k === 'pinch') {
           const mineSide = side === me;
-          this.cutin(mineSide ? 'ピンチ！' : 'あいてが ピンチ！', mineSide ? 'ひっさつ技が すぐ使える！' : 'いまが チャンス！', mineSide ? '#f83800' : '#58d854', mineSide, 2.2);
+          this.cutin(mineSide ? 'ピンチ！' : 'あいてが ピンチ！', mineSide ? '城を けずられるほど ひっさつが たまる！' : 'いまが チャンス！', mineSide ? '#f83800' : '#58d854', mineSide, 2.2);
           this.shake(2, 0.5);
           S.play('pinch', 1);
         } else if (k === 'end') {
@@ -6660,7 +6683,7 @@ table.rank tr.me td{color:var(--gold)}
       'デッキには 3すくみ が ある（▶ は「つよい」）：',
       triNode(),
       'アタック＝はやく せめる / スタミナ＝大豆を ためて 大がたキャラ / ディフェンス＝かたい壁・はんい こうげき・あしどめ。バランス＝どれにも 有利・不利が つきにくい。あいての キャラと 大豆は 見えない。',
-      '城の 体力が 35%を きると「ピンチ」：ひっさつ技が すぐ 使えるように なり、そのあとも 1.5倍の はやさで たまる。大逆転を ねらおう！',
+      '城が けずられるほど ひっさつ技が たまる（城の 体力が 1% へるごとに ゲージ 1.5%）。おされている ほうが 大逆転を ねらいやすい！',
       'デッキは キャラ5たい ＋ 城ひとつ。城で「ひっさつ技」（たまったら 右はしの ボタンで いつでも はつどう）と「とうしさき」が かわる。',
       '味方が たおれると、重さに おうじて ひっさつゲージが すこし たまる（かるい 1%・ふつう 2.5%・おもい 5%・ちょうおもい 12%）。おされている ほうが 逆転しやすい。',
       'たたかいの 画面は 2本指で ぎゅっと ひろげる・ちぢめると 拡大縮小できる（パソコンは ホイール）。',
@@ -7897,7 +7920,6 @@ table.rank tr.me td{color:var(--gold)}
       $('b-ult').classList.toggle('full', v >= 100);
       $('u-st').textContent = v >= 100 ? 'はつどう！' : v + '%';
     });
-    set('pu', sn.pu || 0, v => { $('b-ult').classList.toggle('pinchgo', !!v); });
     set('lk', sn.lk || 0, v => {
       const l = $('b-lock'); l.classList.toggle('on', v > 0); l.textContent = v > 0 ? `外出禁止！ あと ${v}びょう キャラを 出せない` : '';
       if (v > 0 && hud.slots.length) {
@@ -8194,7 +8216,8 @@ table.rank tr.me td{color:var(--gold)}
     ];
     const tbody = el('tbody');
     for (const [label, key] of rows) {
-      const va = a[key] || 0, vb = b[key] || 0;
+      // 小数点は きりすて
+      const va = Math.floor(a[key] || 0), vb = Math.floor(b[key] || 0);
       if ((key === 'stolen' || key === 'burned') && !va && !vb) continue;
       if (key === 'healed' && !va && !vb) continue;
       const tr = el('tr');
@@ -8208,7 +8231,7 @@ table.rank tr.me td{color:var(--gold)}
       tr.appendChild(el('td', null, String(vb)));
       tbody.appendChild(tr);
     }
-    const trT = el('tr'); trT.appendChild(el('th', null, 'しろの のこり')); trT.appendChild(el('td', null, String(over.sides[me].baseHp))); trT.appendChild(el('td')); trT.appendChild(el('td', null, String(over.sides[1 - me].baseHp)));
+    const trT = el('tr'); trT.appendChild(el('th', null, 'しろの のこり')); trT.appendChild(el('td', null, String(Math.floor(over.sides[me].baseHp)))); trT.appendChild(el('td')); trT.appendChild(el('td', null, String(Math.floor(over.sides[1 - me].baseHp))));
     tbody.appendChild(trT);
     tb.appendChild(tbody);
     st.appendChild(tb);
@@ -8241,6 +8264,9 @@ table.rank tr.me td{color:var(--gold)}
   cv.addEventListener('pointerdown', e => {
     S.unlock();
     const p = toLocal(e);
+    // 1本めの 指（あたらしい タッチの はじまり）なら、前の 指の 記録を けす
+    // （Safari では 指を はなした 合図が こない ことが あり、2本指あつかいの まま かたまる）
+    if (e.isPrimary || pts.size >= 2) { pts.clear(); pinch = null; }
     pts.set(e.pointerId, p);
     try { cv.setPointerCapture(e.pointerId); } catch (er) { /* なし */ }
     if (pts.size === 2) {
@@ -8293,6 +8319,11 @@ table.rank tr.me td{color:var(--gold)}
   };
   cv.addEventListener('pointerup', endDrag);
   cv.addEventListener('pointercancel', e => { pts.delete(e.pointerId); if (pts.size < 2) pinch = null; if (!pts.size) drag = null; });
+  // 画面の 外で 指を はなした 時や、つかんでいた 指を 見うしなった 時も わすれない
+  window.addEventListener('pointerup', e => { if (pts.has(e.pointerId)) endDrag(e); });
+  cv.addEventListener('lostpointercapture', e => { if (pts.has(e.pointerId)) { pts.delete(e.pointerId); if (pts.size < 2) pinch = null; if (!pts.size) drag = null; } });
+  // ダブルタップで ページが 拡大しないように
+  cv.addEventListener('dblclick', e => e.preventDefault());
   // パソコンでは ホイールで 拡大縮小
   cv.addEventListener('wheel', e => {
     e.preventDefault();

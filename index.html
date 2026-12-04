@@ -299,6 +299,7 @@ table.rank tr.me td{color:var(--gold)}
 .ult.full{animation:fl .6s steps(2) infinite}
 .ult .usp{position:absolute;left:0;right:0;bottom:0;height:0;background:repeating-linear-gradient(0deg,rgba(248,184,0,.8) 0 3px,rgba(228,92,16,.7) 3px 6px);z-index:0;pointer-events:none}
 .ult.sup{border-color:#f8b800;animation:sgo .4s steps(2) infinite}
+.ult.sup .us{order:-1}
 .ult.full.sup .us{color:#fcfc00;font-size:1.35em;text-shadow:1px 1px 0 #000}
 @keyframes sgo{50%{box-shadow:0 0 0 .25em #f8b800,0 0 1.2em .5em rgba(248,184,0,.85)}}
 .ult.full .us{color:#b8f818}
@@ -386,7 +387,7 @@ table.rank tr.me td{color:var(--gold)}
 .uslot .cnt.ok{color:#000;background:#b8f818}
 .uslot .rr{position:absolute;top:42%;right:3px;z-index:3;font-size:.8em;color:#f8b800;text-shadow:1px 1px 0 #000;pointer-events:none}
 .uslot .rr.left{right:auto;left:3px}
-.uslot.go{animation:fl .22s steps(2) 4}
+.uslot.rgo{animation:fl .22s steps(2) 4}
 @keyframes sh{33%{transform:translateX(-4px)}66%{transform:translateX(4px)}}
 .banner{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);padding:.4em 1.2em;font-size:1.8em;pointer-events:none;display:none;white-space:nowrap}
 .banner.on{display:block}
@@ -972,7 +973,7 @@ table.rank tr.me td{color:var(--gold)}
       cost: 400, cd: 100,
       abilities: [{ type: 'ultFill' }],
       look: { shape: 'rat', color: '#bcbcbc', color2: '#f8b8f8', size: 1 },
-      desc: 'ネコカフェを けいえい している ネズミの 店長。エプロンすがた。出た しゅんかん、城の ひっさつ技が すぐ 使えるように なる。本体は よわく、再生産は ものすごく 長い。' },
+      desc: 'ネコカフェを けいえい している ネズミの 店長。エプロンすがた。出た しゅんかん、城の ひっさつゲージが +100%（もう たまっていれば 超ひっさつまで たまる）。本体は よわく、再生産は ものすごく 長い。' },
     { id: 'rendashi', name: 'れんだし', frame: 'コンボ', arch: 'combo', ai: 'ranged',
       hp: 550, atk: 25, rate: 1.0, pre: 0.25, range: 320, area: false, speed: 45, kb: 2,
       cost: 450, cd: 20,
@@ -1012,11 +1013,11 @@ table.rank tr.me td{color:var(--gold)}
       desc: 'ディフェンスの フィニッシャー。味方が 妨害（鈍足・停止・弱体・ふっとばし）を 当てるたびに 5 安くなる（さいてい 450。出すと カウントは 0に もどる）。場に いる間、まわりの 味方が 妨害中の 敵に 与える ダメージが 1.6倍。' },
 
     { id: 'taro', name: 'たろうきしゃ', frame: 'スタミナ', arch: 'ramp', ai: 'siege',
-      hp: 2600, atk: 260, rate: 2.4, pre: 0.6, range: 150, area: false, speed: 70, kb: 2,
+      hp: 2600, atk: 260, rate: 2.4, pre: 0.6, range: 150, area: false, speed: 70, kb: 5,
       cost: 900, cd: 40, tags: ['big'],
       abilities: [{ type: 'trip', away: 30 }],
       look: { shape: 'panda', color: '#fcfcfc', color2: '#bcbcbc', size: 1.6 },
-      desc: 'パンダの 記者。出ると 方向を まちがえて うしろへ 走っていき、画面の 外へ きえる。わすれたころ（30秒くらい）に 地球を 一周して、あいての 城の うしろから あらわれ、城の 前で ふりかえって 城を こうげきする。かならず 城に とどくが、とても 時間が かかる。' },
+      desc: 'パンダの 記者。出ると 方向を まちがえて うしろへ 走っていき、どこかへ 行ってしまう…。' },
 
     // ---------------- しんか（試合中に 大豆を はらって かわる すがた。デッキには 入れられない） ----------------
     //   evoFrom … しんか前の キャラ。しんかすると、つぎに 出す ぶんから この すがたに なる
@@ -1092,12 +1093,12 @@ table.rank tr.me td{color:var(--gold)}
       abilities: [{ type: 'resetRight', left: true }],
       look: { shape: 'human', color: '#ac7c00', color2: '#f0f0f0', color3: '#503000', hair: 'curly', beanie: true, wave: true, mouth: 'open', noShade: true, eye: '#000000', size: 1 },
       desc: 'ブチョーが しんか。こんどは 左どなり（ひとつ前の 番号）の キャラの 再生産を すぐ 終わらせる（大豆は いる）。いちばん左に おくと 何も おきない。' },
-    { id: 'obuchikin', name: 'おぶちキン', frame: 'しんか', arch: 'combo', ai: 'support', hidden: true, evoFrom: 'toomegane',
+    { id: 'obuchikin', name: 'パンプ・おぶちキン', frame: 'しんか', arch: 'combo', ai: 'support', hidden: true, evoFrom: 'toomegane',
       hp: 160, atk: 0, rate: 1, pre: 0.2, range: 200, area: false, speed: 80,
       cost: 100, cd: 15,
       abilities: [{ type: 'era', radius: 240, every: 12 }],
       look: { shape: 'human', color: '#f0d0b0', color2: '#0000bc', color3: '#7c7c7c', hair: 'sides', grin: true, headset: true, tie: true, wave: true, size: 0.95 },
-      desc: '元号を 発表する 動画投稿者（スーツに ヘッドセット）。某バンドとは 関係ない。12秒ごとに「新しい元号は〇〇であります」と ランダムな 熟語を たての 額縁で かかげ、まわりの 味方に 効果。さいしょは「平静」。平静：射程アップ・のけぞりを ときどき むしする。伐殺：射程ダウン・攻撃で ときどき 敵を のけぞらせる。鬼大豆（レア）：のけぞりを ときどき むし＋攻撃で ときどき 敵を のけぞらせる。安いが 思いどおりには ならない。' },
+      desc: '元号を 発表する 動画投稿者。パンプアップ（強化）担当（スーツに ヘッドセット）。某バンドとは 関係ない。12秒ごとに「新しい元号は〇〇であります」と ランダムな 熟語を たての 額縁で かかげ、まわりの 味方に 効果。さいしょは「平静」。平静：射程アップ・のけぞりを ときどき むしする。伐殺：射程ダウン・攻撃で ときどき 敵を のけぞらせる。鬼大豆（レア）：のけぞりを ときどき むし＋攻撃で ときどき 敵を のけぞらせる。安いが 思いどおりには ならない。' },
     { id: 'chokky', name: 'ちょっきー', frame: 'しんか', arch: 'ramp', ai: 'bigwall', hidden: true, evoFrom: 'kanisoi',
       hp: 900, atk: 40, rate: 2.2, pre: 0.5, range: 260, area: true, speed: 35, kb: 2,
       cost: 950, cd: 20,
@@ -1134,6 +1135,44 @@ table.rank tr.me td{color:var(--gold)}
       abilities: [{ type: 'revive', chance: 0.3 }, { type: 'limit', n: 1 }],
       look: { shape: 'bean', color: '#d8b8f8', color2: '#a080d0', prop: 'coffin', size: 1 },
       desc: 'かんおけを せおった 後衛の まめ。ゲートには ならない。場に いる間、たおれた キャラは 敵も 味方も 30%で 自分の 城で ふっかつする（全回復）。' },
+    { id: 'hiroshi', name: 'ひろし', frame: 'しんか', arch: 'ctrl', ai: 'dps', hidden: true, evoFrom: 'kaichou',
+      hp: 1100, atk: 150, rate: 1.8, pre: 0.35, range: 200, area: true, speed: 50, kb: 3,
+      cost: 1300, cd: 35, bounty: 300,
+      abilities: [{ type: 'costDown', by: 'disrupt', per: 5, min: 400 }, { type: 'breakAura', radius: 350, mult: 1.6 }, { type: 'chaos', chance: 0.35 }],
+      look: { shape: 'human', color: '#bcbcbc', color2: '#fcfcfc', color3: '#ac7c00', hair: 'curly', face: 'megane', noShade: true, eye: '#503000', aura: 'digital', size: 1.35 },
+      desc: 'デジタルな オーラを まとった 会長（会長と おなじ 人）。少し 安く、少し よわく なったが、はんい攻撃が 当たった 敵 ひとりひとりに 35%で ランダムな 妨害（鈍足・停止・弱体・ふっとばし）を ふりまく。妨害するほど 安くなる・妨害中の 敵に 大ダメージ は そのまま。' },
+    { id: 'masuyo', name: 'コロシマスヨTV', frame: 'しんか', arch: 'ramp', ai: 'wall', hidden: true, evoFrom: 'shacho', evoLine: 'コロシマスヨTV ありますかー？',
+      hp: 450, atk: 0, rate: 1, pre: 0.2, range: 0, area: false, speed: 90,
+      cost: 300, cd: 25,
+      abilities: [{ type: 'tripod', pay: 300, rate: 75, plant: 430 }, { type: 'limit', n: 2 }],
+      look: { shape: 'human', color: '#d8d8d8', color2: '#f8b800', color3: '#6844fc', hair: 'sides', eye: '#6844fc', mouth: 'open', prop: 'hammer', size: 1 },
+      desc: '金づちを もった シャチョー。大金を はたいて 巨大な 三脚（上に スマホ）を たてる。前線の 手前で とまり、さいふの 大豆を 300 つかって 三脚を 組みたてる。三脚は かたい 壁に なり、こわれると 敵の ほうへ たおれて 下じきに なった 敵に 大ダメージ。ただし 組みたて中に 攻撃されると 味方の ほうへ たおれてくる。' },
+    { id: 'sankyaku', name: '巨大三脚', frame: 'しんか', arch: 'ramp', ai: 'wall', hidden: true,
+      hp: 2600, atk: 0, rate: 1, pre: 0.2, range: 0, area: false, speed: 0, kb: 0,
+      cost: 300, cd: 0,
+      abilities: [{ type: 'tripodDone', len: 340, dmg: 900, back: 500 }, { type: 'immune', list: ['slow', 'stop', 'weaken', 'knock', 'poly'] }],
+      look: { shape: 'tripod', color: '#7c7c7c', color2: '#000000', size: 1 },
+      desc: 'コロシマスヨTVの 巨大な 三脚。かたい 壁。こわれると 敵の ほうへ たおれて、下じきに なった 敵に 900ダメージ。' },
+    { id: 'gabriel', name: 'ガブリえる', frame: 'しんか', arch: 'combo', ai: 'dps', hidden: true, evoFrom: 'wanisoi',
+      hp: 700, atk: 40, rate: 3, pre: 0.5, range: 320, area: false, speed: 60, kb: 3,
+      cost: 500, cd: 22,
+      abilities: [{ type: 'judge', pct: 0.04 }],
+      mutter: { chance: 0.05, text: '我が名は だいてんし オニソエル…' },
+      look: { shape: 'croc', color: '#58d854', color2: '#00a800', angel: true, size: 1.35 },
+      desc: '天使に なった ワニ。中型。こうげきは 目の前の 敵ではなく、場に いる 敵の 中で いちばん 高い（コストの）キャラに 空から かみなりを おとす。体力の 4%ぶんの ダメージなので、大型ほど よく きく。' },
+    { id: 'ichigoma', name: 'イチゴマー', frame: 'しんか', arch: 'ctrl', ai: 'wall', hidden: true, evoFrom: 'sakuranbima',
+      hp: 1200, atk: 30, rate: 1.6, pre: 0.4, range: 140, area: false, speed: 45, kb: 2,
+      cost: 480, cd: 20,
+      abilities: [{ type: 'slow', chance: 1, dur: 3, mult: 0.35 }],
+      look: { shape: 'strawman', color: '#f83800', color2: '#a81000', size: 1.3 },
+      desc: 'イチゴの あたまの ムキムキな マー。かべ役。攻撃力は ひくいが、単体攻撃で 当たった 敵を かならず 3秒間「鈍足」にする。' },
+    { id: 'shashark', name: 'シャシャシャシャーク', frame: 'しんか', arch: 'neutral', ai: 'antibig', hidden: true, evoFrom: 'shark',
+      evoLine2: 'フレッシュアワニを 食べよう！',
+      hp: 1400, atk: 150, rate: 1.5, pre: 0.35, range: 200, area: false, speed: 60, kb: 3,
+      cost: 900, cd: 20, tags: ['shark', 'big'],
+      abilities: [{ type: 'strong', tag: 'big', mult: 3 }],
+      look: { shape: 'sharkUp', color: '#9c9cbc', color2: '#fcfcfc', size: 1.6 },
+      desc: '朝のシャークの 顔と いえば この人。大型キャラに 3倍ダメージの まま、自分も 大型に なった（大型キラーに 弱くなる）。' },
     { id: 'fukuramanai', name: 'ふくらまないふくろう', frame: 'しんか', arch: 'neutral', ai: 'dps', hidden: true, evoFrom: 'fukuramufukurou',
       hp: 260, atk: 65, rate: 1.8, pre: 0.5, range: 140, area: true, speed: 130, tags: ['small'],
       cost: 300, cd: 10,
@@ -1165,8 +1204,14 @@ table.rank tr.me td{color:var(--gold)}
     superintel: '脳に コンピュータの サル。出ると しばらく 再生産 アップ。',
     pappara: 'フィーバー中の ブロコリー。なかまが 多いほど かたい。',
     kenken: 'ちゃんとした いぬ。前線で 玉を ほりあてる。',
+    hiroshi: 'デジタルな 会長。ランダムな 妨害を ふりまく。',
+    ichigoma: 'ムキムキの イチゴ。かならず 鈍足に する かべ。',
+    shashark: '朝のシャークの 顔。大型キラーで 自分も 大型。',
+    masuyo: 'ありますかー？ 巨大な 三脚を たてる。',
+    sankyaku: 'たおれると あぶない 巨大な 三脚。',
+    gabriel: '天使の ワニ。いちばん 高い 敵に かみなり。',
     desurura: 'かんおけを せおった まめ。たおれた キャラが 城で ふっかつ。',
-    taro: 'パンダの 記者。逆に 走って 地球を 一周し、あいての 城に あらわれる。',
+    taro: 'パンダの 記者。方向を まちがえて どこかへ 行ってしまう。',
     mottekete: 'ゆうれいに なった 金庫。大豆を ばらまいて 大ダメージ。',
     bucho2: '左どなりの キャラを すぐ 出せる ぶちょー。',
     obuchikin: '元号を 発表する 動画投稿者。熟語で まわりに 効果。',
@@ -1242,7 +1287,7 @@ table.rank tr.me td{color:var(--gold)}
   const HIT_STYLE = {
     fshark: 'fire', magma: 'fire', gshark: 'fire', kooorioni: 'ice', sakuranbima: 'goo', maa: 'goo',
     shark: 'slash', kshark: 'slash', onooni: 'slash', kanisoi: 'slash', ansatsu: 'shot', teitoku: 'shot',
-    interimegane: 'shot', rendashi: 'zap', kaichou: 'zap', rainbowraji: 'magic', yuniyuni: 'magic', dancerraji: 'magic',
+    interimegane: 'shot', rendashi: 'zap', kaichou: 'zap', hiroshi: 'zap', gabriel: 'zap', rainbowraji: 'magic', yuniyuni: 'magic', dancerraji: 'magic',
     aoraji: 'wind', awanizaru: 'heavy', suikama: 'heavy', fafa: 'heavy', jiiya: 'heavy', onisoisama: 'heavy', bubiuma: 'goo',
     noppo: 'heavy', isha: 'shot', broblo: 'wind',
   };
@@ -1404,7 +1449,7 @@ table.rank tr.me td{color:var(--gold)}
     mss5rosm: '超大型。はんい攻撃で 弱体化', fukuramanai: 'じばくしない。はんい攻撃を つづける',
     pappara: 'なかまが 多いほど うける ダメージが へる', mottekete: '大豆を つかって 超火力の はんい攻撃', bucho2: '出ると 左どなりが すぐ 出せる',
     obuchikin: '12秒ごとに 熟語で まわりに 効果（平静・伐殺・鬼大豆）', chokky: 'すわりこんで はんいの 敵を のけぞらせる',
-    kusogaki: '前線を とびこえて 後衛を ふさぐ 盾', taro: '地球を 一周して あいての 城の 前に あらわれる', kenken: '前線で 12秒ごとに 玉を ほりあてる（7こで ねがい）', desurura: 'たおれた キャラが 敵も 味方も 30%で 城で ふっかつ', chokkingyo: '場に いる間 さいふの 上限の 3倍まで ためられる', superintel: '出ると 12秒 味方の 再生産 2.5倍速',
+    kusogaki: '前線を とびこえて 後衛を ふさぐ 盾', taro: '方向を まちがえて どこかへ 行ってしまう', kenken: '前線で 12秒ごとに 玉を ほりあてる（7こで ねがい）', ichigoma: '単体攻撃で かならず 鈍足に する かべ', shashark: '大型に 3倍ダメージ。自分も 大型', hiroshi: '当たった 敵に ランダムな 妨害を ふりまく', masuyo: '大豆で 巨大三脚を たてる。こわれると 敵に たおれる', gabriel: 'いちばん 高い 敵に 空から かみなり（体力の 4%）', desurura: 'たおれた キャラが 敵も 味方も 30%で 城で ふっかつ', chokkingyo: '場に いる間 さいふの 上限の 3倍まで ためられる', superintel: '出ると 12秒 味方の 再生産 2.5倍速',
     daizuhei: '安くて すぐ出せる 基本の兵', kabemame: '安くて かたい 壁', onooni: '攻撃が速い アタッカー',
     noppo: 'うしろから 範囲攻撃', yuniyuni: 'とても速い 突撃役', sankyoudai: '3びき 同時に 出る',
     ouendan: 'まわりの味方を 強くする', ouenoni: '出たとき 味方全員を 強くする', onisoisama: '敵を すりぬけて 城をねらう',
@@ -1441,6 +1486,39 @@ table.rank tr.me td{color:var(--gold)}
     NV.UNIT_INDEX[u.id] = u;
   });
   NV.ab = (def, type) => def.abilities.find(a => a.type === type) || null;
+  // ひとこと（出た とき・たおれた ときに ときどき）。in：出た ときだけ ／ out：たおれた ときだけ ／ both：どちらも。{n}：敵の 数
+  {
+    const V = (t, w = 'both') => ({ t, w });
+    const BUCHO = [V('ブッサ'), V('笑いもんになるぞ'), V('もっといい作戦もってこいや')];
+    const TSURUKAME = V('かねのきれめが えんのきれめ');
+    const RAJI = [V('ホフホフホフホフ')];
+    const BROCO = [V('ぱっぱらぴー'), V('許すまじ')];
+    const MAA = [V('お風呂入ってないのは誰と誰と誰？', 'in'), V('{n}人しかいないの？', 'in')];
+    const DAIZU = [V('へいへいへい'), V('へいへいへい ときには起こせよ むーぶめん'), V('そいそいそい'), V('そいそいそい ときには起こせよ むーぶめん')];
+    const ONO = [V('Oh no'), V('Oh no パンアックス'), V('おの は アワニ語で おの'), V('おののけ'), V('おそれおののけ')];
+    NV.VOICE = {
+      bucho: BUCHO, bucho2: BUCHO,
+      toomegane: [V('見えないものが見えちまった')],
+      obuchikin: [V('ブサブサハローソイチューブ', 'in'), V('バーイ', 'out')],
+      kanezuru: [V('つるはせんねん いきせんねん'), V('一生いっしょに いてくれや'), TSURUKAME],
+      kanekame: [V('かめはまんねん ちゃいまんねん'), V('一升いっしょに のみましょや'), TSURUKAME],
+      daizuhei: DAIZU, onidaizuhei: DAIZU,
+      kabemame: [V('かべに なりたい'), V('あなたに会えた 幸せ感じて かべに なりたい'), V('かっこ悪くたっていい あなたと かべに なりたい')],
+      onooni: ONO, ohnooni: ONO,
+      gshark: [V('おれは ごうとうだぞ')],
+      noppo: [V('でっきるかな でっきるかな'), V('かってるかな かってるかな')],
+      kenken: [V('けんけんです', 'in')],
+      sankyoudai: [V('こんど生まれてくるときも 願いはそろって同じ房', 'out')],
+      aoraji: RAJI, ahoraji: RAJI, dancerraji: RAJI, rainbowraji: RAJI,
+      wanisoi: [V('ガブっと', 'in')],
+      nezuten: [V('ピーヤッハー')],
+      broccoli: BROCO, brocking: BROCO, romanhou: BROCO,
+      fshark: [V('シャーク最高 ラジBAD'), V('運命の出会い、感じられたらと思います', 'in')],
+      fafa: [V('どうもおひさしぶりです', 'in')],
+      awanizaru: [V('アワニアワニアワニ'), V('アワニワー')],
+      maa: MAA, sakuranbima: MAA, suikama: MAA, bubiuma: MAA,
+    };
+  }
   // いぬ・けんけん：玉を あつめて ねがいを かなえる キャラ
   NV.wishy = def => !!(def && (NV.ab(def, 'orb') || NV.ab(def, 'dig')));
   // しんか：しんか前の id → しんか後の キャラ
@@ -1503,7 +1581,11 @@ table.rank tr.me td{color:var(--gold)}
         case 'root': out.push('すわりこみ'); break;
         case 'overCap': out.push('上限こえ'); break;
         case 'brainBoost': out.push('再生産ブースト'); break;
-        case 'trip': out.push('地球一周'); break;
+        case 'trip': out.push('まいご'); break;
+        case 'chaos': out.push('ランダム妨害'); break;
+        case 'tripod': out.push('三脚を たてる'); break;
+        case 'tripodDone': out.push('たおれる'); break;
+        case 'judge': out.push('てんばつ'); break;
         case 'dig': out.push('ここほれけんけん'); break;
         case 'revive': out.push('デスルーラ'); break;
         case 'investUp': out.push('さいふ+1'); break;
@@ -1514,7 +1596,7 @@ table.rank tr.me td{color:var(--gold)}
         case 'aura': out.push('まわり強化'); break;
         case 'healAura': out.push('回復'); break;
         case 'hitIncome': out.push('こうげきで 大豆'); break;
-        case 'ultFill': out.push('ひっさつ まんたん'); break;
+        case 'ultFill': out.push('ひっさつ +100%'); break;
         case 'rescue': out.push('つれかえって 全回復'); break;
         case 'gamble': out.push('大豆で ひと勝負'); break;
         case 'cure': out.push('妨害を なおす'); break;
@@ -1594,7 +1676,11 @@ table.rank tr.me td{color:var(--gold)}
       case 'brainBoost': return `出た しゅんかんから ${a.dur}秒間、味方 ぜんいんの 再生産が ${a.cd + 1}倍速`;
       case 'revive': return `場に いる間、たおれた キャラは 敵も 味方も ${Math.round(a.chance * 100)}%で 自分の 城で ふっかつ（全回復）`;
       case 'dig': return `前線で 止まると 地面を ほって ${a.every}秒ごとに 玉を 1こ ほりあてる。7こ そろうと このボタンで ねがいを かなえられる`;
-      case 'trip': return `出ると うしろへ 走りさり、${a.away}秒くらいで あいての 城の うしろから あらわれて 城を こうげき（それまでは 場に いない）`;
+      case 'trip': return '出ると うしろへ 走っていき、どこかへ 行ってしまう…（場から いなくなる）';
+      case 'chaos': return `こうげきが 当たった 敵 ひとりひとりに ${pct(a.chance)}で ランダムな 妨害（鈍足・停止・弱体・ふっとばし の どれか）`;
+      case 'tripod': return `前線の 手前で とまり、さいふの 大豆を ${a.pay} つかって 巨大な 三脚を たてる（大豆が ないと すすまない）。たてている 間に 攻撃されると 味方の ほうへ たおれてくる`;
+      case 'tripodDone': return `こわれると 敵の ほうへ たおれて、下じきに なった 敵に ${a.dmg}ダメージ`;
+      case 'judge': return `場に いる 敵の 中で いちばん 高い（コスト）キャラに 空から かみなり。体力の ${pct(a.pct)}の ダメージ（こうげき力より 大きければ）`;
       case 'shout': return '攻撃の たびに さけぶ';
       case 'investUp': return '出た しゅんかん、さいふが タダで 1Lv 上がる';
       case 'slowAura': return `場に いる間、まわり${a.radius}の 敵の 足が ${pct(a.mult)}`;
@@ -1609,7 +1695,7 @@ table.rank tr.me td{color:var(--gold)}
       case 'healAura': return `${a.every}秒ごとに周囲${a.radius}の味方${a.max ? a.max + '体まで' : ''}を${a.amt}回復（へっている 順。かさねると 半分ずつ へる）`;
       case 'income': return `場にいる間 大豆+${a.perSec}/秒`;
       case 'hitIncome': return `場に いる間、味方の こうげきが 当たるたびに 大豆+${a.amt}（はんい攻撃でも 1回ぶん）`;
-      case 'ultFill': return '出た しゅんかん、城の ひっさつ技が すぐ 使えるように なる';
+      case 'ultFill': return '出た しゅんかん、城の ひっさつゲージが +100%（200%まで ためると 超ひっさつ）';
       case 'rescue': return `近くで いちばん 体力の へった 味方（${Math.round(a.below * 100)}%いか）を 城まで はこんで 全回復`;
       case 'cure': return `出た しゅんかん、味方 ぜんいんの デバフ・状態異常・うつされた とくちょうを なおし、${a.dur}秒間 かからなくする（ふっとばしも）`;
       case 'gamble': return `前線の うしろで ${a.time}秒 勝負。ぼうとう（大豆 1〜3倍）か ぼうらく（大豆 0）。まれに だいぼうとう／だいぼうらく（味方ぜんいんに 大強化／大弱体）`;
@@ -1629,7 +1715,7 @@ table.rank tr.me td{color:var(--gold)}
       case 'ghost': return '敵キャラをすりぬけて本拠地だけをねらう';
       case 'survive': return '1度だけ体力1で耐える';
       case 'grow': return `撃破ごとに攻撃+${pct(a.atk)}（最大${a.max}倍）`;
-      case 'immune': return a.list.map(s => ({ slow: '鈍足', stop: '停止', weaken: '弱体', knock: 'ふっとばし' })[s]).join('・') + '無効';
+      case 'immune': return a.list.map(s => ({ slow: '鈍足', stop: '停止', weaken: '弱体', knock: 'ふっとばし', poly: 'へんしん' })[s]).join('・') + '無効';
       case 'limit': return `場に${a.n}体まで`;
       default: return a.type;
     }
@@ -2132,7 +2218,7 @@ table.rank tr.me td{color:var(--gold)}
       const bb = NV.ab(def, 'brainBoost');
       if (bb) { s.fx.cdUp = bb.cd; s.fx.cdUpT = bb.dur; this.event({ k: 'brain', side, x: fresh[0].x, amt: bb.dur }); }
       if (NV.ab(def, 'ultFill')) {
-        s.ultT = Math.max(s.ultT, s.castle.ult.charge);
+        s.ultT = Math.min(this.ultMax(side), s.ultT + s.castle.ult.charge);   // ネズてん：ひっさつゲージ +100%
         this.event({ k: 'ultfill', side, x: fresh[0].x });
       }
       // おにそいしゅぎのぶた：とうしが タダで 1Lv 上がる
@@ -2329,7 +2415,7 @@ table.rank tr.me td{color:var(--gold)}
     // カリフラー提督の 銃：てきを カリフラーに かえてしまう
     polymorph(e, intoId) {
       const nd = NV.UNIT_INDEX[intoId];
-      if (!nd || e.st === 'die' || e.def.id === intoId || e.cureT > 0) return;
+      if (!nd || e.st === 'die' || e.def.id === intoId || e.cureT > 0 || this.immune(e, 'poly')) return;
       if (!e.origDef) e.origDef = e.def._base || e.def;
       const ratio = e.hp / e.maxHp;
       e.def = nd; e.maxHp = nd.hp; e.hp = Math.max(1, Math.round(nd.hp * ratio));
@@ -2372,13 +2458,8 @@ table.rank tr.me td{color:var(--gold)}
       // モノマネ：いちばん近くの味方の とくちょうを コピー
       const cp = NV.ab(def, 'copy');
       if (cp) {
-        let best = null, bd = 1e9;
-        for (const v of this.units) {
-          if (v === u || v.side !== side || v.st === 'die' || NV.ab(v.def, 'copy')) continue;
-          const dd = Math.abs(v.x - x);
-          if (dd < bd) { bd = dd; best = v; }
-        }
-        if (best && (copyable(best.def).length || best.def.area)) { u.copyAbs = copyable(best.def); u.copyArea = best.def.area; u.copyFrom = best.def.idx; u.infected = best.def.idx; }
+        const best = this.copySource(u, 1e9);
+        if (best) { u.copyAbs = copyable(best.def); u.copyArea = best.def.area; u.copyFrom = best.def.idx; u.infected = best.def.idx; }
       }
       return u;
     }
@@ -2425,6 +2506,25 @@ table.rank tr.me td{color:var(--gold)}
 
     // コンボ系キャラの とくしゅな うごき（ふつうの こうげき・いどうの かわりに 動いたら true）
     comboAct(u) {
+      // コロシマスヨTV：前線の 手前で とまって、さいふの 大豆で 三脚を 組みたてる
+      const tpd = NV.ab(u.def, 'tripod');
+      if (tpd) {
+        if (!u.bst) {
+          if (this.nearest(u) > tpd.plant) return false;
+          u.bst = 'build'; u.bp = 0;
+          this.event({ k: 'tbuild', side: u.side, x: Math.round(u.x) });
+        }
+        u.st = 'idle'; u.atkT = -1;
+        const s = this.sides[u.side], pay = Math.min(s.money, tpd.rate * DT, tpd.pay - u.bp);
+        if (pay > 0) { s.money -= pay; s.stats.spent += pay; u.bp += pay; }
+        if (u.bp >= tpd.pay - 0.01) {
+          const nd = NV.UNIT_INDEX.sankyaku;
+          u.baseDef = u.def; u.def = nd; u.maxHp = nd.hp; u.hp = nd.hp;
+          u.th = this.kbThresholds(nd); u.kbIdx = 0; u.bst = 'done';
+          this.event({ k: 'tdone', side: u.side, x: Math.round(u.x) });
+        }
+        return true;
+      }
       const def = u.def, d = this.dir(u.side), enemy = 1 - u.side;
       // つれかえる：前線で いちばん 体力の へった 味方を かついで 城へ。ついたら 全回復
       const rs = NV.ab(def, 'rescue');
@@ -2460,14 +2560,11 @@ table.rank tr.me td{color:var(--gold)}
       const cp = NV.ab(def, 'copy');
       if (cp) {
         if (!u.copyAbs) {
-          // まだ 何も もっていなければ、近くに来た 味方から コピーする
-          for (const v of this.units) {
-            if (v === u || v.side !== u.side || v.st === 'die' || NV.ab(v.def, 'copy') || Math.abs(v.x - u.x) > cp.radius) continue;
-            const ab = copyable(v.def);
-            if (!ab.length && !v.def.area) continue;
-            u.copyAbs = ab; u.copyArea = v.def.area; u.copyFrom = v.def.idx; u.infected = v.def.idx;
+          // まだ 何も もっていなければ、はんいの 中で いちばん 近い 味方から コピーする
+          const v = this.copySource(u, cp.radius);
+          if (v) {
+            u.copyAbs = copyable(v.def); u.copyArea = v.def.area; u.copyFrom = v.def.idx; u.infected = v.def.idx;
             this.event({ k: 'infect', side: u.side, x: u.x, amt: 0 });
-            break;
           }
         }
         u.cpT = (u.cpT || 0) + DT;
@@ -2780,19 +2877,48 @@ table.rank tr.me td{color:var(--gold)}
     rel(u, e, d) { const r = (e.x - u.x) * d; return e.ghost && r < 0 ? -r : r; }
 
     // 前方でいちばん近い敵（ユニット or 本拠地）までの距離
+    // ダイズウイルスが コピーする あいて：いちばん 近い 味方（コピーできる とくちょうが ある キャラだけ）
+    copySource(u, radius) {
+      let best = null, bd = 1e9;
+      for (const v of this.units) {
+        if (v === u || v.side !== u.side || v.st === 'die' || v.hide || NV.ab(v.def, 'copy')) continue;
+        const dd = Math.abs(v.x - u.x);
+        if (dd > radius || dd >= bd) continue;
+        if (!copyable(v.def).length && !v.def.area) continue;
+        best = v; bd = dd;
+      }
+      return best;
+    }
+    // コロシマスヨTVの 三脚が たおれる。fwd：敵の ほうへ（こわれた）／ 味方の ほうへ（組みたて中に 攻撃された）
+    tripodFall(u, fwd) {
+      const ab = NV.ab(NV.UNIT_INDEX.sankyaku, 'tripodDone');
+      const d = this.dir(u.side) * (fwd ? 1 : -1);
+      u.bst = 'fell';
+      this.event({ k: 'tfall', side: u.side, x: Math.round(u.x), amt: fwd ? 1 : 0 });
+      for (const v of this.units) {
+        if (v === u || v.st === 'die' || v.air || v.hide) continue;
+        if (fwd ? v.side === u.side : v.side !== u.side) continue;
+        const t = (v.x - u.x) * d;
+        if (t < -20 || t > ab.len) continue;
+        this.damage(v, fwd ? ab.dmg : ab.back, null, !this.immune(v, 'knock'), C.KB_DIST);
+      }
+    }
+
     // たろうきしゃ：0 うしろへ 走りさる → 1 地球一周（場に いない）→ 2 あいての 城の うしろから 城の 前へ
     tripAct(u) {
-      const T = u.globe, d = this.dir(u.side), sp = Math.max(40, u.def.speed) * 1.6 * DT;
+      // 画面の はし（ステージの 外）まで ちゃんと 走って いく。どの 画面の はばでも 見えなく なる くらい 外へ
+      const T = u.globe, d = this.dir(u.side), sp = Math.max(40, u.def.speed) * 2 * DT;
+      const ownEdge = d < 0 ? C.FIELD : 0, foeEdge = d < 0 ? 0 : C.FIELD;
       if (!NV.ab(u.def, 'trip')) { u.globe = null; u.air = null; u.hide = false; u.back = false; return false; }
       u.atkT = -1; u.st = 'walk';
       if (T.ph === 0) {
         u.back = true; u.x -= d * sp;
-        if ((u.x - C.BASE_X[u.side]) * -d > 220) { T.ph = 1; T.t = 0; u.air = { trip: true }; u.hide = true; this.event({ k: 'tripout', side: u.side, x: Math.round(C.BASE_X[u.side]) }); }
+        if ((u.x - ownEdge) * -d > 400) { T.ph = 1; T.t = 0; u.air = { trip: true }; u.hide = true; this.event({ k: 'tripout', side: u.side, x: Math.round(C.BASE_X[u.side]) }); }
         return true;
       }
       if (T.ph === 1) {
         T.t += DT;
-        if (T.t >= T.away) { T.ph = 2; u.hide = false; u.x = C.BASE_X[1 - u.side] + d * 220; this.event({ k: 'tripin', side: u.side, x: Math.round(C.BASE_X[1 - u.side]) }); }
+        if (T.t >= T.away) { T.ph = 2; u.hide = false; u.x = foeEdge + d * 350; this.event({ k: 'tripin', side: u.side, x: Math.round(C.BASE_X[1 - u.side]) }); }
         return true;
       }
       u.back = true; u.air = { trip: true }; u.x -= d * sp;
@@ -2965,7 +3091,7 @@ table.rank tr.me td{color:var(--gold)}
       if (inRange && NV.ab(def, 'root')) u.rooted = true;
       // けんけん：前線で 止まったら ほる（玉が そろっている 間は おやすみ）
       const dg = NV.ab(def, 'dig');
-      u.digging = !!(dg && inRange && !this.sides[u.side].wish);
+      u.digging = !!(dg && (inRange || u.digT > 0) && !this.sides[u.side].wish);
       if (u.digging) {
         u.st = 'idle';
         u.digT = (u.digT || 0) + DT;
@@ -3117,6 +3243,23 @@ table.rank tr.me td{color:var(--gold)}
         this.event({ k: 'snipe', side: u.side, x: g ? g.x : eb + d * 40 });
         return;
       }
+      // だいてんしの ひとりごと（ときどき）
+      if (def.mutter && this.rand() < def.mutter.chance) this.event({ k: 'mutter', side: u.side, x: Math.round(u.x), amt: def.idx });
+      // ガブリえる：場で いちばん 高い（コスト）敵に 空から かみなり
+      const jd = NV.ab(def, 'judge');
+      if (jd && !u.ghost) {
+        let g = null;
+        for (const e of this.units) {
+          if (e.side === u.side || e.st === 'die' || e.air || e.hide) continue;
+          if (!g || e.def.cost > g.def.cost || (e.def.cost === g.def.cost && e.hp > g.hp)) g = e;
+        }
+        if (g) {
+          this.hitUnit(u, g, jd.pct);
+          this.event({ k: 'judge', side: u.side, x: Math.round(g.x) });
+          this.hitGain(u); u.hc++;
+          return;
+        }
+      }
       let targets = [];
       if (!u.ghost) {
         for (const e of this.units) {
@@ -3222,13 +3365,14 @@ table.rank tr.me td{color:var(--gold)}
       bu[u.def.id] = (bu[u.def.id] || 0) + dmg;
     }
 
-    hitUnit(u, e) {
+    hitUnit(u, e, pct) {
       const def = u.def;
       const pm = NV.ab(def, 'polymorph');
       if (pm && e.side !== u.side && this.rand() < pm.chance) { this.polymorph(e, pm.into); }
       const uc = NV.ab(def, 'ultCharge');
       if (uc) this.chargeUlt(u.side, uc.hit);
       let dmg = def.atk * this.atkMult(u);
+      if (pct) dmg = Math.max(dmg, e.maxHp * pct * this.atkMult(u));
       const cr = NV.ab(def, 'crit');
       if (cr && this.rand() < cr.chance) { dmg *= 2; this.event({ k: 'crit', side: u.side, x: e.x }); }
       const sg = NV.ab(def, 'strong');
@@ -3251,6 +3395,17 @@ table.rank tr.me td{color:var(--gold)}
       }
       const kn = NV.ab(def, 'knock');
       let forceKb = kn && (kn.sure || e.kbGrace <= 0) && !this.immune(e, 'knock') && this.rand() < kn.chance;
+      // ひろし：ランダムな 妨害を ふりまく（鈍足・停止・弱体・ふっとばし の どれか）
+      const ch = NV.ab(def, 'chaos');
+      if (ch && e.side !== u.side && this.rand() < ch.chance) {
+        const r = Math.floor(this.rand() * 4);
+        let ok = false;
+        if (r === 0 && !this.immune(e, 'slow')) { e.slowT = Math.max(e.slowT, 3); e.slowM = 0.5; ok = true; }
+        if (r === 1 && !this.immune(e, 'stop')) { e.stopT = Math.max(e.stopT, 1.2); ok = true; }
+        if (r === 2 && !this.immune(e, 'weaken')) { this.weaken(e, 0.5, 4); ok = true; }
+        if (r === 3 && !this.immune(e, 'knock') && e.kbGrace <= 0) { forceKb = true; ok = true; }
+        if (ok) { dis = true; this.event({ k: 'chaos', side: u.side, x: Math.round(e.x), amt: r }); }
+      }
       // 伐殺・鬼大豆：攻撃で ときどき 敵を のけぞらせる
       if (!forceKb && u.knockP > 0 && e.kbGrace <= 0 && !this.immune(e, 'knock') && !e.def.tags.includes('big') && this.rand() < u.knockP) forceKb = true;
       if (dis || forceKb) this.disrupted(u.side, 1);
@@ -3273,6 +3428,11 @@ table.rank tr.me td{color:var(--gold)}
     chargeUlt(side, sec) { const s = this.sides[side]; s.ultT = Math.min(this.ultMax(side), s.ultT + sec); }
     damage(e, dmg, src, forceKb, kbDist) {
       if (e.st === 'die' || e.air) return;
+      if (e.bst === 'build' && dmg > 0) {
+        this.tripodFall(e, false);
+        e.hp = 0; this.kill(e, src);
+        return;
+      }
       const ucv = NV.ab(e.def, 'ultCharge');
       if (ucv && dmg > 0) this.chargeUlt(e.side, ucv.hurt);
       dmg *= 1 - Math.min(0.5, this.sides[e.side].fm.def + this.sides[e.side].handi.def);
@@ -3376,11 +3536,12 @@ table.rank tr.me td{color:var(--gold)}
           this.damage(v, ex.dmg, null, false);
         }
       }
+      if (e.bst === 'done') this.tripodFall(e, true);
       // デスルーラまめ：場に いる間、たおれた キャラ（敵も 味方も）が かくりつで 自分の 城で ふっかつ（全回復）
       if (!e.ffKill) {
         let rv = 0;
         for (const v of this.units) if (v !== e && v.st !== 'die') { const a = NV.ab(v.def, 'revive'); if (a) rv = Math.max(rv, a.chance); }
-        const nd = e.origDef || e.def._base || e.def;
+        const nd = e.baseDef || e.origDef || e.def._base || e.def;
         if (rv > 0 && this.rand() < rv && this.roomFor(e.side, nd)) {
           const nu = this.spawn(nd, e.side, C.BASE_X[e.side]);
           nu.summoned = e.summoned;
@@ -3546,7 +3707,9 @@ table.rank tr.me td{color:var(--gold)}
       if (u.rngMul > 1 || u.rateMul > 1 || u.spdX > 1) f |= 8;
       if (u.air && !u.air.trip) f |= 128;
       if (u.hide) f |= 1 << 17;
-      if (u.digging && u.st === 'idle') f |= 1 << 16;   // けんけん：ほっている          // たろうきしゃ：地球一周中（見えない）
+      if (u.digging && u.st === 'idle') f |= 1 << 16;   // けんけん：ほっている
+      // コロシマスヨTV：三脚を 組みたて中（bit22）＋ すすみぐあい 0〜15（bit18〜21）
+      if (u.bst === 'build') { const tp = NV.ab(u.def, 'tripod'); f |= (1 << 22) | (Math.min(15, Math.floor(u.bp / tp.pay * 16)) << 18); }          // たろうきしゃ：地球一周中（見えない）
       if (u.infected >= 0) f |= 256;
       if (u.planted) f |= 512;
       if (u.charge > 0) f |= 1024;
@@ -4321,6 +4484,8 @@ table.rank tr.me td{color:var(--gold)}
     stone: { g: P(['.......', '.ddddd.', '.dgddd.', '.ddddd.', '.dddgd.', '.ddddd.', '.......']), grip: [3, 3], swing: false },
     drum: { g: P(['.......', '.Yrrrr.', '.Yrwrr.', '.Yrrrr.', '.......']), grip: [3, 2], swing: false },
     bag: { g: P(['......', '..b...', '.yyyy.', '.yyyy.', '.yyyy.', '......']), grip: [2, 2], at: 'back' },
+    phone: { g: P(['....', '.kk.', '.Ck.', '.Ck.', '.kk.', '....']), grip: [1, 4] },
+    hammer: { g: P(['........', '.dggggd.', '.gggggg.', '...bb...', '...b....', '...b....', '...b....', '...b....', '........']), grip: [3, 6], swing: true },
     shovel: { g: P(['.....', '.yyy.', '..b..', '..b..', '..b..', '..b..', '.ggg.', '.ggg.', '..g..', '.....']), grip: [2, 3], swing: true },
     coffin: { g: P(['.......', '..bbb..', '.bbybb.', '.byyyb.', 'bbbybbb', 'bbbybbb', 'bbbbbbb', '.bbbbb.', '.bbbbb.', '.bbbbb.', '..bbb..', '.......']), grip: [1, 6], at: 'back' },
     clock: { g: P(['.......', '..www..', '.wwkww.', '.wwkkw.', '.wwwww.', '..www..', '.......']), grip: [3, 3], swing: false },
@@ -4501,7 +4666,37 @@ table.rank tr.me td{color:var(--gold)}
       return { g, hand: [2, 7], head: [10, 0], back: [16, 7] };
     },
     shark(f) { return sharkGen(f, 1); },
-    sharkL(f) { return sharkGen(f, 1.4); },
+    sharkUp(f) {
+      // シャシャシャシャーク：すこし 姿勢を おこした シャーク（35°）
+      const g = new Grid(27, 27);
+      const lean = f === 'hit' ? -1 : f === 'wind' ? 1 : 0;
+      const a = f === 'w0' ? 1 : f === 'w1' ? -1 : 0;
+      const th = 35 * Math.PI / 180, ux = -Math.cos(th), uy = -Math.sin(th), nx = uy, ny = -ux; // u：あたまの 向き ／ n：おなか側
+      const cx = 13 + lean, cy = 12;
+      const rot = (ox, oy, rx, ry, c) => {
+        for (let y = 0; y < g.h; y++) for (let x = 0; x < g.w; x++) {
+          const dx = x + 0.5 - ox, dy = y + 0.5 - oy, p = dx * ux + dy * uy, q = dx * nx + dy * ny;
+          if ((p / rx) ** 2 + (q / ry) ** 2 <= 1) g.set(x, y, c);
+        }
+      };
+      // あし
+      g.line(11, 16, 10 + a, 25, '2'); g.line(16, 18, 17 - a, 25, '2');
+      // せびれ（せなか側）・しっぽ
+      const fx = cx - nx * 4.2, fy = cy - ny * 4.2;
+      for (let i = 0; i < 5; i++) g.line(Math.round(fx + i), Math.round(fy - 4 + i), Math.round(fx + i), Math.round(fy + 1), '1');
+      const tx = cx - ux * 10, ty = cy - uy * 10;
+      for (let i = 0; i < 4; i++) g.line(Math.round(tx + i), Math.round(ty - 3 - i * 0.5), Math.round(tx + i), Math.round(ty + 2 + i * 0.5), '1');
+      rot(cx, cy, 10.5, 4.8, '1');
+      rot(cx + nx * 2.4, cy + ny * 2.4, 7.5, 2.1, 'w');
+      // えら（チームの 色）
+      for (let t = -4; t <= 4; t++) { const bx = cx + ux * 3.2 + nx * t, by = cy + uy * 3.2 + ny * t; g.set(Math.round(bx), Math.round(by), 't'); g.set(Math.round(bx + 1), Math.round(by), 't'); }
+      g.outline();
+      // 目・口（は）
+      const ex = Math.round(cx + ux * 6.6 - nx * 1.4), ey = Math.round(cy + uy * 6.6 - ny * 1.4);
+      g.set(ex, ey, 'k');
+      for (let t = 0; t < 5; t++) { const mx = Math.round(cx + ux * (6 + t * 0.8) + nx * 1.6), my = Math.round(cy + uy * (6 + t * 0.8) + ny * 1.6); g.set(mx, my, 'k'); if (t % 2 === 0) g.set(mx, my - 1, 'w'); }
+      return { g, hand: [Math.round(cx + ux * 9), Math.round(cy + uy * 9) + 2], head: [ex, ey - 3], back: [Math.round(fx), Math.round(fy)] };
+    },
     sharkman(f) {
       const g = new Grid(18, 23);
       const lean = f === 'hit' ? -1 : f === 'wind' ? 1 : 0;
@@ -4864,11 +5059,16 @@ table.rank tr.me td{color:var(--gold)}
       g.rect(7 + a, 31, 3, 1, 'k'); g.rect(13 - a, 31, 3, 1, 'k');
       return { g, hand: [3, 23], head: [11, 0], back: [17, 18] };
     },
-    croc(f) {
-      // わにそい：ワニ
+    croc(f, L = {}) {
+      // わにそい：ワニ（angel：ガブリえる。天使の わっかと つばさ）
       const g = new Grid(34, 18);
       const a = f === 'w0' ? 1 : f === 'w1' ? -1 : 0;
       const open = f === 'wind' ? 2 : 0;
+      if (L.angel) {
+        const fl = f === 'w1' || f === 'wind' ? -1 : 0;
+        g.ell(17, 3.4 + fl, 5.6, 2.6, 'w', false); g.ell(22, 2.4 + fl, 4, 2.2, 'w', false);
+        g.set(14, 4 + fl, 'g'); g.set(17, 4 + fl, 'g'); g.set(20, 3 + fl, 'g'); g.set(23, 2 + fl, 'g');
+      }
       g.line(7 + a, 12, 6 + a, 16, '2'); g.line(12 - a, 12, 13 - a, 16, '2'); g.line(19 + a, 12, 18 + a, 16, '2'); g.line(24 - a, 12, 25 - a, 16, '2');
       g.ell(16, 9.5, 10, 4, '1');
       for (let i = 0; i < 8; i++) g.set(26 + i, 9 + Math.floor(i / 3), '1'), g.set(26 + i, 10 + Math.floor(i / 3), '1');
@@ -4880,6 +5080,7 @@ table.rank tr.me td{color:var(--gold)}
       for (let x = 2; x < 9; x += 2) { g.set(x, 9 - open, 'w'); g.set(x + 1, 10, 'w'); }
       g.set(8, 5, 'y'); g.set(8, 6, 'k');
       g.set(1, 7 - open, 'k');
+      if (L.angel) { g.rect(5, 1, 6, 1, 'y'); g.set(4, 2, 'y'); g.set(11, 2, 'y'); g.rect(5, 3, 6, 1, 'y'); }
       return { g, hand: [3, 9], head: [8, 3], back: [22, 6] };
     },
     virus(f) {
@@ -5469,6 +5670,58 @@ table.rank tr.me td{color:var(--gold)}
     const mx = f === 'hit' ? 0 : 4 + L, my = f === 'hit' ? 14 : 20;
     g.rect(mx, my, 2, 2, 'g'); g.rect(mx + (f === 'hit' ? 1 : 0), my + 2, 1, 2, 'd');
     return { g, hand: [mx, my + 2], head: [14, 0], back: [24, 18], eyes: [[9 + L, 10], [16 + L, 10]] };
+  };
+  SHAPES.strawman = function (f) {
+    // イチゴマー：イチゴの あたま＋ムキムキの からだ（こわい 顔に ひっかき傷）
+    const g = new Grid(21, 32);
+    const a = f === 'w0' ? 1 : f === 'w1' ? -1 : 0;
+    const L = f === 'hit' ? -1 : f === 'wind' ? 1 : 0;
+    // あし
+    g.rect(6 - a, 22, 3, 8, '1'); g.rect(12 + a, 22, 3, 8, '1');
+    g.rect(5 - a, 30, 4, 1, '2'); g.rect(12 + a, 30, 4, 1, '2');
+    // うしろの うで
+    g.ell(17 + L, 19, 2.2, 4.6, '2', false);
+    // からだ（むね・おなか）
+    g.ell(10.5 + L, 18.5, 6.4, 5.2, '1', false);
+    g.rect(6, 22, 9, 2, '1'); g.rowIn(23, 't', 6, 15);
+    // まえの うで（こぶし）
+    if (f === 'hit') { g.ell(3.4, 17, 3.6, 2, '1', false); g.ell(1, 17, 1.6, 1.8, '1', false); }
+    else { g.ell(4 + L, 19, 2.2, 4.6, '1', false); g.ell(4 + L, 23.4, 1.8, 1.5, '1', false); }
+    // イチゴの あたま（上が ひろく 下が とがる）
+    g.ell(10.5 + L, 7.6, 7.8, 5.8, 'r', false);
+    for (let y = 12; y <= 15; y++) { const w = Math.round((16 - y) * 1.7); for (let x = -w; x <= w; x++) g.set(Math.round(10.5 + L) + x, y, 'r'); }
+    // へた（みどりの はっぱ）
+    g.rect(5 + L, 1, 11, 2, 'l'); g.set(4 + L, 2, 'l'); g.set(16 + L, 2, 'l'); g.set(7 + L, 3, 'l'); g.set(13 + L, 3, 'l'); g.rect(10 + L, 0, 1, 2, 'L');
+    g.outline();
+    // むねと おなかの すじ
+    g.rect(10 + L, 15, 1, 3, '2'); g.rect(7 + L, 17, 3, 1, '2'); g.rect(11 + L, 17, 3, 1, '2');
+    g.rect(8 + L, 19, 1, 1, '2'); g.rect(12 + L, 19, 1, 1, '2'); g.rect(8 + L, 21, 1, 1, '2'); g.rect(12 + L, 21, 1, 1, '2');
+    // たね
+    for (const [x, y] of [[14, 5], [17, 7], [15, 11], [12, 13], [6, 4], [9, 3], [12, 3], [16, 9], [8, 13]]) g.set(x + L, y, 'y');
+    // こわい 顔（つりあがった 目・ギザギザの 口）
+    g.rect(5 + L, 6, 3, 1, 'k'); g.rect(4 + L, 7, 4, 2, 'k'); g.set(6 + L, 7, 'R');
+    g.rect(9 + L, 6, 3, 1, 'k'); g.rect(9 + L, 7, 4, 2, 'k'); g.set(10 + L, 7, 'R');
+    g.rect(4 + L, 10, 9, 2, 'k'); for (let x = 4; x <= 12; x += 2) g.set(x + L, x % 4 ? 10 : 11, 'r');
+    // ひっかき傷
+    for (let i = 0; i < 3; i++) g.line(14 + i * 2 + L, 4, 13 + i * 2 + L, 10, 'k');
+    return { g, hand: [4 + L, 23], head: [10, 0], back: [17, 16], eyes: [[6 + L, 7], [10 + L, 7]] };
+  };
+  SHAPES.tripod = function (f) {
+    // コロシマスヨTVの 巨大三脚：上に スマホ（赤い 録画ランプ）
+    const g = new Grid(26, 64);
+    // あし（3本）
+    g.line(13, 18, 2, 62, '2'); g.line(13, 18, 3, 62, '2');
+    g.line(13, 18, 24, 62, '2'); g.line(13, 18, 23, 62, '2');
+    g.line(13, 18, 13, 62, '1'); g.line(12, 18, 12, 62, '1');
+    g.rect(9, 40, 8, 2, '1');
+    // 雲台
+    g.rect(9, 15, 8, 4, '1'); g.rect(11, 12, 4, 3, '2');
+    // スマホ（よこ向き）
+    g.rect(3, 2, 20, 10, 'k');
+    g.outline();
+    g.rect(4, 3, 18, 8, 'C'); g.rect(5, 4, 3, 2, 'w'); g.rect(18, 4, 2, 2, 'r');
+    g.rect(9, 7, 8, 2, 'c');
+    return { g, hand: [13, 14], head: [13, 0], back: [13, 30], eyes: [[13, 6], [13, 6]] };
   };
   SHAPES.dogman = function (f) {
     // けんけん：二本足で 立つ しば犬。チームの 色の Tシャツ（ほねの もよう）に 半ズボン
@@ -6137,11 +6390,11 @@ table.rank tr.me td{color:var(--gold)}
         if (p && st === 1 && p[5] !== 1 && NV.ab(NV.UNITS[di], 'kamikaze') && onScreenX(this, x)) S.play('inflate', 0.9);
         const onScreen = Math.abs(this.sxv(this.vx(x)) - this.Wv / 2) < this.Wv * 0.7;
         if (!p) {
-          if (!this.seen.has(id)) { this.seen.set(id, {}); this.puff(x, F.w, 5, 6); S.play('summon', side === me ? 1 : 0.35); }
+          if (!this.seen.has(id)) { this.seen.set(id, {}); this.puff(x, F.w, 5, 6); S.play('summon', side === me ? 1 : 0.35); this.voice(di, side, x, 'in', sn); }
         } else {
           if (hc !== p[7]) this.onHit(a, sn, onScreen);
           if (st === 3 && p[5] !== 3) { this.dust(x, side); if (onScreen) S.play('kb', 0.5); }
-          if (st === 4 && p[5] !== 4) { const sd = this.seen.get(id); if (sd) sd.dieAt = this.t; this.puff(x, F.w, 8, 9); if (onScreen) S.play('death', 0.7); }
+          if (st === 4 && p[5] !== 4) { const sd = this.seen.get(id); if (sd) sd.dieAt = this.t; this.puff(x, F.w, 8, 9); if (onScreen) S.play('death', 0.7); this.voice(di, side, x, 'out', sn); }
         }
       }
       this.prev = cur;
@@ -6232,9 +6485,10 @@ table.rank tr.me td{color:var(--gold)}
           const od = nd && NV.UNIT_INDEX[nd.evoFrom];
           if (nd) {
             // 「〇〇が」（上の 小さい 字）＋「△△に しんか！」（大きい 字）
-            this.cutin(nd.name + 'に しんか！', (mineSide ? '' : 'あいての ') + (od ? od.name + 'が' : ''), mineSide ? '#f8b800' : '#f87858', mineSide, 1.6);
+            this.cutin(nd.evoLine || nd.name + 'に しんか！', (mineSide ? '' : 'あいての ') + (od ? od.name + 'が' + (nd.evoLine ? ' ' + nd.name + 'に しんか' : '') : ''), mineSide ? '#f8b800' : '#f87858', mineSide, nd.evoLine ? 2.2 : 1.6);
             this.fx.push({ k: 'ring', x, t: 0, life: 1, col: '#f8b800' });
             S.play('magic', 0.9); S.play('farm', 0.6);
+            if (nd.evoLine2) setTimeout(() => this.cutin(nd.evoLine2, '', mineSide ? '#f8b800' : '#f87858', mineSide, 1.8), 1500);
           }
         } else if (k === 'era') {
           // おぶちキン：新しい 熟語
@@ -6264,6 +6518,9 @@ table.rank tr.me td{color:var(--gold)}
           this.popText(x, 36, 'へいき', '#a4e4fc');
         } else if (k === 'tripout') {
           this.popText(x, 70, side === me ? 'あれ？ そっちじゃない…' : 'あいての パンダが どこかへ…', '#fcfcfc', false, true);
+          // 場内アナウンス
+          setTimeout(() => { this.cutin('たろうきしゃ どこ いってるんですか', '〈アナウンス〉', '#d8d8d8', side === me, 1.9); S.play('farm', 0.5); }, 700);
+          setTimeout(() => { this.cutin('真面目に やってください', '〈アナウンス〉', '#d8d8d8', side === me, 2.2); }, 2400);
         } else if (k === 'tripin') {
           // 地球を 一周して あいての 城の うしろから
           this.popText(x, 80, side === me ? 'ただいま！ 地球 一周！' : 'うしろから パンダが！', side === me ? '#b8f818' : '#f87858', false, true);
@@ -6407,6 +6664,32 @@ table.rank tr.me td{color:var(--gold)}
           this.popText(x, 46, 'だいず砲！', '#f8b800');
           this.shake(3, 0.6); this.flash = Math.max(this.flash, 0.3);
           S.play('boom', 1);
+        } else if (k === 'chaos') {
+          // ひろし：デジタルな ノイズ
+          this.popText(x, 34, ['ノロノロ', 'フリーズ', 'ヨワヨワ', 'ドーン'][amt] || 'ザザッ', ['#a4e4fc', '#3cbcfc', '#d8b8f8', '#b8f818'][amt] || '#a4e4fc');
+          this.fx.push({ k: 'glitch', x, t: 0, life: 0.45, s: (this.t * 997) % 97 });
+          S.play('zap', 0.35);
+        } else if (k === 'tbuild') {
+          this.popText(x, 44, side === me ? '三脚 けんせつ中…' : 'あいての 三脚 けんせつ中…', '#fce0a8');
+        } else if (k === 'tdone') {
+          this.popText(x, 70, '三脚 かんせい！', '#fcfcfc', false, true);
+          this.puff(x, '#bcbcbc', 6, 10); S.play('farm', 0.7);
+        } else if (k === 'tfall') {
+          // 巨大三脚が たおれる（amt 1：敵の ほうへ ／ 0：味方の ほうへ）
+          const dw = (side === 0 ? -1 : 1) * (amt ? 1 : -1);   // 世界の 向き（0は 左へ すすむ）
+          const dv = Math.sign(this.vx(x + dw * 10) - this.vx(x)) || 1;
+          this.fx.push({ k: 'tfall', x, t: 0, life: 1.5, dv, team: side === me ? NV.TEAM_COL[0] : NV.TEAM_COL[1] });
+          for (let i = 1; i <= 4; i++) this.fx.push({ k: 'ring', x: x + dw * i * 70, t: 0, d: 0.32, life: 0.8, col: '#bcbcbc' });
+          this.popText(x, 64, 'あ゛あ゛ーっ', '#fcfcfc', false, true);
+          setTimeout(() => { this.shake(5, 0.4); S.play('boom', 1); }, 320);
+        } else if (k === 'judge') {
+          // ガブリえる：空から かみなり
+          this.fx.push({ k: 'judge', x, t: 0, life: 0.45, s: (this.t * 991) % 89 });
+          this.fx.push({ k: 'ring', x, t: 0, life: 0.4, col: '#fce0a8' });
+          S.play('zap', 0.8);
+        } else if (k === 'mutter') {
+          const md = NV.UNITS[amt];
+          if (md && md.mutter) this.popText(x, 64, md.mutter.text, '#fce0a8');
         } else if (k === 'shot') {
           this.fx.push({ k: 'tracer', x, x1: amt, t: 0, life: 0.35 });
           S.play('crit', 0.9);
@@ -6586,6 +6869,19 @@ table.rank tr.me td{color:var(--gold)}
       S.play('boom', 1); setTimeout(() => S.play('boom', 1), 400); setTimeout(() => S.play('boom', 1), 800);
     }
 
+    // ひとこと（出た とき・たおれた ときに ときどき）
+    voice(di, side, x, when, sn) {
+      const d = NV.UNITS[di], L = d && NV.VOICE && NV.VOICE[d.id];
+      // 安くて たくさん 出る キャラは しゃべる かくりつ 半分（うるさく ならない ように）
+      if (!L || Math.random() > (when === 'in' ? 0.3 : 0.45) * (d.cost < 120 ? 0.5 : 1)) return;
+      const c = L.filter(v => v.w === 'both' || v.w === when);
+      if (!c.length) return;
+      let t = c[Math.floor(Math.random() * c.length)].t;
+      if (t.includes('{n}')) { let n = 0; for (const u of sn.u) if (u[2] !== side && u[5] !== 4) n++; t = t.replace('{n}', n); }
+      // 近くで しゃべっている 人が いれば 1だん 上に
+      const n = this.pop.filter(q => q.say && q.t < 1.2 && Math.abs(q.x - x) < 120).length;
+      this.pop.push({ x, y: (when === 'in' ? 40 : 26) + n * 14, text: t, col: side === this.me ? '#fcfcfc' : '#fce0a8', say: true, t: 0, life: 1.9 });
+    }
     popText(x, y, text, col, gold, big) { this.pop.push({ x, y, text, col, gold, big, t: 0, life: gold ? 1.3 : big ? 1.4 : 1.1 }); }
     shake(a, t) { this.shakeA = Math.max(this.shakeT > 0 ? this.shakeA : 0, a); this.shakeT = Math.max(this.shakeT, t); }
     cutin(text, sub, col, mine, life = 1.8) {
@@ -6851,6 +7147,14 @@ table.rank tr.me td{color:var(--gold)}
         for (let i = 0; i < 3; i++) { const p = (this.t * 2.2 + i / 3 + id * 0.17) % 1; b.fillRect(Math.round(sx + (faceLeft ? 4 : -4) + (faceLeft ? 1 : -1) * p * 10), Math.round(y - 2 - Math.sin(p * Math.PI) * 9), 2, 2); }
       }
       if (st === 3) { y -= 3; mode = Math.floor(this.t * 20) % 2 ? 'flash' : ''; }
+      if (st === 4 && def.id === 'sankyaku') return;
+      // コロシマスヨTV：組みたて中の 三脚（下から だんだん）
+      if (flags & (1 << 22) && st !== 4) {
+        const pr = (((flags >> 18) & 15) + 1) / 16, sp = NV.sprite(NV.UNIT_INDEX.sankyaku, team, 'w0');
+        const hh = Math.max(1, Math.round(sp.h * pr)), tx = sx + (faceLeft ? -10 : 10);
+        b.drawImage(sp.cv, 0, sp.h - hh, sp.w, hh, Math.round(tx - sp.fx), y - hh, sp.w, hh);
+        if (Math.floor(this.t * 6) % 2) { b.fillStyle = '#fce0a8'; b.fillRect(tx - 1, y - hh - 2, 3, 1); }
+      }
       if (st === 4) {
         const sd = this.seen.get(id) || {};
         const p = sd.dieAt != null ? (this.t - sd.dieAt) / C.DIE_TIME : 0.5;
@@ -6895,6 +7199,16 @@ table.rank tr.me td{color:var(--gold)}
         topY = y - s.bodyH * sc;
       }
       if (st === 4) return;
+      // ひろし：デジタルな オーラ（ちらちら する 四角）
+      if (L.aura === 'digital') {
+        const hh = y - topY;
+        for (let i = 0; i < 5; i++) {
+          const q = Math.floor(this.t * 9 + i * 3 + id) % 7;
+          if (q > 3) continue;
+          b.fillStyle = (i + q) % 2 ? '#00e8d8' : '#b8f818';
+          b.fillRect(sx + ((i * 5 + q * 3) % 19) - 9, Math.round(topY + hh * (((i * 3 + q) % 8) / 8)), 1 + (i % 2), 1 + (q % 2));
+        }
+      }
       // しんかした キャラ：からだの まわりに きらきら
       if (def.evoFrom) {
         const ph = Math.floor(this.t * 4 + id * 3) % 4;
@@ -6904,7 +7218,11 @@ table.rank tr.me td{color:var(--gold)}
       }
       // おぶちキンの 額縁（熟語）
       const era = (flags >> 14) & 3;
-      if (era) this._eras.push({ sx, topY, era, faceLeft, y });
+      if (era) {
+        const es = this._eraSeen || (this._eraSeen = new Map()), o = es.get(id);
+        if (!o || o.era !== era) es.set(id, { era, t: this.t });
+        this._eras.push({ sx, topY, era, faceLeft, y, age: this.t - es.get(id).t });
+      }
       if (this.showNames) this._labs.push({ sx, topY, mine, name: def.name, z: zOf(id) });
       if (id === this.selId && Math.floor(this.t * 4) % 2 === 0) {
         const ay = topY - 14;
@@ -7016,6 +7334,31 @@ table.rank tr.me td{color:var(--gold)}
           const cy = gy - (f.h || 10);
           b.fillStyle = F.w;
           for (let i = 0; i < 3; i++) { const len = 5 + i * 2, xx = Math.round(x - f.dir * 6 + f.dir * p * 20 + f.dir * i * 2); b.fillRect(Math.min(xx, xx + f.dir * len), cy - 5 + i * 4, len, 1); }
+        } else if (f.k === 'tfall') {
+          // 巨大三脚：根元を 中心に くるっと たおれる
+          if (p > 0.75 && Math.floor(this.t * 16) % 2) continue;
+          const q = Math.min(1, p / 0.22), sp = NV.sprite(NV.UNIT_INDEX.sankyaku, f.team, 'w0');
+          b.save(); b.translate(Math.round(x), gy); b.rotate(f.dv * q * q * Math.PI / 2);
+          b.drawImage(sp.cv, -Math.round(sp.fx), -sp.fy);
+          b.restore();
+        } else if (f.k === 'judge') {
+          // 空から まっすぐ おちる かみなり
+          if (Math.floor(this.t * 30) % 3 !== 0) {
+            b.fillStyle = p < 0.4 ? F.w : F.y;
+            let px = x, py = 0;
+            for (let i = 0; i < 12; i++) {
+              const nx = x + ((i * 5 + Math.floor(f.s)) % 7 - 3) * 2, ny = py + (gy - 10) / 12;
+              for (let k2 = 0; k2 <= 5; k2++) b.fillRect(Math.round(px + (nx - px) * k2 / 5) - 1, Math.round(py + (ny - py) * k2 / 5), 3, 1);
+              px = nx; py = ny;
+            }
+          }
+        } else if (f.k === 'glitch') {
+          // ひろし：デジタルな ノイズの 四角
+          for (let i = 0; i < 6; i++) {
+            if ((Math.floor(this.t * 20) + i) % 3 === 0) continue;
+            b.fillStyle = i % 2 ? '#00e8d8' : '#b8f818';
+            b.fillRect(Math.round(x + ((i * 7 + Math.floor(f.s)) % 15) - 7), Math.round(gy - 6 - ((i * 11 + Math.floor(f.s)) % 18)), 2 + i % 2, 2);
+          }
         } else if (f.k === 'zap') {
           // 電気：ジグザグの いなずま
           if (Math.floor(this.t * 30) % 3 !== 0) {
@@ -7151,7 +7494,7 @@ table.rank tr.me td{color:var(--gold)}
       const x0 = mx(clamp(this.cam - half, 0, L)), x1 = mx(clamp(this.cam + half, 0, L));
       b.fillRect(x0, r.vy, 1, 7); b.fillRect(x1, r.vy, 1, 7); b.fillRect(x0, r.vy, x1 - x0, 1); b.fillRect(x0, r.vy + 6, x1 - x0, 1);
       for (const u of vm.u) {
-        if (u[5] === 4 || (u[6] & (1 << 17))) continue;
+        if (u[5] === 4 || (u[6] & (1 << 17)) || u[3] < 0 || u[3] > C.FIELD) continue;
         b.fillStyle = u[2] === this.me ? '#a4e4fc' : '#f87858';
         b.fillRect(mx(this.vx(u[3])), r.vy + 3 + (zOf(u[0]) > 0 ? 1 : 0) - (u[2] === this.me ? 1 : 0), 1, 1);
       }
@@ -7209,13 +7552,16 @@ table.rank tr.me td{color:var(--gold)}
         for (const e of this._eras) {
           const w = ['平静', '伐殺', '鬼大豆'][e.era - 1].split('');
           const pw = es * 1.5, ph = es * (w.length * 1.08 + 0.7);
-          const bx = (e.sx + (e.faceLeft ? -9 : 9)) * k, by = e.topY * k + ph * 0.1;
+          // 頭の 上に。かかげて 2.5秒は くっきり、そのあとは うすく（うしろが 見える）
+          const bx = e.sx * k, by = (e.topY - 4) * k - ph / 2;
           const fw = Math.max(2, Math.round(k * 1.2));
+          c.globalAlpha = e.age < 2.5 ? 1 : e.age < 3 ? 1 - (e.age - 2.5) * 1.3 : 0.35;
           c.fillStyle = '#000'; c.fillRect(bx - pw / 2 - fw - 1, by - ph / 2 - fw - 1, pw + fw * 2 + 2, ph + fw * 2 + 2);
           c.fillStyle = e.era === 3 ? '#f8b800' : '#ac7c00'; c.fillRect(bx - pw / 2 - fw, by - ph / 2 - fw, pw + fw * 2, ph + fw * 2);
           c.fillStyle = '#fcfcfc'; c.fillRect(bx - pw / 2, by - ph / 2, pw, ph);
           c.fillStyle = e.era === 2 ? '#a81000' : '#000';
           w.forEach((ch, i) => c.fillText(ch, bx, by - ph / 2 + es * (0.85 + i * 1.08)));
+          c.globalAlpha = 1;
         }
         c.textBaseline = 'alphabetic';
       }
@@ -7247,7 +7593,7 @@ table.rank tr.me td{color:var(--gold)}
         const p = q.t / q.life;
         if (p > 0.7 && Math.floor(this.t * 16) % 2) continue;
         const x = this.sxv(this.vx(q.x)) * k;
-        const rise = q.gold ? Math.min(1, p * 4) * 10 + p * 6 : p * 14;
+        const rise = q.gold ? Math.min(1, p * 4) * 10 + p * 6 : q.say ? p * 6 : p * 14;
         const y = (this.groundV - q.y - rise) * k;
         const size = q.gold ? Math.round(fs * 1.5) : q.big ? Math.round(fs * (1.6 + Math.max(0, 0.25 - p) * 2)) : fs;
         if (q.gold) {
@@ -7258,6 +7604,22 @@ table.rank tr.me td{color:var(--gold)}
           const ik = Math.max(2, Math.round(size / 8));
           c.drawImage(ic.cv, x - w / 2 - ic.w * ik - 2, y - size * 0.7, ic.w * ik, ic.h * ik);
           this.text(q.text, x + 2, y, q.col, size);
+        } else if (q.say) {
+          // セリフ：ふきだし（白い わくに 黒い 字。しっぽは キャラの ほうへ）。アナウンスや お知らせの 字と 見分けられる ように
+          const sz = Math.round(fs * 0.95);
+          c.font = `${sz}px ${FONT}`;
+          const tw = c.measureText(q.text).width, pad = Math.round(sz * 0.35), bw = Math.round(tw + pad * 2), bh = Math.round(sz + pad * 1.3);
+          const bx = Math.round(Math.max(4, Math.min(this.W - bw - 4, x - bw / 2))), by = Math.round(y - sz - pad);
+          const lw = Math.max(2, Math.round(k * 0.7)), ts = Math.max(2, Math.round(k * 0.8));
+          const tx = Math.round(Math.max(bx + ts * 4, Math.min(bx + bw - ts * 4, x)));
+          c.fillStyle = '#000';
+          c.fillRect(bx - lw, by - lw, bw + lw * 2, bh + lw * 2);
+          for (let i = 0; i < 3; i++) c.fillRect(tx - (3 - i) * ts - lw, by + bh + i * ts, (3 - i) * ts * 2 + lw * 2, ts + lw);
+          c.fillStyle = q.col;
+          c.fillRect(bx, by, bw, bh);
+          for (let i = 0; i < 3; i++) c.fillRect(tx - (3 - i) * ts + (i ? 0 : 0), by + bh - 1 + i * ts, (3 - i) * ts * 2, ts);
+          c.fillStyle = '#000'; c.textAlign = 'center'; c.textBaseline = 'alphabetic';
+          c.fillText(q.text, bx + bw / 2, by + pad * 0.55 + sz * 0.88);
         } else {
           // 画面の はしで 切れないように
           c.font = `${size}px ${FONT}`;
@@ -9042,7 +9404,8 @@ table.rank tr.me td{color:var(--gold)}
     });
     $('b-evo').classList.remove('on');
     // ブチョーで 右どなりが リセットされたら ボタンを 光らせる
-    R.onReset = slot => { const h = hud.slots[slot]; if (!h) return; h.b.classList.remove('go'); void h.b.offsetWidth; h.b.classList.add('go'); };
+    // ブチョー：もう1回 出せる わくを ぴかぴか（.go は 大きい ボタン用の クラスなので つかわない）
+    R.onReset = slot => { const h = hud.slots[slot]; if (!h) return; h.b.classList.remove('rgo'); void h.b.offsetWidth; h.b.classList.add('rgo'); setTimeout(() => h.b.classList.remove('rgo'), 1000); };
     // 城：ひっさつ技
     const cs = B.castle || NV.CASTLE_INDEX.futsuu;
     $('u-name').textContent = cs.ult.name;
@@ -9603,7 +9966,14 @@ table.rank tr.me td{color:var(--gold)}
       head.appendChild(el('div', 'note', '')).id = 'r-again-note';
       updateRematch();
     } else {
-      const btn = el('button', 'btn win go', 'リトライ（メニューへ）');
+      // CPU：同じ あいてと 再戦／デッキを 変えて 再戦（あいては さっきの デッキ）／メニューへ
+      const foe = { units: over.sides[1].party.filter(id => NV.UNIT_INDEX[id]), castle: castleOk(over.sides[1].castle) };
+      const row = el('div', 'row'); row.style.marginTop = '.3em';
+      const mk = (t, fn, cls) => { const b = el('button', cls || 'btn win go', t); b.onclick = () => { S.play('tap'); app.B = null; fn(); }; row.appendChild(b); return b; };
+      mk('同じ あいてと 再戦', () => startBattle({ mode: 'cpu', me: 0, parties: [app.party.slice(), foe.units.slice()], castles: [app.castle, foe.castle] }));
+      mk('デッキを 変えて 再戦', () => { setCpuDeck({ name: 'さっきの あいて', units: foe.units, castle: foe.castle }); openParty('cpu'); });
+      head.appendChild(row);
+      const btn = el('button', 'btn', 'メニューへ');
       btn.style.marginTop = '.3em';
       btn.onclick = () => { S.play('tap'); app.B = null; leaveOnline(); show('title'); };
       head.appendChild(btn);
